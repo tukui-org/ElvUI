@@ -672,6 +672,10 @@ function NP:ConfigurePlates(init)
 			NP:UpdatePlateSize(nameplate)
 
 			if nameplate == NP.PlayerFrame then
+				if E.Modern and staticEvent == 'NAME_PLATE_UNIT_ADDED' then
+					NP:AuraContainer_RemoveActive(NP.PlayerFrame)
+				end
+
 				staticFunc(NP.PlayerFrame, staticEvent, 'player')
 			else
 				nameplate.previousType = nil -- keep over the callback, we still need a full update
