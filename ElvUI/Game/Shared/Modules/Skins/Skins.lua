@@ -1307,6 +1307,8 @@ do -- Profession Spell Buttons
 
 	-- Used in Retail ProfessionsBookFrame and Forever BookPage
 	function S:HandleProfessionButton(button)
+		if button.IsSkinned then return end
+
 		button:SetCheckedTexture(E.media.normTex)
 		button:SetPushedTexture(E.media.normTex)
 
@@ -1326,14 +1328,16 @@ do -- Profession Spell Buttons
 		button.highlightTexture:SetInside(icon.backdrop)
 		button.IconTextureOverlay:SetAlpha(0)
 
-		local border = button.IconBorder
-		if border then
-			border:SetAlpha(0)
+		local iconBorder = button.IconBorder
+		if iconBorder then
+			iconBorder:SetAlpha(0)
 		end
 
 		E:RegisterCooldown(button.cooldown)
 
 		hooksecurefunc(button, 'UpdateButton', ProfessionButton_UpdateButton)
+
+		button.IsSkinned = true
 	end
 end
 
