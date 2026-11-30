@@ -1410,7 +1410,7 @@ do -- complicated backwards compatible menu
 end
 
 function E:UnitHasTankAura(unit)
-	if not E.Forever then return end
+	if not UnitHasEffectivelyTankAura then return end
 
 	local tankAura = UnitHasEffectivelyTankAura(unit)
 
@@ -1421,7 +1421,7 @@ end
 
 function E:UnitTankedByGroup(unit)
 	local tanks = E.GroupUnitsByRole.TANK
-	for unitToken in next, E.Forever and E.GroupRoles or tanks do
+	for unitToken in next, UnitHasEffectivelyTankAura and E.GroupRoles or tanks do
 		if unitToken ~= 'player' and (tanks[unitToken] or E:UnitHasTankAura(unitToken)) then
 			local status = E:GetThreatSituation(unit, unitToken)
 			if E:NotSecretValue(status) and (status and status >= 2) then
