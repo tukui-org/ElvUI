@@ -137,7 +137,7 @@ local function UpdateGold(updateAll, goldChange)
 						goldData.realm = key
 					end
 
-					if name == E.mynameFull and (not E.Forever or key == E.myrealm) then
+					if name == E.mynameFull and (E.Forever or key == E.myrealm) then
 						myGold = goldData
 					end
 
