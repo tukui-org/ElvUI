@@ -545,7 +545,7 @@ function TT:AddTargetInfo(tt, unit)
 			targetColor = (factionColor and FACTION_CUSTOM) or ElvUF.colors.reaction[unitReaction] or PRIEST_COLOR
 		end
 
-		local targetName = UnitName(unitTarget) or UNKNOWN
+		local targetName = E:GetUnitNameFull(unitTarget) or UNKNOWN
 		tt:AddDoubleLine(format('%s:', _G.TARGET), targetColor:WrapTextInColorCode(targetName))
 	end
 
@@ -567,7 +567,7 @@ function TT:AddTargetInfo(tt, unit)
 				classColor = E:ClassColor(className) or PRIEST_COLOR
 			end
 
-			local unitName = UnitName(groupUnit) or UNKNOWN
+			local unitName = E:GetUnitNameFull(groupUnit) or UNKNOWN
 			text = format('%s, %s', text, classColor:WrapTextInColorCode(unitName))
 			count = count + 1
 		end

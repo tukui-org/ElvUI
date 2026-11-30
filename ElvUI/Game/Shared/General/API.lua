@@ -10,7 +10,7 @@ local setmetatable = setmetatable
 local hooksecurefunc = hooksecurefunc
 local wipe, max, next, date, time = wipe, max, next, date, time
 local type, pairs, unpack, strmatch = type, pairs, unpack, strmatch
-local pcall, strlen, tonumber, tinsert = pcall, strlen, tonumber, tinsert
+local pcall, strlen, tonumber, tinsert, format = pcall, strlen, tonumber, tinsert, format
 
 local CreateFrame = CreateFrame
 local GetBattlefieldArenaFaction = GetBattlefieldArenaFaction
@@ -47,6 +47,7 @@ local UnitIsPlayer = UnitIsPlayer
 local UnitSex = UnitSex
 local UnitThreatSituation = UnitThreatSituation
 local UnitSelectionType = UnitSelectionType
+local UnitNameUnmodified = UnitNameUnmodified
 
 local WorldFrame = WorldFrame
 local GetWatchedFactionInfo = GetWatchedFactionInfo
@@ -391,6 +392,13 @@ function E:GetUnitSpecInfo(unit)
 	if specText then
 		return E.SpecInfoBySpecClass[specText]
 	end
+end
+
+function E:GetUnitNameFull(unit) -- same format as E.mynameFull
+	local first, last = UnitNameUnmodified(unit)
+	if not first then return end
+
+	return format((E.Forever and last) and '%s %s' or '%s', first, last)
 end
 
 function E:PopulateSpecInfo()

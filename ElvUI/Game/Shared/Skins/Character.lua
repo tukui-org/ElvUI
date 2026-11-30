@@ -180,6 +180,8 @@ local function TitleManagerPane_Update(frame)
 end
 
 local function PaperDollItemSlotButtonUpdate(slot)
+	if slot.UpdateBorderAtlases then return end -- Gamepad buttons hover and focus art
+
 	local highlight = slot:GetHighlightTexture()
 	highlight:SetTexture(E.Media.Textures.White8x8)
 	highlight:SetVertexColor(1, 1, 1, .25)
