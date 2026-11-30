@@ -46,7 +46,7 @@ end
 
 local function StripBlizzard(button)
 	for _, region in next, { button:GetRegions() } do
-		if region:IsObjectType('Texture') and (region ~= button.UpgradeIcon and region ~= button.JunkIcon and region ~= button.ItemContextOverlay) then
+		if region:IsObjectType('Texture') and (region ~= button.UpgradeIcon and region ~= button.JunkIcon and region ~= button.ItemContextOverlay and region ~= button.EmptyBagIcon) then
 			region:SetTexture()
 		end
 	end
