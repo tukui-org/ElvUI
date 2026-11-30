@@ -1619,7 +1619,7 @@ function E:LoadAPI()
 		E:RegisterEvent('PET_BATTLE_OPENING_START', 'RemoveNonPetBattleFrames')
 	end
 
-	if E.Forever then
+	if E.Modern then
 		E:RegisterEvent('INPUT_DEVICE_INTERFACE_TRANSITION')
 	end
 end
