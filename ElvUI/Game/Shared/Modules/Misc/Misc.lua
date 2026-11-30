@@ -287,10 +287,12 @@ function M:PVPMessageEnhancement(_, msg)
 end
 
 local hideStatic
-function M:AutoInvite(event, _, _, _, _, _, _, inviterGUID)
+function M:AutoInvite(event, ...)
 	if not E.db.general.autoAcceptInvite then return end
 
 	if event == 'PARTY_INVITE_REQUEST' then
+		-- Retail + Forever: isCrossShard before allowMultipleRoles
+		local inviterGUID = select(E.Modern and 8 or 7, ...)
 		if not inviterGUID or inviterGUID == '' or IsInGroup() then return end
 
 		local queueButton = M:GetQueueStatusButton() -- don't auto accept during a queue
