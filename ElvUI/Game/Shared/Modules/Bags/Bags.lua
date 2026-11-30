@@ -119,9 +119,9 @@ local CHARACTERBANKTAB_CONTAINER = BagIndex.Characterbanktab
 local BACKPACK_CONTAINER = BagIndex.Backpack
 local KEYRING_CONTAINER = BagIndex.Keyring
 local REAGENT_CONTAINER = E.Modern and BagIndex.ReagentBag or math.huge
-local CHARACTERBANK_TYPE = (Enum.BankType and Enum.BankType.Character) or 0
-local WARBANDBANK_TYPE = (Enum.BankType and Enum.BankType.Account) or 2
-local WARBAND_UNTIL_EQUIPPED = (Enum.ItemBind and Enum.ItemBind.ToBnetAccountUntilEquipped) or 9
+local CHARACTERBANK_TYPE = Enum.BankType.Character or 0
+local WARBANDBANK_TYPE = Enum.BankType.Account or 2
+local WARBAND_UNTIL_EQUIPPED = Enum.ItemBind.ToBnetAccountUntilEquipped or 9
 local MAIL_INTERACTION = Enum.PlayerInteractionType.MailInfo
 
 local BAG_FILTER_ASSIGN_TO = BAG_FILTER_ASSIGN_TO
