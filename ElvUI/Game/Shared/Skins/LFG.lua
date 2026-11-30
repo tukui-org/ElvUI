@@ -540,8 +540,13 @@ function S:LookingForGroupFrames()
 	S:HandleEditBox(EntryCreation.MythicPlusRating.EditBox)
 	S:HandleEditBox(EntryCreation.PVPRating.EditBox)
 	S:HandleEditBox(EntryCreation.PvpItemLevel.EditBox)
-	S:HandleEditBox(EntryCreation.VoiceChat.EditBox)
 	S:HandleEditBox(EntryCreation.Name)
+
+	if E.Retail then
+		S:HandleDropDownBox(EntryCreation.VoiceChat.Dropdown, 195)
+	else
+		S:HandleEditBox(EntryCreation.VoiceChat.EditBox)
+	end
 
 	S:HandleCheckBox(EntryCreation.ItemLevel.CheckButton)
 	S:HandleCheckBox(EntryCreation.MythicPlusRating.CheckButton)

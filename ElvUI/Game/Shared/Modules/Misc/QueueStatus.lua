@@ -129,7 +129,7 @@ function M:HandleQueueStatus(creation)
 	local db = E.db.general.queueStatus
 	queueButton:SetFrameStrata(db.frameStrata)
 	queueButton:SetFrameLevel(db.frameLevel)
-	queueButton:SetPoint('CENTER') -- trigger the hook
+	M.QueueStatusReposition(queueButton)
 	queueButton:SetScale(1) -- trigger the scale
 
 	local queueDisplay = M.QueueStatusDisplay
