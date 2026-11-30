@@ -11,7 +11,6 @@ local tinsert, sort = tinsert, sort
 local hooksecurefunc = hooksecurefunc
 
 local CreateFrame = CreateFrame
-local GetCVarBool = C_CVar.GetCVarBool
 local GetItemInfo = C_Item.GetItemInfo
 local GetItemQualityByID = C_Item.GetItemQualityByID
 local GetInventoryItemID = GetInventoryItemID
@@ -178,7 +177,7 @@ local function UpdateContainerButton(frame)
 	end
 
 	local portrait = frame.PortraitButton
-	local combined = GetCVarBool('combinedBags')
+	local combined = _G.ContainerFrameSettingsManager:IsUsingCombinedBags()
 	portrait:Size(frame == _G.ContainerFrameCombinedBags and 50 or 35)
 
 	if combined then
