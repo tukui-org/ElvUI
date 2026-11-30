@@ -10,7 +10,7 @@ local setmetatable = setmetatable
 local hooksecurefunc = hooksecurefunc
 local wipe, max, next, date, time = wipe, max, next, date, time
 local type, pairs, unpack, strmatch = type, pairs, unpack, strmatch
-local pcall, strlen, tonumber, tinsert, format = pcall, strlen, tonumber, tinsert, format
+local pcall, strlen, tonumber, format = pcall, strlen, tonumber, format
 
 local CreateFrame = CreateFrame
 local GetBattlefieldArenaFaction = GetBattlefieldArenaFaction
