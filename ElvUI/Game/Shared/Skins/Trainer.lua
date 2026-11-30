@@ -80,7 +80,7 @@ local function SetSelection()
 	end
 end
 
-local function SkinMainline()
+local function SkinModern()
 	_G.ClassTrainerFrameSkillStepButton:StripTextures()
 	_G.ClassTrainerFrameBottomInset:StripTextures()
 	_G.ClassTrainerFramePortrait:Kill()
@@ -123,7 +123,7 @@ local function SkinMainline()
 	end
 end
 
-local function SkinClassic()
+local function SkinLegacy()
 	local ClassTrainerFrame = _G.ClassTrainerFrame
 	S:HandleFrame(ClassTrainerFrame, true, nil, 11, -12, -32, 76)
 
@@ -170,8 +170,8 @@ end
 
 function S:Blizzard_TrainerUI()
 	if E.Modern then
-		SkinMainline()
+		SkinModern()
 	else
-		SkinClassic()
+		SkinLegacy()
 	end
 end
