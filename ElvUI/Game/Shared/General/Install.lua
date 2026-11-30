@@ -369,8 +369,8 @@ function E:LayoutAnniversary()
 	E.db.bags.scrapIcon = true
 	E.db.bags.showBindType = true
 	E.db.bags.sortInverted = false
-	E.db.bags.split.bag5 = true
-	E.db.bags.split.player = true
+	E.db.bags.splitContainer.bag5 = true
+	E.db.bags.splitContainer.player = true
 	E.db.bags.transparent = true
 	E.db.bags.vendorGrays.enable = true
 	E.db.chat.chatHistory = false
@@ -949,12 +949,12 @@ function E:LayoutNormal()
 	E.db.bags.bankWidth = 474
 	E.db.bags.itemLevelCustomColorEnable = true
 	E.db.bags.scrapIcon = true
-	E.db.bags.split.bag1 = true
-	E.db.bags.split.bag2 = true
-	E.db.bags.split.bag3 = true
-	E.db.bags.split.bag4 = true
-	E.db.bags.split.bagSpacing = 7
-	E.db.bags.split.player = true
+	E.db.bags.splitContainer.bag1 = true
+	E.db.bags.splitContainer.bag2 = true
+	E.db.bags.splitContainer.bag3 = true
+	E.db.bags.splitContainer.bag4 = true
+	E.db.bags.splitContainer.bagSpacing = 7
+	E.db.bags.splitContainer.player = true
 	--Chat
 	E.db.chat.fontSize = 10
 	E.db.chat.separateSizes = false

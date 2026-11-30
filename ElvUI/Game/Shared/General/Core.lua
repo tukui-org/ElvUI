@@ -1614,13 +1614,6 @@ function E:DBConvertTWW()
 			data.r, data.g, data.b = nil, nil, nil
 		end
 	end
-end
-
-function E:DBConvertDev()
-	if not ElvCharacterDB.ConvertKeybindings then
-		E:ConvertActionBarKeybinds()
-		ElvCharacterDB.ConvertKeybindings = true
-	end
 
 	-- mage resource convert
 	for _, data in next, { E.db.unitframe.colors.classResources.MAGE, E.db.nameplates.colors.classResources.MAGE } do
@@ -1640,6 +1633,33 @@ function E:DBConvertDev()
 
 			db.hidetext = nil
 		end
+	end
+end
+
+function E:DBConvertMN()
+	local split = E.db.bags.split
+	if split then -- warband index was moved from 12-16 to 15-19
+		local db = E.db.bags.splitContainer
+
+		for id = 12, 16 do
+			local oldKey = 'warband'..id
+			local oldValue = split[oldKey]
+			if oldValue ~= nil then
+				db['warband'..(id + 3)] = oldValue -- convert to new ID
+				split[oldKey] = nil -- remove the old entry
+			end
+		end
+
+		E:CopyTable(db, split)
+
+		E.db.bags.split = nil
+	end
+end
+
+function E:DBConvertDev()
+	if not ElvCharacterDB.ConvertKeybindings then
+		E:ConvertActionBarKeybinds()
+		ElvCharacterDB.ConvertKeybindings = true
 	end
 end
 
@@ -2002,6 +2022,7 @@ function E:DBConversions()
 		E:DBConvertSL()
 		E:DBConvertDF()
 		E:DBConvertTWW()
+		E:DBConvertMN()
 	end
 
 	-- development convert always
