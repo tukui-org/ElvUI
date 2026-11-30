@@ -14,6 +14,13 @@ function S:Blizzard_CatalogShop()
 
 	local CatalogShopFrame = _G.CatalogShopFrame
 	CatalogShopFrame:StripTextures()
+
+	if E.Wrath then
+		CatalogShopFrame.NineSlice:Hide()
+		CatalogShopFrame.BorderTexture:Hide()
+		CatalogShopFrame.PortraitContainer:Hide()
+	end
+
 	CatalogShopFrame:SetTemplate('Transparent')
 
 	local CloseButton = CatalogShopFrame.CloseButton
