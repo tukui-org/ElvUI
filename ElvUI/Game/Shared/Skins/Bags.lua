@@ -85,7 +85,7 @@ local function SkinButton(button)
 	button.icon:SetTexCoords()
 	S:HandleItemButtonCrop(button)
 
-	if E.Forever then
+	if E.Modern then
 		button.EmptyBagIcon:SetAlpha(0)
 
 		hooksecurefunc(button, 'SyncAppearanceWithHasItem', SyncAppearance)

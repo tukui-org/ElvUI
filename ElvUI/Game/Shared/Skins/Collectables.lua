@@ -25,13 +25,27 @@ local function ClearBackdrop(backdrop)
 	backdrop:SetBackdropColor(0, 0, 0, 0)
 end
 
-local function CheckAndDisplayHeirloomsTab()
-	_G.CollectionsJournalTab5:Point('TOPLEFT', E.TimerunningID and _G.CollectionsJournalTab3 or _G.CollectionsJournalTab4, 'TOPRIGHT', -5, 0)
-end
-
 local function CheckAndDisplayTabs()
 	local CollectionsJournal = _G.CollectionsJournal
-	S:LayoutLargeSideTabs(CollectionsJournal, CollectionsJournal.TabContainer.Tabs)
+	local tabs = CollectionsJournal.TabContainer.Tabs
+	if E.Forever then
+		S:LayoutLargeSideTabs(CollectionsJournal, tabs)
+	else
+		local lastTab
+		for _, tab in ipairs(tabs) do
+			if tab:IsShown() then
+				tab:ClearAllPoints()
+
+				if lastTab then
+					tab:Point('TOPLEFT', lastTab, 'TOPRIGHT', -5, 0)
+				else
+					tab:Point('TOPLEFT', CollectionsJournal, 'BOTTOMLEFT', -3, 0)
+				end
+
+				lastTab = tab
+			end
+		end
+	end
 end
 
 local function ToyTextColor(text, r, g, b)
@@ -491,11 +505,12 @@ local function SkinToyFrame()
 	if E.Forever then
 		ToyBox.ProgressTracker:StripTextures()
 	else
-		ToyBox.progressBar.border:Hide()
-		ToyBox.progressBar:DisableDrawLayer('BACKGROUND')
-		ToyBox.progressBar:SetStatusBarTexture(E.media.normTex)
-		ToyBox.progressBar:CreateBackdrop()
-		E:RegisterStatusBar(ToyBox.progressBar)
+		local progressBar = E.Retail and ToyBox.ProgressTracker or ToyBox.progressBar
+		progressBar.border:Hide()
+		progressBar:DisableDrawLayer('BACKGROUND')
+		progressBar:SetStatusBarTexture(E.media.normTex)
+		progressBar:CreateBackdrop()
+		E:RegisterStatusBar(progressBar)
 	end
 
 	for i = 1, 18 do
@@ -559,11 +574,6 @@ local function HandleTabs()
 
 		index = index + 1
 		tab = _G['CollectionsJournalTab'..index]
-	end
-
-	-- Blizzard clears points on the wardrobe tab
-	if E.Retail then
-		hooksecurefunc('CollectionsJournal_CheckAndDisplayHeirloomsTab', CheckAndDisplayHeirloomsTab)
 	end
 end
 
@@ -678,11 +688,13 @@ local function SkinCollectionsFrames()
 		for _, tab in next, _G.CollectionsJournal.TabContainer.Tabs do
 			S:HandleLargeSideTab(tab)
 		end
-
-		hooksecurefunc('CollectionsJournal_CheckAndDisplayTabs', CheckAndDisplayTabs)
-		CheckAndDisplayTabs()
 	else
 		HandleTabs()
+	end
+
+	if E.Modern then
+		hooksecurefunc('CollectionsJournal_CheckAndDisplayTabs', CheckAndDisplayTabs)
+		CheckAndDisplayTabs()
 	end
 
 	SkinMountFrame()

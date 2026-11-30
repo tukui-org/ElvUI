@@ -38,7 +38,7 @@ end
 
 local function ClassTrainerScrollUpdateChild(button)
 	if not button.IsSkinned then
-		if not button.icon then -- Forever category headers
+		if not button.icon then -- category headers
 			HandleCategory(button)
 		else
 			S:HandleIcon(button.icon, true)
@@ -112,7 +112,7 @@ local function SkinMainline()
 	ClassTrainerStatusBar.rankText:Point('CENTER', ClassTrainerStatusBar, 'CENTER')
 	E:RegisterStatusBar(ClassTrainerStatusBar)
 
-	local money = E.Forever and ClassTrainerFrame.money or _G.ClassTrainerFrameMoneyFrame
+	local money = ClassTrainerFrame.money
 	money:CreateBackdrop('Transparent')
 	money.backdrop:SetOutside(money, 4, 4)
 
