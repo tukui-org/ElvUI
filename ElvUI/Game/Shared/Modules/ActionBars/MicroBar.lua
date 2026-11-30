@@ -317,7 +317,7 @@ do
 		wipe(added)
 
 		local microMenu = _G.MicroMenu
-		local addedButtons = microMenu and microMenu.RefreshButtons and microMenu.addedButtons
+		local addedButtons = (microMenu and microMenu.RefreshButtons) and microMenu.addedButtons
 		if addedButtons then
 			for _, button in next, addedButtons do
 				added[button] = true
