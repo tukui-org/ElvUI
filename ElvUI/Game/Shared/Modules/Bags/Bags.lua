@@ -165,19 +165,19 @@ B.GearFilters = {
 }
 
 B.WarbandBanks = {
-	[BagIndex.AccountBankTab_1 or 12] = 1,
-	[BagIndex.AccountBankTab_2 or 13] = 2,
-	[BagIndex.AccountBankTab_3 or 14] = 3,
-	[BagIndex.AccountBankTab_4 or 15] = 4,
-	[BagIndex.AccountBankTab_5 or 16] = 5
+	[BagIndex.AccountBankTab_1 or 15] = 1,
+	[BagIndex.AccountBankTab_2 or 16] = 2,
+	[BagIndex.AccountBankTab_3 or 17] = 3,
+	[BagIndex.AccountBankTab_4 or 18] = 4,
+	[BagIndex.AccountBankTab_5 or 19] = 5
 }
 
 B.WarbandIndexs = {
-	BagIndex.AccountBankTab_1 or 12,
-	BagIndex.AccountBankTab_2 or 13,
-	BagIndex.AccountBankTab_3 or 14,
-	BagIndex.AccountBankTab_4 or 15,
-	BagIndex.AccountBankTab_5 or 16
+	BagIndex.AccountBankTab_1 or 15,
+	BagIndex.AccountBankTab_2 or 16,
+	BagIndex.AccountBankTab_3 or 17,
+	BagIndex.AccountBankTab_4 or 18,
+	BagIndex.AccountBankTab_5 or 19
 }
 
 if E.Modern then
@@ -197,13 +197,17 @@ if E.Modern then
 
 	-- Forever has a base bank plus eight bank bags
 	if E.Forever then
-		B.CharacterBanks[BagIndex.CharacterBankTab_7] = 7
-		B.CharacterBanks[BagIndex.CharacterBankTab_8] = 8
-		B.CharacterBanks[BagIndex.CharacterBankTab_9] = 9
+		local tab7 = BagIndex.CharacterBankTab_7 or 12
+		local tab8 = BagIndex.CharacterBankTab_8 or 13
+		local tab9 = BagIndex.CharacterBankTab_9 or 14
 
-		tinsert(B.CharacterBankIndexs, BagIndex.CharacterBankTab_7)
-		tinsert(B.CharacterBankIndexs, BagIndex.CharacterBankTab_8)
-		tinsert(B.CharacterBankIndexs, BagIndex.CharacterBankTab_9)
+		B.CharacterBanks[tab7] = 7
+		B.CharacterBanks[tab8] = 8
+		B.CharacterBanks[tab9] = 9
+
+		tinsert(B.CharacterBankIndexs, tab7)
+		tinsert(B.CharacterBankIndexs, tab8)
+		tinsert(B.CharacterBankIndexs, tab9)
 	end
 
 	tinsert(B.GearFilters, FILTER_FLAG_REAGENTS)
