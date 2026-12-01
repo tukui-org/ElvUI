@@ -33,6 +33,7 @@ General.args.useAltKey = ACH:Toggle(L["Use Alt Key"], L["Checked: Holding Alt wi
 General.args.autoClosePetBattleLog = ACH:Toggle(L["Auto-Close Pet Battle Log"], nil, 9, nil, nil, nil, nil, nil, nil, not (E.Retail or E.Mists))
 General.args.useBTagName = ACH:Toggle(L["Use Real ID BattleTag"], L["Use BattleTag instead of Real ID names in chat. Chat History will always use BattleTag."], 10)
 General.args.socialQueueMessages = ACH:Toggle(L["Quick Join Messages"], L["Show clickable Quick Join messages inside of the chat."], 11, nil, nil, nil, nil, nil, nil, not E.Retail)
+General.args.copyChatLines = ACH:Toggle(L["Copy Chat Lines"], L["Adds an arrow in front of the chat lines to copy the entire line."], 12)
 General.args.hideCopyButton = ACH:Toggle(L["Hide Copy Button"], nil, 13, nil, nil, nil, nil, function(_, value) E.db.chat.hideCopyButton = value CH:ToggleCopyChatButtons() end)
 General.args.mentorshipIcon = ACH:Toggle(L["Mentorship Icon"], L["Display Mentorship status icon before names."], 14, nil, nil, nil, nil, nil, nil, not E.Retail)
 General.args.recentAllyIcon = ACH:Toggle(L["Recent Ally Icon"], L["Display Recent Ally icon after names in chat (excludes whispers and emotes)."], 15, nil, nil, nil, nil, nil, nil, not E.Modern)

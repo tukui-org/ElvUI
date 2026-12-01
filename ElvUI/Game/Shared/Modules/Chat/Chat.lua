@@ -19,6 +19,7 @@ local CreateFrame = CreateFrame
 local FlashClientIcon = FlashClientIcon
 local GetBNPlayerCommunityLink = GetBNPlayerCommunityLink
 local GetChannelName = GetChannelName
+local GetCursorPosition = GetCursorPosition
 local GetNumGroupMembers = GetNumGroupMembers
 local GetPlayerCommunityLink = GetPlayerCommunityLink
 local GetPlayerInfoByGUID = GetPlayerInfoByGUID
@@ -1128,7 +1129,7 @@ end
 
 function CH:AddMessageEdits(frame, msg, isHistory, historyTime)
 	local msgProtected = CH:MessageIsProtected(msg)
-	if not msgProtected and (strmatch(msg, '^%s*$') or strmatch(msg, '^|Helvtime|h')) then
+	if not msgProtected and (strmatch(msg, '^%s*$') or strmatch(msg, '^|Helvtime|h') or strmatch(msg, '^|Hcpl:')) then
 		return msg
 	end
 
@@ -1148,6 +1149,10 @@ function CH:AddMessageEdits(frame, msg, isHistory, historyTime)
 		else
 			msg = format('|Helvtime|h[%s]|h %s', timeStamp, msg)
 		end
+	end
+
+	if CH.db.copyChatLines then
+		msg = format('|Hcpl:%s|h%s|h %s', frame:GetID(), E:TextureString(E.Media.Textures.ArrowRight, ':14'), msg)
 	end
 
 	return msg
@@ -1734,6 +1739,33 @@ function CH:SetChatEditBoxMessage(msg)
 	ChatFrameEditBox:HighlightText()
 end
 
+local function HyperLinkedCPL(data)
+	local chatID = strsub(data, 5)
+	local chat = _G[format('ChatFrame%d', chatID)]
+	if not chat then return end
+
+	local cursorX, cursorY = GetCursorPosition()
+	local scale = chat:GetEffectiveScale() --blizzard does this with `scale = UIParent:GetScale()`
+	local posX, posY = (cursorX / scale), (cursorY / scale)
+
+	local _, index = chat:FindCharacterAndLineIndexAtCoordinate(posX, posY)
+	if not index then return end
+
+	local line = chat.visibleLines and chat.visibleLines[index]
+	local msg = line and line.messageInfo and line.messageInfo.message
+	if msg and not CH:MessageIsProtected(msg) then
+		msg = gsub(msg,'|c(%x-)|H(.-)|h(.-)|h|r','\10c%1\10H%2\10h%3\10h\10r') -- strip colors and trim but not hyperlinks
+		msg = gsub(msg,'||','\11') -- for printing item lines from /dump, etc
+		msg = E:StripString(removeIconFromLine(msg))
+		msg = gsub(msg,'\11','||')
+		msg = gsub(msg,'\10c(%x-)\10H(.-)\10h(.-)\10h\10r','|c%1|H%2|h%3|h|r')
+
+		if msg ~= '' then
+			CH:SetChatEditBoxMessage(msg)
+		end
+	end
+end
+
 local function HyperLinkedSQU(data)
 	if strsub(data, 1, 3) == 'squ' then
 		if not _G.QuickJoinFrame:IsShown() then
@@ -1758,6 +1790,7 @@ end
 
 do
 	local funcs = {
+		cpl = HyperLinkedCPL,
 		squ = HyperLinkedSQU,
 		url = HyperLinkedURL
 	}
@@ -4140,6 +4173,7 @@ function CH:Initialize()
 		_G.WIM.RegisterWidgetTrigger('chat_display', 'whisper,chat,w2w,demo', 'OnHyperlinkClick', function(frame) CH.clickedframe = frame end)
 		_G.WIM.RegisterItemRefHandler('url', HyperLinkedURL)
 		_G.WIM.RegisterItemRefHandler('squ', HyperLinkedSQU)
+		_G.WIM.RegisterItemRefHandler('cpl', HyperLinkedCPL)
 	end
 
 	for _, event in pairs(FindURL_Events) do

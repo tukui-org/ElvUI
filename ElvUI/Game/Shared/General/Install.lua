@@ -374,6 +374,7 @@ function E:LayoutAnniversary()
 	E.db.bags.transparent = true
 	E.db.bags.vendorGrays.enable = true
 	E.db.chat.chatHistory = false
+	E.db.chat.copyChatLines = true
 	E.db.chat.customTimeColor = E:NewColorTable(0.607, 0.6, 0.596, 1)
 	E.db.chat.editBoxPosition = 'ABOVE_CHAT_INSIDE'
 	E.db.chat.fadeTabsNoBackdrop = false
@@ -960,6 +961,7 @@ function E:LayoutNormal()
 	E.db.chat.panelHeight = 236
 	E.db.chat.panelWidth = 472
 	E.db.chat.tabFontSize = 12
+	E.db.chat.copyChatLines = true
 	--DataBars
 	E.db.databars.threat.height = 24
 	E.db.databars.threat.width = 472
