@@ -1480,7 +1480,6 @@ P.chat = {
 	tabFont = 'PT Sans Narrow',
 	tabFontSize = 12,
 	tabFontOutline = 'SHADOW',
-	copyChatLines = false,
 	useBTagName = false,
 	panelColor = { r = 0.06, g = 0.06, b = 0.06, a = 0.8 },
 	pinVoiceButtons = true,
