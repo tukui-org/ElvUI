@@ -28,8 +28,8 @@ local FontMap = {
 }
 
 local IgnoreSlug = {
-	[_G.QuestFont] = E.Mists or E.TBC or E.Classic or E.Forever
-} -- this will break the `instantQuestText` and prevent the text from rendering correctly
+	[_G.QuestFont] = true -- this will break the `instantQuestText` and prevent the text from rendering correctly
+}
 
 FontMap.questtext		= { object = _G.QuestFont }
 FontMap.questtitle		= { object = _G.QuestTitleFont }
