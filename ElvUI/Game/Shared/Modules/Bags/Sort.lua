@@ -655,8 +655,7 @@ function B.Stack(sourceBags, targetBags, canMove)
 						targetItems[itemID] = (targetItems[itemID] > 1) and (targetItems[itemID] - 1) or nil
 					end
 
-					if bagStacks[sourceSlot] == 0 then
-						targetItems[itemID] = (targetItems[itemID] > 1) and (targetItems[itemID] - 1) or nil
+					if not bagIDs[sourceSlot] then -- source fully merged; UpdateLocation clears it rather than setting 0
 						break
 					end
 
