@@ -351,18 +351,6 @@ function NP:Update_Auras(nameplate)
 			nameplate.Auras = nil
 		end
 
-		if db.debuffs.enable then
-			nameplate.Debuffs = nameplate.Debuffs_
-			NP:Configure_Auras(nameplate, 'Debuffs')
-
-			if not E.Modern then
-				nameplate.Debuffs:Show()
-			end
-		elseif nameplate.Debuffs then
-			nameplate.Debuffs:Hide()
-			nameplate.Debuffs = nil
-		end
-
 		if db.buffs.enable then
 			nameplate.Buffs = nameplate.Buffs_
 			NP:Configure_Auras(nameplate, 'Buffs')
@@ -373,6 +361,18 @@ function NP:Update_Auras(nameplate)
 		elseif nameplate.Buffs then
 			nameplate.Buffs:Hide()
 			nameplate.Buffs = nil
+		end
+
+		if db.debuffs.enable then
+			nameplate.Debuffs = nameplate.Debuffs_
+			NP:Configure_Auras(nameplate, 'Debuffs')
+
+			if not E.Modern then
+				nameplate.Debuffs:Show()
+			end
+		elseif nameplate.Debuffs then
+			nameplate.Debuffs:Hide()
+			nameplate.Debuffs = nil
 		end
 	elseif E.Modern then
 		NP:AuraContainer_RemoveActive(nameplate)
