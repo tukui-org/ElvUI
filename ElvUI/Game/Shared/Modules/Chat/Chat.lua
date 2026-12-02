@@ -1193,39 +1193,26 @@ do
 	end
 end
 
-local function ColorizeLine(text, r, g, b)
-	local hexCode = E:RGBToHex(r, g, b)
-	return format('%s%s|r', hexCode, text)
-end
-
-local copyLines = {}
-function CH:GetLines(frame)
-	local index = 1
-	for i = 1, frame:GetNumMessages() do
+function CH:GetTextLines(frame)
+	local total, text = frame:GetNumMessages()
+	for i = 1, total do
 		local msg, r, g, b = frame:GetMessageInfo(i)
 		if msg and not CH:MessageIsProtected(msg) then
-			r, g, b = r or 1, g or 1, b or 1	-- Set fallback color values
-			msg = removeIconFromLine(msg)		-- Remove icons
-			msg = ColorizeLine(msg, r, g, b)	-- Add text color
-			copyLines[index] = msg
-			index = index + 1
+			local hexCode = E:RGBToHex(r or 1, g or 1, b or 1)
+			text = format('%s%s%s|r \n', text or '', hexCode, strtrim(removeIconFromLine(msg)))
 		end
 	end
 
-	return index - 1
+	if text then
+		return gsub(text, '%s\n$', '')
+	end
 end
 
 function CH:CopyChat(frame)
-	if not CH.CopyChatFrame:IsShown() then
-		local count = CH:GetLines(frame)
-		local text = tconcat(copyLines, ' \n', 1, count)
+	local switch = not CH.CopyChatFrame:IsShown()
 
-		CH.CopyChatFrameEditBox:SetText(text)
-		CH.CopyChatFrame:Show()
-	else
-		CH.CopyChatFrameEditBox:SetText('')
-		CH.CopyChatFrame:Hide()
-	end
+	CH.CopyChatFrame:SetShown(switch)
+	CH.CopyChatFrameEditBox:SetText(switch and CH:GetTextLines(frame) or '')
 end
 
 function CH:GetOwner(tab)
