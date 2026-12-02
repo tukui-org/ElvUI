@@ -1194,8 +1194,8 @@ do
 end
 
 function CH:GetTextLines(frame)
-	local total, text = frame:GetNumMessages()
-	for i = 1, total do
+	local text
+	for i = 1, frame:GetNumMessages() do
 		local msg, r, g, b = frame:GetMessageInfo(i)
 		if msg and not CH:MessageIsProtected(msg) then
 			local hexCode = E:RGBToHex(r or 1, g or 1, b or 1)
