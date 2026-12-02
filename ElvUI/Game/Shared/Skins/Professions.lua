@@ -193,6 +193,7 @@ local function HandleRewardButton(button)
 	button:StripTextures()
 
 	S:HandleIcon(button.Icon, true)
+	S:HandleItemButtonCrop(button)
 	S:HandleIconBorder(button.IconBorder, button.Icon.backdrop)
 end
 
