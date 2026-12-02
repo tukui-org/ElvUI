@@ -1,3 +1,9 @@
+### Version 16.04 [ December 2nd 2026 ]
+*   Font scaling is now smoothed when slugged.
+*   Font Slug breaking quest text being displayed (on Retail).
+*   Small locale update for chinese. (Thanks zzcbun)
+*   Profession crafter reward items not showing an icon.
+
 ### Version 16.03 [ December 1st 2026 ]
 *   Nameplate Quest Icon detection improved to prevent the wrong icon being displayed.
 *   Shaman totem bar icons not updating. (Thanks lupo)
