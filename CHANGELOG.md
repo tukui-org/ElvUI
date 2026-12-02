@@ -1,3 +1,19 @@
+### Version 16.03 [ December 1st 2026 ]
+*   Nameplate Quest Icon detection improved to prevent the wrong icon being displayed.
+*   Shaman totem bar icons not updating. (Thanks lupo)
+*   Minimap error when Blizzard checks pending mail.
+*   Nameplates tank colors should work on Forever.
+*   Chat editbox error prevented in some cases with other addons. (Thanks Loukky)
+*   Catalog shop skin updated for Wrath. (Thanks zzcbun)
+*   NPC Title tag not matching all units properly.
+*   Static Player Nameplate had missing Auras. (Thanks Dmitrijv)
+*   Gold Datatext not displaying correct amounts.
+*   Bag icons not updating with Gamepad active.
+*   Tooltip target names now display first and last on Forever.
+*   Chat copy arrow functionality updated (due to secrets, it only works for the current session).
+*   Chat copy frame button optimized slightly.
+*   Static Player Nameplate sometimes had a setpoint error.
+
 ### Version 16.02 [ November 22nd 2026 ]
 *   Datatext for Ammo added to Forever.
 *   Quest icons for Nameplates and Quest Tags should work again on Forever.
