@@ -9,7 +9,7 @@ local gsub, strfind, gmatch, format = gsub, strfind, gmatch, format
 local ipairs, sort, wipe, time, difftime = ipairs, sort, wipe, time, difftime
 local pairs, unpack, select, pcall, next, tonumber, type = pairs, unpack, select, pcall, next, tonumber, type
 local strlower, strsub, strlen, strupper, strtrim, strmatch = strlower, strsub, strlen, strupper, strtrim, strmatch
-local tostring, tinsert, tremove, tconcat = tostring, tinsert, tremove, table.concat
+local tostring, tinsert, tremove = tostring, tinsert, tremove
 
 local Ambiguate = Ambiguate
 local BetterDate = TimeUtil and TimeUtil.BetterDate or BetterDate
