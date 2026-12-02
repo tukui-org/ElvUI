@@ -78,6 +78,10 @@ function E:SetFont(obj, font, size, style, sR, sG, sB, sA, sX, sY, r, g, b, a)
 		obj:SetScaleAnimationMode(slug and FontStringScaleAnimationMode.Vertex or FontStringScaleAnimationMode.FontSize)
 	end
 
+	if obj.SetSmoothScaling then
+		obj:SetSmoothScaling(not not slug)
+	end
+
 	obj:SetFont(font, size, style)
 	E:SetFontShadow(obj, style, shadow, sR, sG, sB, sA, sX, sY)
 

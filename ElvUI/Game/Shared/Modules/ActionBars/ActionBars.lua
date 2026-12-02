@@ -1550,6 +1550,10 @@ do
 			hotkey:SetScaleAnimationMode((not rangeIndicator and slug) and FontStringScaleAnimationMode.Vertex or FontStringScaleAnimationMode.FontSize)
 		end
 
+		if hotkey.SetSmoothScaling then
+			hotkey:SetSmoothScaling(not rangeIndicator and not not slug)
+		end
+
 		if not button.useMasque then
 			hotkey:SetJustifyH(justify)
 			hotkey:ClearAllPoints()

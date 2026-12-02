@@ -1494,6 +1494,10 @@ local function UpdateTextElement(button, element, config, defaultFont, fromRange
 		element:SetScaleAnimationMode((not rangeIndicator and config.font.slug) and FontStringScaleAnimationMode.Vertex or FontStringScaleAnimationMode.FontSize)
 	end
 
+	if element.SetSmoothScaling then
+		element:SetSmoothScaling(not rangeIndicator and not not config.font.slug)
+	end
+
 	if fromRange and button.outOfRange then
 		element:SetVertexColor(unpack(button.config.colors.range))
 	elseif rangeIndicator then
