@@ -84,7 +84,7 @@ local function SkinButton(button)
 	button.icon:SetTexCoords()
 	S:HandleItemButtonCrop(button)
 
-	if E.Forever then
+	if E.Modern then
 		-- Bag icon in empty slots
 		button.EmptyBagIcon:SetInside()
 		button.EmptyBagIcon:SetTexCoords()

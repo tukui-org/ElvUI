@@ -7,9 +7,7 @@ local hooksecurefunc = hooksecurefunc
 
 local CreateFrame = CreateFrame
 local GetProfessionInfo = GetProfessionInfo
-local GetSpellBookItemInfo = C_SpellBook.GetSpellBookItemInfo
 local IsPassiveSpell = IsPassiveSpell
-local SpellBookSpellBank = Enum.SpellBookSpellBank
 local SpellBook_GetWhatChangedItem = SpellBook_GetWhatChangedItem
 
 local barColor = { 0, .86, 0 }
@@ -38,39 +36,11 @@ local function ProfessionButtonUpdate(button)
 	if not parent or not parent.spellOffset then return end
 
 	local spellIndex = button:GetID() + parent.spellOffset
-
-	local isPassive
-	if E.Retail then
-		local spellBookItemInfo = GetSpellBookItemInfo(spellIndex, SpellBookSpellBank.Player)
-		isPassive = spellBookItemInfo and spellBookItemInfo.isPassive
-	else
-		isPassive = IsPassiveSpell(spellIndex, _G.SpellBookFrame.bookType)
-	end
-
-	if isPassive then
+	if IsPassiveSpell(spellIndex, _G.SpellBookFrame.bookType) then
 		button.highlightTexture:SetColorTexture(1, 1, 1, 0)
 	else
 		button.highlightTexture:SetColorTexture(1, 1, 1, .25)
 	end
-
-	-- Mists shows these on the spellbook pages, which are never stripped
-	if E.Retail and E.private.skins.parchmentRemoverEnable then
-		button.spellString:SetTextColor(1, 1, 1)
-		button.subSpellString:SetTextColor(1, 1, 1)
-	end
-end
-
-local function ProfessionsUpdateButtons(frame)
-	ProfessionButtonUpdate(frame.SpellButton1)
-	ProfessionButtonUpdate(frame.SpellButton2)
-end
-
-local function ProfessionsBookFrameUpdate()
-	ProfessionsUpdateButtons(_G.PrimaryProfession1)
-	ProfessionsUpdateButtons(_G.PrimaryProfession2)
-	ProfessionsUpdateButtons(_G.SecondaryProfession1)
-	ProfessionsUpdateButtons(_G.SecondaryProfession2)
-	ProfessionsUpdateButtons(_G.SecondaryProfession3)
 end
 
 local function HandleSkillButton(button)
@@ -89,15 +59,11 @@ local function HandleSkillButton(button)
 end
 
 local function SkinProfessions()
-	for _, button in next, { _G.PrimaryProfession1, _G.PrimaryProfession2, _G.SecondaryProfession1, _G.SecondaryProfession2, _G.SecondaryProfession3, E.Mists and _G.SecondaryProfession4 or nil } do
+	for _, button in next, { _G.PrimaryProfession1, _G.PrimaryProfession2, _G.SecondaryProfession1, _G.SecondaryProfession2, _G.SecondaryProfession3, _G.SecondaryProfession4 } do
 		button.missingHeader:SetTextColor(1, 1, 0)
 
 		-- Mists shows this on the spellbook pages, which are never stripped
-		if E.Retail then
-			button.missingText:SetTextColor(1, 1, 1)
-		else
-			button.missingText:SetTextColor(0, 0, 0)
-		end
+		button.missingText:SetTextColor(0, 0, 0)
 
 		local a, b, c, _, e = button.statusBar:GetPoint()
 		button.statusBar:Point(a, b, c, 0, e)
@@ -139,12 +105,46 @@ local function SkinProfessions()
 	end
 
 	hooksecurefunc('FormatProfession', FormatProfessionHook)
+	hooksecurefunc('UpdateProfessionButton', ProfessionButtonUpdate)
+end
 
-	if E.Retail then
-		hooksecurefunc('ProfessionsBookFrame_Update', ProfessionsBookFrameUpdate)
-	else
-		hooksecurefunc('UpdateProfessionButton', ProfessionButtonUpdate)
+-- Retail ProfessionsBookFrame cards
+local function HandleBookProfession(frame)
+	frame.missingHeader:SetTextColor(1, 1, 0)
+	frame.missingText:SetTextColor(1, 1, 1)
+
+	local statusBar = frame.StatusBar
+	local a, b, c, _, e = statusBar:GetPoint()
+	statusBar:Point(a, b, c, 0, e)
+	statusBar.rankText:Point('CENTER')
+	S:HandleStatusBar(statusBar, barColor)
+
+	if a == 'BOTTOMLEFT' then
+		frame.Rank:Point('BOTTOMLEFT', statusBar, 'TOPLEFT', 0, 4)
+	elseif a == 'TOPLEFT' then
+		frame.Rank:Point('TOPLEFT', frame.ProfessionName, 'BOTTOMLEFT', 0, -20)
 	end
+
+	-- Primary professions only
+	local icon = frame.icon
+	if icon then
+		S:HandleIcon(icon)
+
+		frame:StripTextures()
+		frame.ProfessionName:Point('TOPLEFT', 100, -4)
+
+		frame:CreateBackdrop(nil, nil, nil, nil, nil, nil, nil, true)
+		frame.backdrop.Center:SetDrawLayer('BORDER', -1)
+		frame.backdrop:SetOutside(icon)
+		frame.backdrop:SetBackdropColor(0, 0, 0, 1)
+		frame.backdrop.callbackBackdropColor = ClearBackdrop
+
+		icon:SetDesaturated(false)
+		icon:SetAlpha(1)
+	end
+
+	S:HandleProfessionButton(frame.SpellButton1)
+	S:HandleProfessionButton(frame.SpellButton2)
 end
 
 local function SpellButtonHighlight(texture, path)
@@ -464,7 +464,8 @@ local function SkinClassicSpellBook()
 end
 
 function S:Blizzard_ProfessionsBook()
-	S:HandleFrame(_G.ProfessionsBookFrame)
+	local ProfessionsBookFrame = _G.ProfessionsBookFrame
+	S:HandleFrame(ProfessionsBookFrame)
 
 	if E.global.general.disableTutorialButtons then
 		_G.ProfessionsBookFrameTutorialButton:Kill()
@@ -472,8 +473,10 @@ function S:Blizzard_ProfessionsBook()
 		_G.ProfessionsBookFrameTutorialButton.Ring:Hide()
 	end
 
-	--Profession Tab
-	SkinProfessions()
+	local content = ProfessionsBookFrame.ProfessionsContentFrame
+	for _, frame in next, { content.PrimaryProfession1, content.PrimaryProfession2, content.SecondaryProfession1, content.SecondaryProfession2, content.SecondaryProfession3 } do
+		HandleBookProfession(frame)
+	end
 end
 
 function S:SpellBookFrame()

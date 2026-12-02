@@ -38,7 +38,7 @@ end
 
 local function ClassTrainerScrollUpdateChild(button)
 	if not button.IsSkinned then
-		if not button.icon then -- Forever category headers
+		if not button.icon then -- category headers
 			HandleCategory(button)
 		else
 			S:HandleIcon(button.icon, true)
@@ -80,7 +80,7 @@ local function SetSelection()
 	end
 end
 
-local function SkinMainline()
+local function SkinModern()
 	_G.ClassTrainerFrameSkillStepButton:StripTextures()
 	_G.ClassTrainerFrameBottomInset:StripTextures()
 	_G.ClassTrainerFramePortrait:Kill()
@@ -112,7 +112,7 @@ local function SkinMainline()
 	ClassTrainerStatusBar.rankText:Point('CENTER', ClassTrainerStatusBar, 'CENTER')
 	E:RegisterStatusBar(ClassTrainerStatusBar)
 
-	local money = E.Forever and ClassTrainerFrame.money or _G.ClassTrainerFrameMoneyFrame
+	local money = ClassTrainerFrame.money
 	money:CreateBackdrop('Transparent')
 	money.backdrop:SetOutside(money, 4, 4)
 
@@ -123,7 +123,7 @@ local function SkinMainline()
 	end
 end
 
-local function SkinClassic()
+local function SkinLegacy()
 	local ClassTrainerFrame = _G.ClassTrainerFrame
 	S:HandleFrame(ClassTrainerFrame, true, nil, 11, -12, -32, 76)
 
@@ -170,8 +170,8 @@ end
 
 function S:Blizzard_TrainerUI()
 	if E.Modern then
-		SkinMainline()
+		SkinModern()
 	else
-		SkinClassic()
+		SkinLegacy()
 	end
 end

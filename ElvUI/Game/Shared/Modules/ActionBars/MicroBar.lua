@@ -20,6 +20,7 @@ AB.MICRO_BUTTONS = {
 	'SpellbookMicroButton',
 	'ProfessionMicroButton',
 	'TalentMicroButton',
+	'ScribeMicroButton',
 	not E.Forever and 'PlayerSpellsMicroButton' or nil,
 	not E.Forever and 'AchievementMicroButton' or nil,
 	'LegacyMicroButton',
@@ -300,6 +301,7 @@ end
 do
 	local unsorted = {}
 	local sorted = {}
+	local added = {}
 	local sorting = {
 		MainMenuMicroButton = E.Retail and 12 or 13,
 		StoreMicroButton = E.Retail and 11 or 12,
@@ -312,10 +314,19 @@ do
 	function AB:ShownMicroButtons()
 		wipe(unsorted)
 		wipe(sorted)
+		wipe(added)
+
+		local microMenu = _G.MicroMenu
+		local addedButtons = (microMenu and microMenu.RefreshButtons) and microMenu.addedButtons
+		if addedButtons then
+			for _, button in next, addedButtons do
+				added[button] = true
+			end
+		end
 
 		for _, name in next, AB.MICRO_BUTTONS do
 			local button = _G[name]
-			if button and button:IsShown() then
+			if button and button:IsShown() and (not addedButtons or added[button]) then
 				local order = sorting[name]
 				if order then
 					tinsert(unsorted, order, name)
@@ -445,6 +456,14 @@ function AB:UpdateHelpTicketButtonAnchor()
 	end
 end
 
+function AB:MicroMenuRefreshButtons()
+	for _, button in next, self.addedButtons do
+		if button:GetParent() ~= microBar then
+			button:SetParent(microBar)
+		end
+	end
+end
+
 function AB:MicroBar_PostDrag()
 	AB:HandleTicketButton()
 end
@@ -499,6 +518,10 @@ function AB:SetupMicroBar()
 		end
 
 		hooksecurefunc(microMenu, 'UpdateHelpTicketButtonAnchor', AB.UpdateHelpTicketButtonAnchor)
+
+		if microMenu.RefreshButtons then
+			hooksecurefunc(microMenu, 'RefreshButtons', AB.MicroMenuRefreshButtons)
+		end
 	end
 
 	if not E.Retail then

@@ -119,9 +119,9 @@ local CHARACTERBANKTAB_CONTAINER = BagIndex.Characterbanktab
 local BACKPACK_CONTAINER = BagIndex.Backpack
 local KEYRING_CONTAINER = BagIndex.Keyring
 local REAGENT_CONTAINER = E.Modern and BagIndex.ReagentBag or math.huge
-local CHARACTERBANK_TYPE = (Enum.BankType and Enum.BankType.Character) or 0
-local WARBANDBANK_TYPE = (Enum.BankType and Enum.BankType.Account) or 2
-local WARBAND_UNTIL_EQUIPPED = (Enum.ItemBind and Enum.ItemBind.ToBnetAccountUntilEquipped) or 9
+local CHARACTERBANK_TYPE = Enum.BankType.Character or 0
+local WARBANDBANK_TYPE = Enum.BankType.Account or 2
+local WARBAND_UNTIL_EQUIPPED = Enum.ItemBind.ToBnetAccountUntilEquipped or 9
 local MAIL_INTERACTION = Enum.PlayerInteractionType.MailInfo
 
 local BAG_FILTER_ASSIGN_TO = BAG_FILTER_ASSIGN_TO
@@ -165,19 +165,19 @@ B.GearFilters = {
 }
 
 B.WarbandBanks = {
-	[BagIndex.AccountBankTab_1 or 12] = 1,
-	[BagIndex.AccountBankTab_2 or 13] = 2,
-	[BagIndex.AccountBankTab_3 or 14] = 3,
-	[BagIndex.AccountBankTab_4 or 15] = 4,
-	[BagIndex.AccountBankTab_5 or 16] = 5
+	[BagIndex.AccountBankTab_1 or 15] = 1,
+	[BagIndex.AccountBankTab_2 or 16] = 2,
+	[BagIndex.AccountBankTab_3 or 17] = 3,
+	[BagIndex.AccountBankTab_4 or 18] = 4,
+	[BagIndex.AccountBankTab_5 or 19] = 5
 }
 
 B.WarbandIndexs = {
-	BagIndex.AccountBankTab_1 or 12,
-	BagIndex.AccountBankTab_2 or 13,
-	BagIndex.AccountBankTab_3 or 14,
-	BagIndex.AccountBankTab_4 or 15,
-	BagIndex.AccountBankTab_5 or 16
+	BagIndex.AccountBankTab_1 or 15,
+	BagIndex.AccountBankTab_2 or 16,
+	BagIndex.AccountBankTab_3 or 17,
+	BagIndex.AccountBankTab_4 or 18,
+	BagIndex.AccountBankTab_5 or 19
 }
 
 if E.Modern then
@@ -197,13 +197,17 @@ if E.Modern then
 
 	-- Forever has a base bank plus eight bank bags
 	if E.Forever then
-		B.CharacterBanks[BagIndex.CharacterBankTab_7] = 7
-		B.CharacterBanks[BagIndex.CharacterBankTab_8] = 8
-		B.CharacterBanks[BagIndex.CharacterBankTab_9] = 9
+		local tab7 = BagIndex.CharacterBankTab_7 or 12
+		local tab8 = BagIndex.CharacterBankTab_8 or 13
+		local tab9 = BagIndex.CharacterBankTab_9 or 14
 
-		tinsert(B.CharacterBankIndexs, BagIndex.CharacterBankTab_7)
-		tinsert(B.CharacterBankIndexs, BagIndex.CharacterBankTab_8)
-		tinsert(B.CharacterBankIndexs, BagIndex.CharacterBankTab_9)
+		B.CharacterBanks[tab7] = 7
+		B.CharacterBanks[tab8] = 8
+		B.CharacterBanks[tab9] = 9
+
+		tinsert(B.CharacterBankIndexs, tab7)
+		tinsert(B.CharacterBankIndexs, tab8)
+		tinsert(B.CharacterBankIndexs, tab9)
 	end
 
 	tinsert(B.GearFilters, FILTER_FLAG_REAGENTS)
@@ -1252,10 +1256,8 @@ function B:LayoutCustomBank(f, bankID, buttonSize, buttonSpacing, numColumns, ba
 	end
 
 	local data = B:BankTab_PurchasedData(bankType)
-
-	-- Forever bank bags show together like the classic bank, toggled per bag from the bag bar
-	local combined = E.Forever or db[isWarband and 'warbandCombined' or 'bankCombined']
-	local isSplit, bagSpacing, numSpaced, numRows, lastSlot, lastRow, totalSlots = db.split[keySplit], db.split[isWarband and 'warbandSpacing' or 'bankSpacing'], 0, 0
+	local combined = E.Forever or db[isWarband and 'warbandCombined' or 'bankCombined'] -- Forever bank bags show together like the classic bank, toggled per bag from the bag bar
+	local isSplit, bagSpacing, numSpaced, numRows, lastSlot, lastRow, totalSlots = db.splitContainer[keySplit], db.splitContainer[isWarband and 'warbandSpacing' or 'bankSpacing'], 0, 0
 	for index, tabID in next, (isWarband and B.WarbandIndexs) or B.CharacterBankIndexs do
 		B:BankTabs_UpdateIcon(f, tabID, data)
 
@@ -1263,7 +1265,7 @@ function B:LayoutCustomBank(f, bankID, buttonSize, buttonSpacing, numColumns, ba
 		f[key..index]:SetShown(showTab)
 
 		if showTab then
-			local tabSplit = (isSplit and db.split[keySplit..tabID]) and (B:GetContainerNumSlots(tabID) > 0)
+			local tabSplit = (isSplit and db.splitContainer[keySplit..tabID]) and (B:GetContainerNumSlots(tabID) > 0)
 			if tabSplit then numSpaced = numSpaced + 1 end
 			if numRows == 0 then numRows = 1 end
 
@@ -1298,9 +1300,9 @@ function B:Layout(isBank)
 	local containerWidth = warbandIndex and db.warbandWidth or (isBank and db.bankWidth) or db.bagWidth
 	local numContainerColumns = floor(containerWidth / (buttonSize + buttonSpacing))
 	local holderWidth = ((buttonSize + buttonSpacing) * numContainerColumns) - buttonSpacing
-	local bagSpacing = isBank and db.split.bankSpacing or db.split.bagSpacing
-	local professionSplit = (not E.Modern and isBank and db.split.alwaysProfessionBank) or db.split.alwaysProfessionBags
-	local isSplit = db.split[isBank and 'bank' or 'player']
+	local bagSpacing = isBank and db.splitContainer.bankSpacing or db.splitContainer.bagSpacing
+	local professionSplit = (not E.Modern and isBank and db.splitContainer.alwaysProfessionBank) or db.splitContainer.alwaysProfessionBags
+	local isSplit = db.splitContainer[isBank and 'bank' or 'player']
 	local reverseSlots = db.reverseSlots
 
 	f.totalSlots = 0
@@ -1377,7 +1379,7 @@ function B:Layout(isBank)
 				end
 
 				local mainBag = bagID ~= BANK_CONTAINER or bagID ~= BACKPACK_CONTAINER
-				local doSplit = db.split['bag'..bagID] or (professionSplit and B.ProfessionColors[bag.type])
+				local doSplit = db.splitContainer['bag'..bagID] or (professionSplit and B.ProfessionColors[bag.type])
 				local splitBag = isSplit and not not (mainBag and doSplit)
 
 				for slotID = 1, numSlots do

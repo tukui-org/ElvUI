@@ -10,6 +10,8 @@ local unpack, type, gsub, rad = unpack, type, gsub, rad
 local CreateFrame = CreateFrame
 local IsAddOnLoaded = C_AddOns.IsAddOnLoaded
 local GetItemButtonIconTexture = GetItemButtonIconTexture
+local GetSpellBookItemInfo = C_SpellBook.GetSpellBookItemInfo
+local SpellBookSpellBank = Enum.SpellBookSpellBank
 
 S.allowBypass = {}
 S.addonStorage = {}
@@ -1293,6 +1295,52 @@ do -- Large Side Tabs
 	end
 end
 
+do -- Profession Spell Buttons
+	local function ProfessionButton_UpdateButton(button)
+		local parent = button:GetParent()
+		if not parent.professionInitialized then return end
+
+		local info = GetSpellBookItemInfo(button:GetID() + parent.spellOffset, SpellBookSpellBank.Player)
+		button.highlightTexture:SetColorTexture(1, 1, 1, (info and info.isPassive) and 0 or 0.25)
+		button.spellString:SetTextColor(1, 1, 1)
+	end
+
+	-- Used in Retail ProfessionsBookFrame and Forever BookPage
+	function S:HandleProfessionButton(button)
+		if button.IsSkinned then return end
+
+		button:SetCheckedTexture(E.media.normTex)
+		button:SetPushedTexture(E.media.normTex)
+
+		local checked = button:GetCheckedTexture()
+		checked:SetColorTexture(1, 1, 1, 0.25)
+
+		local pushed = button:GetPushedTexture()
+		pushed:SetColorTexture(1, 1, 1, 0.5)
+
+		local icon = button.IconTexture
+		icon:RemoveMaskTexture(button.OutlineMask)
+		icon:SetInside()
+
+		S:HandleIcon(icon, true)
+		icon.backdrop.Center:SetDrawLayer('BACKGROUND', 1)
+
+		button.highlightTexture:SetInside(icon.backdrop)
+		button.IconTextureOverlay:SetAlpha(0)
+
+		local iconBorder = button.IconBorder
+		if iconBorder then
+			iconBorder:SetAlpha(0)
+		end
+
+		E:RegisterCooldown(button.cooldown)
+
+		hooksecurefunc(button, 'UpdateButton', ProfessionButton_UpdateButton)
+
+		button.IsSkinned = true
+	end
+end
+
 function S:HandleRotateButton(frame, width, height, noSize)
 	if frame.IsSkinned then return end
 
@@ -1755,7 +1803,7 @@ function S:HandleItemButton(b, setInside, ignoreParent)
 end
 
 function S:HandleItemButtonCrop(button)
-	if not E.Forever or button.lockedTexCoords then return end
+	if not E.Modern or button.lockedTexCoords then return end
 
 	local icon = GetItemButtonIconTexture(button)
 	if not icon then return end -- wat?

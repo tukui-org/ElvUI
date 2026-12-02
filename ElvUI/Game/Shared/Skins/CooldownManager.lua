@@ -7,23 +7,6 @@ local hooksecurefunc = hooksecurefunc
 
 local data = S:AddCallbackForAddon('Blizzard_CooldownViewer', nil, nil, nil, nil, nil, 'cooldownManager')
 
-do
-	local X, Y = 2, -1
-	function data:PositionViewerTab(_, _, _, x, y)
-		if x ~= X or y ~= Y then
-			self:ClearAllPoints()
-			self:SetPoint('TOPLEFT', _G.CooldownViewerSettings, 'TOPRIGHT', X, Y)
-		end
-	end
-end
-
-function data:PositionTabIcons(point)
-	if point == 'CENTER' then return end
-
-	self:ClearAllPoints()
-	self:SetPoint('CENTER')
-end
-
 function data:HandleHeaders(header)
 	header.HighlightMiddle:SetAlpha(0)
 	header.HighlightLeft:SetAlpha(0)
@@ -216,39 +199,11 @@ do
 end
 
 function data:HandleAbilityTabs(viewer)
-	if E.Forever then
-		for _, tab in next, viewer.TabButtons do
-			S:HandleLargeSideTab(tab)
-		end
-
-		S:LayoutLargeSideTabs(viewer, viewer.TabButtons)
-	else
-		for i, tab in next, { viewer.SpellsTab, viewer.AurasTab, viewer.GroupBuffsTab } do
-			tab:CreateBackdrop()
-			tab:Size(30, 40)
-
-			if i == 1 then
-				tab:ClearAllPoints()
-				tab:SetPoint('TOPLEFT', viewer, 'TOPRIGHT', 2, -1)
-
-				hooksecurefunc(tab, 'SetPoint', data.PositionViewerTab)
-			end
-
-			tab.Icon:ClearAllPoints()
-			tab.Icon:SetPoint('CENTER')
-			hooksecurefunc(tab.Icon, 'SetPoint', data.PositionTabIcons)
-
-			tab.Background:SetAlpha(0)
-			tab.TabGlow:SetAlpha(0)
-
-			tab.SelectedTexture:SetDrawLayer('ARTWORK')
-			tab.SelectedTexture:SetColorTexture(1, 0.82, 0, 0.3)
-			tab.SelectedTexture:SetAllPoints()
-
-			tab.HighlightTexture:SetColorTexture(1, 1, 1, 0.3)
-			tab.HighlightTexture:SetAllPoints()
-		end
+	for _, tab in next, viewer.TabButtons do
+		S:HandleLargeSideTab(tab)
 	end
+
+	S:LayoutLargeSideTabs(viewer, viewer.TabButtons)
 end
 
 function S:CooldownManager_HandleSettings(viewer)

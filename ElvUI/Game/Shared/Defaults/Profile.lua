@@ -541,7 +541,7 @@ P.bags = {
 		details = false,
 		progressBar = true,
 	},
-	split = {
+	splitContainer = {
 		bagSpacing = 5,
 		bankSpacing = 5,
 		warbandSpacing = 5,
@@ -590,16 +590,16 @@ for i = -3, E.Forever and 14 or 12 do
 	P.bags.shownBags[name] = true
 
 	if i >= 1 then
-		P.bags.split[name] = false
+		P.bags.splitContainer[name] = false
 	end
 end
 
 for id = 6, E.Forever and 14 or 11 do
-	P.bags.split['bank'..id] = false
+	P.bags.splitContainer['bank'..id] = false
 end
 
-for id = 12, 16 do
-	P.bags.split['warband'..id] = false
+for id = 15, 19 do
+	P.bags.splitContainer['warband'..id] = false
 end
 
 local NP_AuraSourceText = {

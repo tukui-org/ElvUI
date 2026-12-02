@@ -9,7 +9,7 @@ local gsub, strfind, gmatch, format = gsub, strfind, gmatch, format
 local ipairs, sort, wipe, time, difftime = ipairs, sort, wipe, time, difftime
 local pairs, unpack, select, pcall, next, tonumber, type = pairs, unpack, select, pcall, next, tonumber, type
 local strlower, strsub, strlen, strupper, strtrim, strmatch = strlower, strsub, strlen, strupper, strtrim, strmatch
-local tostring, tinsert, tremove, tconcat = tostring, tinsert, tremove, table.concat
+local tostring, tinsert, tremove = tostring, tinsert, tremove
 
 local Ambiguate = Ambiguate
 local BetterDate = TimeUtil and TimeUtil.BetterDate or BetterDate
@@ -19,7 +19,6 @@ local CreateFrame = CreateFrame
 local FlashClientIcon = FlashClientIcon
 local GetBNPlayerCommunityLink = GetBNPlayerCommunityLink
 local GetChannelName = GetChannelName
-local GetCursorPosition = GetCursorPosition
 local GetNumGroupMembers = GetNumGroupMembers
 local GetPlayerCommunityLink = GetPlayerCommunityLink
 local GetPlayerInfoByGUID = GetPlayerInfoByGUID
@@ -76,6 +75,7 @@ local GetChannelRuleset = C_ChatInfo.GetChannelRuleset
 local GetChannelRulesetForChannelID = C_ChatInfo.GetChannelRulesetForChannelID
 local GetChannelShortcutForChannelID = C_ChatInfo.GetChannelShortcutForChannelID
 local IsChannelRegionalForChannelID = C_ChatInfo.IsChannelRegionalForChannelID
+local GetChatLineText = C_ChatInfo.GetChatLineText
 
 local GetTitleIconTexture = C_Texture.GetTitleIconTexture
 local IsRecentAllyByGUID = C_RecentAllies and C_RecentAllies.IsRecentAllyByGUID
@@ -1127,7 +1127,7 @@ function CH:StyleChat(frame)
 	frame.styled = true
 end
 
-function CH:AddMessageEdits(frame, msg, isHistory, historyTime)
+function CH:AddMessageEdits(_, msg, chatLineID, isHistory, historyTime)
 	local msgProtected = CH:MessageIsProtected(msg)
 	if not msgProtected and (strmatch(msg, '^%s*$') or strmatch(msg, '^|Helvtime|h') or strmatch(msg, '^|Hcpl:')) then
 		return msg
@@ -1151,15 +1151,15 @@ function CH:AddMessageEdits(frame, msg, isHistory, historyTime)
 		end
 	end
 
-	if CH.db.copyChatLines then
-		msg = format('|Hcpl:%s|h%s|h %s', frame:GetID(), E:TextureString(E.Media.Textures.ArrowRight, ':14'), msg)
+	if chatLineID and CH.db.copyChatLines then
+		msg = format('|Hcpl:%s|h%s|h %s', chatLineID, E:TextureString(E.Media.Textures.ArrowRight, ':14'), msg)
 	end
 
 	return msg
 end
 
-function CH:AddMessage(msg, infoR, infoG, infoB, infoID, accessID, typeID, event, eventArgs, msgFormatter, isHistory, historyTime)
-	local body = CH:AddMessageEdits(self, msg, isHistory, historyTime)
+function CH:AddMessage(msg, infoR, infoG, infoB, infoID, accessID, typeID, event, eventArgs, msgFormatter, chatLineID, isHistory, historyTime)
+	local body = CH:AddMessageEdits(self, msg, chatLineID, isHistory, historyTime)
 	self.OldAddMessage(self, body, infoR, infoG, infoB, infoID, accessID, typeID, event, eventArgs, msgFormatter)
 end
 
@@ -1193,39 +1193,26 @@ do
 	end
 end
 
-local function ColorizeLine(text, r, g, b)
-	local hexCode = E:RGBToHex(r, g, b)
-	return format('%s%s|r', hexCode, text)
-end
-
-local copyLines = {}
-function CH:GetLines(frame)
-	local index = 1
+function CH:GetTextLines(frame)
+	local text
 	for i = 1, frame:GetNumMessages() do
 		local msg, r, g, b = frame:GetMessageInfo(i)
 		if msg and not CH:MessageIsProtected(msg) then
-			r, g, b = r or 1, g or 1, b or 1	-- Set fallback color values
-			msg = removeIconFromLine(msg)		-- Remove icons
-			msg = ColorizeLine(msg, r, g, b)	-- Add text color
-			copyLines[index] = msg
-			index = index + 1
+			local hexCode = E:RGBToHex(r or 1, g or 1, b or 1)
+			text = format('%s%s%s|r \n', text or '', hexCode, strtrim(removeIconFromLine(msg)))
 		end
 	end
 
-	return index - 1
+	if text then
+		return gsub(text, '%s\n$', '')
+	end
 end
 
 function CH:CopyChat(frame)
-	if not CH.CopyChatFrame:IsShown() then
-		local count = CH:GetLines(frame)
-		local text = tconcat(copyLines, ' \n', 1, count)
+	local switch = not CH.CopyChatFrame:IsShown()
 
-		CH.CopyChatFrameEditBox:SetText(text)
-		CH.CopyChatFrame:Show()
-	else
-		CH.CopyChatFrameEditBox:SetText('')
-		CH.CopyChatFrame:Hide()
-	end
+	CH.CopyChatFrame:SetShown(switch)
+	CH.CopyChatFrameEditBox:SetText(switch and CH:GetTextLines(frame) or '')
 end
 
 function CH:GetOwner(tab)
@@ -1740,19 +1727,8 @@ function CH:SetChatEditBoxMessage(msg)
 end
 
 local function HyperLinkedCPL(data)
-	local chatID = strsub(data, 5)
-	local chat = _G[format('ChatFrame%d', chatID)]
-	if not chat then return end
-
-	local cursorX, cursorY = GetCursorPosition()
-	local scale = chat:GetEffectiveScale() --blizzard does this with `scale = UIParent:GetScale()`
-	local posX, posY = (cursorX / scale), (cursorY / scale)
-
-	local _, index = chat:FindCharacterAndLineIndexAtCoordinate(posX, posY)
-	if not index then return end
-
-	local line = chat.visibleLines and chat.visibleLines[index]
-	local msg = line and line.messageInfo and line.messageInfo.message
+	local chatLineID = strsub(data, 5)
+	local msg = GetChatLineText(chatLineID)
 	if msg and not CH:MessageIsProtected(msg) then
 		msg = gsub(msg,'|c(%x-)|H(.-)|h(.-)|h|r','\10c%1\10H%2\10h%3\10h\10r') -- strip colors and trim but not hyperlinks
 		msg = gsub(msg,'||','\11') -- for printing item lines from /dump, etc
@@ -2271,12 +2247,14 @@ function CH:ChatFrame_MessageEventHandler(frame, event, arg1, arg2, arg3, arg4, 
 	-- ElvUI Chat History Note: isHistory, historyTime, historyName, and historyBTag are passed from CH:DisplayChatHistory() and need to be on the end to prevent issues in other addons that listen on ChatFrame_MessageEventHandler.
 	-- we also send isHistory and historyTime into CH:AddMessage so that we don't have to override the timestamp.
 
+	local chatLineID
 	local notChatHistory, historySavedName --we need to extend the arguments on CH.ChatFrame_MessageEventHandler so we can properly handle saved names without overriding
 	if isHistory == 'ElvUI_ChatHistory' then
 		if historyBTag then arg2 = historyBTag end -- swap arg2 (which is a |k string) to btag name
 		historySavedName = historyName
 	else
 		notChatHistory = true
+		chatLineID = arg11
 	end
 
 	local msgNotSecret = E:NotSecretValue(arg1)
@@ -2400,48 +2378,48 @@ function CH:ChatFrame_MessageEventHandler(frame, event, arg1, arg2, arg3, arg4, 
 		if (chatType == 'SYSTEM' or chatType == 'SKILL' or chatType == 'CURRENCY' or chatType == 'MONEY' or
 			chatType == 'OPENING' or chatType == 'TRADESKILLS' or chatType == 'PET_INFO' or chatType == 'TARGETICONS' or
 			chatType == 'BN_WHISPER_PLAYER_OFFLINE' or chatType == 'COLLECTED_APPEARANCE') then
-			frame:AddMessage(arg1, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+			frame:AddMessage(arg1, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 		elseif chatType == 'LOOT' then
-			frame:AddMessage(arg1, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+			frame:AddMessage(arg1, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 		elseif strsub(chatType,1,7) == 'COMBAT_' then
-			frame:AddMessage(arg1, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+			frame:AddMessage(arg1, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 		elseif strsub(chatType,1,6) == 'SPELL_' then
-			frame:AddMessage(arg1, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+			frame:AddMessage(arg1, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 		elseif strsub(chatType,1,10) == 'BG_SYSTEM_' then
-			frame:AddMessage(arg1, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+			frame:AddMessage(arg1, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 		elseif strsub(chatType,1,11) == 'ACHIEVEMENT' then
 			-- Append [Share] hyperlink
-			frame:AddMessage(format(arg1, CH:GetPlayerLink(arg2, format('[%s]', coloredName))), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+			frame:AddMessage(format(arg1, CH:GetPlayerLink(arg2, format('[%s]', coloredName))), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 		elseif strsub(chatType,1,18) == 'GUILD_ACHIEVEMENT' then
-			frame:AddMessage(format(arg1, CH:GetPlayerLink(arg2, format('[%s]', coloredName))), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+			frame:AddMessage(format(arg1, CH:GetPlayerLink(arg2, format('[%s]', coloredName))), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 		elseif chatType == 'PING' then
-			frame:AddMessage(format('%s: %s', coloredName, arg1), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+			frame:AddMessage(format('%s: %s', coloredName, arg1), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 		elseif chatType == 'IGNORED' then
-			frame:AddMessage(format(_G.CHAT_IGNORED, arg2), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+			frame:AddMessage(format(_G.CHAT_IGNORED, arg2), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 		elseif chatType == 'FILTERED' then
-			frame:AddMessage(format(_G.CHAT_FILTERED, arg2), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+			frame:AddMessage(format(_G.CHAT_FILTERED, arg2), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 		elseif chatType == 'RESTRICTED' then
-			frame:AddMessage(_G.CHAT_RESTRICTED_TRIAL, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+			frame:AddMessage(_G.CHAT_RESTRICTED_TRIAL, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 		elseif chatType == 'CHANNEL_LIST' then
 			if channelLength > 0 then
-				frame:AddMessage(format(header..arg1, tonumber(arg8), arg4), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+				frame:AddMessage(format(header..arg1, tonumber(arg8), arg4), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 			else
-				frame:AddMessage(arg1, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+				frame:AddMessage(arg1, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 			end
 		elseif chatType == 'CHANNEL_NOTICE_USER' then
 			local globalstring = msgNotSecret and (_G['CHAT_'..arg1..'_NOTICE_BN'] or _G['CHAT_'..arg1..'_NOTICE'])
 			if not globalstring then return end
 
 			if arg5 ~= '' then -- TWO users in this notice (E.G. x kicked y)
-				frame:AddMessage(format(globalstring, arg8, arg4, arg2, arg5), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+				frame:AddMessage(format(globalstring, arg8, arg4, arg2, arg5), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 			elseif arg1 == 'INVITE' then
-				frame:AddMessage(format(globalstring, arg4, arg2), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+				frame:AddMessage(format(globalstring, arg4, arg2), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 			else
-				frame:AddMessage(format(globalstring, arg8, arg4, arg2), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+				frame:AddMessage(format(globalstring, arg8, arg4, arg2), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 			end
 
 			if arg1 == 'INVITE' and GetCVarBool('blockChannelInvites') then
-				frame:AddMessage(_G.CHAT_MSG_BLOCK_CHAT_CHANNEL_INVITE, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+				frame:AddMessage(_G.CHAT_MSG_BLOCK_CHAT_CHANNEL_INVITE, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 			end
 		elseif chatType == 'CHANNEL_NOTICE' then
 			if E:IsSecretValue(arg1) then
@@ -2459,7 +2437,7 @@ function CH:ChatFrame_MessageEventHandler(frame, event, arg1, arg2, arg3, arg4, 
 
 				local accessID = CH:GetAccessID(chatGroup, arg8)
 				local typeID = CH:GetAccessID(chanType, arg8, arg12)
-				frame:AddMessage(format(globalstring, arg8, ResolvePrefixedChannelName(arg4)), info.r, info.g, info.b, info.id, accessID, typeID, nil, nil, nil, isHistory, historyTime)
+				frame:AddMessage(format(globalstring, arg8, ResolvePrefixedChannelName(arg4)), info.r, info.g, info.b, info.id, accessID, typeID, nil, nil, nil, chatLineID, isHistory, historyTime)
 			end
 		elseif chatType == 'BN_INLINE_TOAST_ALERT' then
 			local globalstring = msgNotSecret and _G['BN_INLINE_TOAST_'..arg1]
@@ -2482,7 +2460,7 @@ function CH:ChatFrame_MessageEventHandler(frame, event, arg1, arg2, arg3, arg4, 
 								local charName = _G.BNet_GetValidatedCharacterNameWithClientEmbeddedTexture(gameInfo.characterName, accountInfo.battleTag, texture, 32, 32, 10)
 								local linkDisplayText = format('[%s] (%s)', arg2, charName)
 								local playerLink = CH:GetBNPlayerLink(arg2, linkDisplayText, arg13, arg11, chatGroup, 0)
-								frame:AddMessage(format(globalstring, playerLink), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+								frame:AddMessage(format(globalstring, playerLink), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 
 								if notChatHistory then
 									FlashTabIfNotShown(frame, info, chatType, chatGroup, chatTarget)
@@ -2509,30 +2487,30 @@ function CH:ChatFrame_MessageEventHandler(frame, event, arg1, arg2, arg3, arg4, 
 				msg = format(globalstring, playerLink)
 			end
 
-			frame:AddMessage(msg, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+			frame:AddMessage(msg, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 		elseif chatType == 'BN_INLINE_TOAST_BROADCAST' then
 			if msgNotSecret and arg1 ~= '' then
 				arg1 = RemoveNewlines(RemoveExtraSpaces(arg1))
 
 				local linkDisplayText = format('[%s]', arg2)
 				local playerLink = CH:GetBNPlayerLink(arg2, linkDisplayText, arg13, arg11, chatGroup, 0)
-				frame:AddMessage(format(_G.BN_INLINE_TOAST_BROADCAST, playerLink, arg1), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+				frame:AddMessage(format(_G.BN_INLINE_TOAST_BROADCAST, playerLink, arg1), info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 			end
 		elseif chatType == 'BN_INLINE_TOAST_BROADCAST_INFORM' then
 			if msgNotSecret and arg1 ~= '' then
-				frame:AddMessage(_G.BN_INLINE_TOAST_BROADCAST_INFORM, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+				frame:AddMessage(_G.BN_INLINE_TOAST_BROADCAST_INFORM, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 			end
 		else
 			-- The message formatter is captured so that the original message can be reformatted when a censored message
 			-- is approved to be shown. We only need to pack the event args if the line was censored, as the message transformation
 			-- step is the only code that needs these arguments. See ItemRef.lua "censoredmessage".
-			local isChatLineCensored, eventArgs, msgFormatter = IsChatLineCensored and IsChatLineCensored(arg11) -- arg11: lineID
+			local isChatLineCensored, eventArgs, msgFormatter = IsChatLineCensored and IsChatLineCensored(arg11) -- arg11: chatLineID
 			if isChatLineCensored then
 				eventArgs = _G.SafePack(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15, arg16, arg17, arg18)
 
 				msgFormatter = function(msg) -- to translate the message on click [Show Message]
 					local body = CH:MessageFormatter(frame, info, chatType, chatGroup, chatTarget, channelLength, coloredName, historySavedName, msg, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15, arg16, arg17, arg18, isHistory, historyTime, historyName, historyBTag)
-					return CH:AddMessageEdits(frame, body, isHistory, historyTime)
+					return CH:AddMessageEdits(frame, body, chatLineID, isHistory, historyTime)
 				end
 			end
 
@@ -2549,7 +2527,7 @@ function CH:ChatFrame_MessageEventHandler(frame, event, arg1, arg2, arg3, arg4, 
 			local typeID = CH:GetAccessID(chanType, chatTarget, arg12 or arg13)
 			local body = isChatLineCensored and arg1 or CH:MessageFormatter(frame, info, chatType, chatGroup, chatTarget, channelLength, coloredName, historySavedName, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15, arg16, arg17, arg18, isHistory, historyTime, historyName, historyBTag)
 
-			frame:AddMessage(body, info.r, info.g, info.b, info.id, accessID, typeID, event, eventArgs, msgFormatter, isHistory, historyTime)
+			frame:AddMessage(body, info.r, info.g, info.b, info.id, accessID, typeID, event, eventArgs, msgFormatter, chatLineID, isHistory, historyTime)
 		end
 
 		if notChatHistory and (chatType == 'WHISPER' or chatType == 'BN_WHISPER') then
@@ -2570,7 +2548,7 @@ function CH:ChatFrame_MessageEventHandler(frame, event, arg1, arg2, arg3, arg4, 
 	elseif event == 'VOICE_CHAT_CHANNEL_TRANSCRIBING_CHANGED' then
 		if not frame.isTranscribing and arg2 then -- arg1 is channelID, arg2 is isNowTranscribing
 			local info = _G.ChatTypeInfo.SYSTEM
-			frame:AddMessage(_G.SPEECH_TO_TEXT_STARTED, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, isHistory, historyTime)
+			frame:AddMessage(_G.SPEECH_TO_TEXT_STARTED, info.r, info.g, info.b, info.id, nil, nil, nil, nil, nil, chatLineID, isHistory, historyTime)
 		end
 
 		frame.isTranscribing = arg2

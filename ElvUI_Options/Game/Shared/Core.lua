@@ -664,7 +664,7 @@ do -- Module Copy
 
 		config.args.colors.name = L["Colors"]
 		config.args.bagBar.name = L["Bag Bar"]
-		config.args.split.name = L["Split"]
+		config.args.splitContainer.name = L["Split"]
 		config.args.spinner.name = L["Sort Spinner"]
 		config.args.autoToggle.name = L["Auto Toggle"]
 		config.args.vendorGrays.name = L["Vendor Grays"]
