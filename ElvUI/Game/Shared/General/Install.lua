@@ -157,6 +157,7 @@ function E:SetupCVars(noDisplayMsg)
 	E:SetCVar('lockActionBars', 1)
 	E:SetCVar('ActionButtonUseKeyDown', 1)
 	E:SetCVar('fstack_preferParentKeys', 0) -- Add back the frame names via fstack!
+	E:SetCVar('instantQuestText', 1)
 
 	if E.Modern then
 		E:SetCVar('worldMapShowPlayerCoords', 0)

@@ -523,6 +523,10 @@ local function FontTemplate(fs, fontName, fontSize, fontStyle, skip)
 			fs:SetScaleAnimationMode(slug and FontStringScaleAnimationMode.Vertex or FontStringScaleAnimationMode.FontSize)
 		end
 
+		if fs.SetSmoothScaling then
+			fs:SetSmoothScaling(not not slug)
+		end
+
 		local font = (fontName and LSM:Fetch('font', fontName)) or E.media.normFont
 		fs:SetFont(font, fontSize, fontStyle)
 		E:SetFontShadow(fs, fontStyle, shadow)

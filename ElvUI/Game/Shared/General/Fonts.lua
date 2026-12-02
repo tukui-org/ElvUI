@@ -28,8 +28,8 @@ local FontMap = {
 }
 
 local IgnoreSlug = {
-	[_G.QuestFont] = E.Mists or E.TBC or E.Classic or E.Forever
-} -- this will break the `instantQuestText` and prevent the text from rendering correctly
+	[_G.QuestFont] = true -- this will break the `instantQuestText` and prevent the text from rendering correctly
+}
 
 FontMap.questtext		= { object = _G.QuestFont }
 FontMap.questtitle		= { object = _G.QuestTitleFont }
@@ -76,6 +76,10 @@ function E:SetFont(obj, font, size, style, sR, sG, sB, sA, sX, sY, r, g, b, a)
 
 	if obj.SetScaleAnimationMode then
 		obj:SetScaleAnimationMode(slug and FontStringScaleAnimationMode.Vertex or FontStringScaleAnimationMode.FontSize)
+	end
+
+	if obj.SetSmoothScaling then
+		obj:SetSmoothScaling(not not slug)
 	end
 
 	obj:SetFont(font, size, style)
