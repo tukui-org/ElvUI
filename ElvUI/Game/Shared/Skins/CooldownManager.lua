@@ -85,7 +85,7 @@ function data:UpdateTextBar(bar)
 	end
 end
 
-function data:SkinIcon(container, icon)
+function data:HandleIcon(container, icon)
 	data:UpdateTextContainer(container)
 	S:HandleIcon(icon, true)
 
@@ -103,12 +103,12 @@ function data:SkinIcon(container, icon)
 	end
 end
 
-function data:SkinBar(frame, bar)
+function data:HandleBar(frame, bar)
 	data:UpdateTextBar(bar)
 
 	local icon = frame.Icon
 	bar:Point('LEFT', icon, 'RIGHT', 3, 0)
-	data:SkinIcon(icon, icon.Icon)
+	data:HandleIcon(icon, icon.Icon)
 
 	local statusBarTex = bar:GetStatusBarTexture()
 	statusBarTex:SetTexture(E.media.normTex)
@@ -131,15 +131,15 @@ function data:SkinBar(frame, bar)
 	end
 end
 
-function data:SkinItemFrame(frame)
+function data:HandleItemFrame(frame)
 	if frame.Cooldown then
 		E:RegisterCooldown(frame.Cooldown, 'cdmanager')
 	end
 
 	if frame.Bar then
-		data:SkinBar(frame, frame.Bar)
+		data:HandleBar(frame, frame.Bar)
 	elseif frame.Icon then
-		data:SkinIcon(frame, frame.Icon)
+		data:HandleIcon(frame, frame.Icon)
 	end
 end
 
@@ -147,23 +147,23 @@ function data:AcquireItemFrame(frame)
 	if ShouldCooldownsBeSecret() or ShouldAurasBeSecret() then
 		data.pending = true
 	else
-		data:SkinItemFrame(frame)
-	end
-end
-
-function data:SkinViewer(element)
-	for frame in element.itemFramePool:EnumerateActive() do
-		data:SkinItemFrame(frame)
+		data:HandleItemFrame(frame)
 	end
 end
 
 function data:HandleViewer(element)
+	for frame in element.itemFramePool:EnumerateActive() do
+		data:HandleItemFrame(frame)
+	end
+end
+
+function data:HookViewer(element)
 	hooksecurefunc(element, 'OnAcquireItemFrame', data.AcquireItemFrame)
 
 	if ShouldCooldownsBeSecret() or ShouldAurasBeSecret() then
 		data.pending = true
 	else
-		data:SkinViewer(element)
+		data:HandleViewer(element)
 	end
 end
 
@@ -172,10 +172,10 @@ function data:RestrictionChanged()
 
 	data.pending = nil
 
-	data:SkinViewer(_G.UtilityCooldownViewer)
-	data:SkinViewer(_G.BuffBarCooldownViewer)
-	data:SkinViewer(_G.BuffIconCooldownViewer)
-	data:SkinViewer(_G.EssentialCooldownViewer)
+	data:HandleViewer(_G.UtilityCooldownViewer)
+	data:HandleViewer(_G.BuffBarCooldownViewer)
+	data:HandleViewer(_G.BuffIconCooldownViewer)
+	data:HandleViewer(_G.EssentialCooldownViewer)
 end
 
 function data:UpdateViewer(element)
@@ -237,7 +237,7 @@ function data:HandleAbilityTabs(viewer)
 	S:LayoutLargeSideTabs(viewer, viewer.TabButtons)
 end
 
-function S:CooldownManager_HandleSettings(viewer)
+function data:HookSettings(viewer)
 	S:HandlePortraitFrame(viewer)
 	S:HandleEditBox(viewer.SearchBox)
 	S:HandleTrimScrollBar(viewer.CooldownScroll.ScrollBar)
@@ -257,11 +257,11 @@ function S:Blizzard_CooldownViewer()
 	E:UpdateClassColor(db.durationFontColor)
 	E:UpdateClassColor(db.countFontColor)
 
-	data:HandleViewer(_G.UtilityCooldownViewer)
-	data:HandleViewer(_G.BuffBarCooldownViewer)
-	data:HandleViewer(_G.BuffIconCooldownViewer)
-	data:HandleViewer(_G.EssentialCooldownViewer)
-	S:CooldownManager_HandleSettings(_G.CooldownViewerSettings)
+	data:HookViewer(_G.UtilityCooldownViewer)
+	data:HookViewer(_G.BuffBarCooldownViewer)
+	data:HookViewer(_G.BuffIconCooldownViewer)
+	data:HookViewer(_G.EssentialCooldownViewer)
+	data:HookSettings(_G.CooldownViewerSettings)
 
 	S:RegisterEvent('ADDON_RESTRICTION_STATE_CHANGED', data.RestrictionChanged)
 
