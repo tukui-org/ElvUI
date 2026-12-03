@@ -764,6 +764,13 @@ function S:Blizzard_ChallengesUI()
 		hooksecurefunc(ChallengesFrame, 'Update', ChallengesUpdate)
 		hooksecurefunc(_G.ChallengesFrameWeeklyInfoMixin, 'SetUp', ChallengesWeeklySetup)
 
+		local seasonalRewards = ChallengesFrame.SeasonalRewardsFrame
+		if seasonalRewards then
+			seasonalRewards.CircleMask:Hide()
+			seasonalRewards.Border:SetAlpha(0)
+			S:HandleIcon(seasonalRewards.Icon, true)
+		end
+
 		local NoticeFrame = _G.ChallengesFrame.SeasonChangeNoticeFrame
 		S:HandleButton(NoticeFrame.Leave)
 
