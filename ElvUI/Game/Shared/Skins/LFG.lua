@@ -768,6 +768,7 @@ function S:Blizzard_ChallengesUI()
 		if seasonalRewards then
 			seasonalRewards.CircleMask:Hide()
 			seasonalRewards.Border:SetAlpha(0)
+
 			S:HandleIcon(seasonalRewards.Icon, true)
 		end
 
