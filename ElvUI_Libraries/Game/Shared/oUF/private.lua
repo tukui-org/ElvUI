@@ -13,6 +13,7 @@ local debugstack = debugstack
 local UnitHealth = UnitHealth
 local UnitSelectionType = UnitSelectionType
 local UnitThreatSituation = UnitThreatSituation
+local IsEventValid = C_EventUtils.IsEventValid
 
 function Private.argcheck(value, num, ...)
 	assert(type(num) == 'number', "Bad argument #2 to 'argcheck' (number expected, got " .. type(num) .. ')')
@@ -44,6 +45,10 @@ function Private.validateToken(unit)
 	end
 end
 
+function Private.validateEvent(event)
+	return IsEventValid(event)
+end
+
 do
 	local validator = CreateFrame('Frame')
 	function Private.validateUnit(unit)
@@ -54,23 +59,6 @@ do
 		validator:UnregisterEvent('UNIT_HEALTH')
 
 		return not not unit1
-	end
-
-	local validEvent = {}
-	function Private.validateEvent(event)
-		local ok = validEvent[event]
-
-		if ok == nil then
-			ok = xpcall(validator.RegisterEvent, Private.nierror, validator, event)
-
-			if ok then
-				validator:UnregisterEvent(event)
-			end
-
-			validEvent[event] = ok
-		end
-
-		return ok
 	end
 
 	function Private.isUnitEvent(event, unit)
