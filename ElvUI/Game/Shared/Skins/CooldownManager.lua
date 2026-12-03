@@ -9,6 +9,7 @@ local ShouldAurasBeSecret = C_Secrets.ShouldAurasBeSecret
 local ShouldCooldownsBeSecret = C_Secrets.ShouldCooldownsBeSecret
 
 local data = S:AddCallbackForAddon('Blizzard_CooldownViewer', nil, nil, nil, nil, nil, 'cooldownManager')
+data.eventFrame = CreateFrame('Frame')
 
 function data:HandleHeaders(header)
 	header.HighlightMiddle:SetAlpha(0)
@@ -263,7 +264,8 @@ function S:Blizzard_CooldownViewer()
 	data:HookViewer(_G.EssentialCooldownViewer)
 	data:HookSettings(_G.CooldownViewerSettings)
 
-	S:RegisterEvent('ADDON_RESTRICTION_STATE_CHANGED', data.RestrictionChanged)
+	data.eventFrame:RegisterEvent('ADDON_RESTRICTION_STATE_CHANGED')
+	data.eventFrame:SetScript('OnEvent', data.RestrictionChanged)
 
 	local ImportLayoutDialog = _G.CooldownViewerImportLayoutDialog
 	ImportLayoutDialog.Border:Hide()
