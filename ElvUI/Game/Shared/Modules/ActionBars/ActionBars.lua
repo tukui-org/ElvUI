@@ -1768,11 +1768,11 @@ function AB:SetButtonDesaturation(button, start, duration)
 	if AB.db.desaturateOnCooldown then
 		if E:IsSecretValue(duration) then
 			local info = button._state_type == 'action' and button:GetCooldownInfo()
-			if info and not info.isOnGCD then
-				allow = (info.isActive or not info.isEnabled) and 1 or 0
+			if info and (info.isActive or not info.isEnabled) then
+				allow = info.isOnGCD and 0 or 1
 			end
-		else
-			allow = (duration and duration > 0 and duration > AB:GetGlobalCooldown()) and 1 or 0
+		elseif duration and duration > 0 then
+			allow = duration <= AB:GetGlobalCooldown() and 0 or 1
 		end
 	end
 
