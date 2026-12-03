@@ -1,4 +1,4 @@
-## Interface: 11509, 16001, 20506, 38002, 50504, 120107
+## Interface: 11509, 16001, 20506, 38002, 50504, 120107, 120200
 ## Version: @project-version@
 ## Author: Elv, Simpy
 
