@@ -66,8 +66,11 @@ local menuList = {
 			{ text = '|cffFF0000'.._G.AFK..'|r', notCheckable=true, func = function() if not IsChatAFK() then SendChatMessage('', 'AFK') end end },
 		},
 	},
-	{ text = _G.BN_BROADCAST_TOOLTIP, notCheckable=true, func = function() E:StaticPopup_Show('SET_BN_BROADCAST') end },
 }
+
+if BNSetCustomMessage and C_EventUtils.IsEventValid('BN_CUSTOM_MESSAGE_CHANGED') then
+	tinsert(menuList, { text = _G.BN_BROADCAST_TOOLTIP, notCheckable=true, func = function() E:StaticPopup_Show('SET_BN_BROADCAST') end })
+end
 
 local levelNameString = '|cff%02x%02x%02x%d|r |cff%02x%02x%02x%s|r'
 local levelNameClassString = '|cff%02x%02x%02x%d|r %s%s%s'
