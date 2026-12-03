@@ -26,7 +26,6 @@ local _, ns = ...
 local oUF = ns.oUF
 
 local GetRaidTargetIndex = GetRaidTargetIndex
-local SetRaidTargetIconTexture = SetRaidTargetIconTexture
 
 local function Update(self, event)
 	local element = self.RaidTargetIndicator
@@ -42,7 +41,7 @@ local function Update(self, event)
 
 	local index = GetRaidTargetIndex(self.__unit)
 	if(index) then
-		SetRaidTargetIconTexture(element, index)
+		element:SetTexture([[Interface\TargetingFrame\UI-RaidTargetingIcon_]] .. index)
 		element:Show()
 	else
 		element:Hide()

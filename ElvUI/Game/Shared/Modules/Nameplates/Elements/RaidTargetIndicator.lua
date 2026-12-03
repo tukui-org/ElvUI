@@ -3,14 +3,13 @@ local NP = E:GetModule('NamePlates')
 
 local CreateFrame = CreateFrame
 local GetRaidTargetIndex = GetRaidTargetIndex
-local SetRaidTargetIconTexture = SetRaidTargetIconTexture
 
 function NP:RaidTargetIndicator_Override()
 	local element = self.RaidTargetIndicator
 	local index = self.__unit and GetRaidTargetIndex(self.__unit)
 
 	if index then
-		SetRaidTargetIconTexture(element, index)
+		element:SetTexture([[Interface\TargetingFrame\UI-RaidTargetingIcon_]] .. index)
 
 		element:Show()
 	else
