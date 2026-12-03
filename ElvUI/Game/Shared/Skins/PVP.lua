@@ -166,11 +166,20 @@ function S:Blizzard_PVPUI()
 		HandleCategoryButtons('CategoryButton', categoryButtonIcons)
 
 		local SeasonReward = HonorInset.RatedPanel.SeasonRewardFrame
-		SeasonReward:CreateBackdrop()
-		SeasonReward.Icon:SetInside(SeasonReward.backdrop)
-		SeasonReward.Icon:SetTexCoords()
-		SeasonReward.CircleMask:Hide()
-		SeasonReward.Ring:Hide()
+		if SeasonReward then
+			SeasonReward:CreateBackdrop()
+			SeasonReward.Icon:SetInside(SeasonReward.backdrop)
+			SeasonReward.Icon:SetTexCoords()
+			SeasonReward.CircleMask:Hide()
+			SeasonReward.Ring:Hide()
+		end
+
+		for _, panel in next, HonorInset.InsetPanels do
+			local journey = panel.SeasonJourneyDisplay
+			if journey then
+				S:HandleButton(journey.ViewJourneyButton)
+			end
+		end
 
 		-- Honor Frame
 		local HonorFrame = _G.HonorFrame
@@ -258,18 +267,34 @@ function S:Blizzard_PVPUI()
 		NewSeasonPopup:SetFrameLevel(5)
 
 		local RewardFrame = NewSeasonPopup.SeasonRewardFrame
-		RewardFrame:CreateBackdrop()
-		RewardFrame.CircleMask:Hide()
-		RewardFrame.Ring:Hide()
-		RewardFrame.Icon:SetTexCoords()
-		RewardFrame.backdrop:SetOutside(RewardFrame.Icon)
+		if RewardFrame then
+			RewardFrame:CreateBackdrop()
+			RewardFrame.CircleMask:Hide()
+			RewardFrame.Ring:Hide()
+			RewardFrame.Icon:SetTexCoords()
+			RewardFrame.backdrop:SetOutside(RewardFrame.Icon)
+		end
+
+		local FirstReward = NewSeasonPopup.SeasonJourneyFirstReward
+		if FirstReward then
+			FirstReward.IconBorder:SetAlpha(0)
+			S:HandleIcon(FirstReward.Icon, true)
+		end
 
 		NewSeasonPopup.NewSeason:SetTextColor(1, .8, 0)
 		NewSeasonPopup.NewSeason:SetShadowOffset(1, -1)
-		NewSeasonPopup.SeasonRewardText:SetTextColor(1, .8, 0)
-		NewSeasonPopup.SeasonRewardText:SetShadowOffset(1, -1)
 		NewSeasonPopup.SeasonDescriptionHeader:SetTextColor(1, 1, 1)
 		NewSeasonPopup.SeasonDescriptionHeader:SetShadowOffset(1, -1)
+
+		local RewardText = NewSeasonPopup.SeasonRewardText or NewSeasonPopup.SeasonJourneyRewardLabel
+		RewardText:SetTextColor(1, 0.8, 0)
+		RewardText:SetShadowOffset(1, -1)
+
+		local JourneyText = NewSeasonPopup.SeasonJourneyDescription
+		if JourneyText then
+			JourneyText:SetTextColor(1, 1, 1)
+			JourneyText:SetShadowOffset(1, -1)
+		end
 
 		NewSeasonPopup:HookScript('OnShow', NewSeasonOnShow)
 

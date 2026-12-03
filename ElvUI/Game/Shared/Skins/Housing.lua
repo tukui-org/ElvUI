@@ -151,8 +151,12 @@ function S:Blizzard_HousingDashboard()
 	S:HandleDropDownBox(dashboardFrame.HouseDropdown.Dropdown)
 
 	local infoContent = dashboardFrame.HouseInfoContent
-	S:HandleButton(infoContent.DashboardNoHousesFrame.NoHouseButton)
 	S:HandleButton(infoContent.HouseFinderButton)
+
+	local noHousesFrame = infoContent.DashboardNoHousesFrame
+	if noHousesFrame then
+		S:HandleButton(noHousesFrame.NoHouseButton)
+	end
 
 	local contentFrame = infoContent.ContentFrame
 	hooksecurefunc(contentFrame, 'UpdateTabs', HandleContentFrameTabs)
@@ -323,6 +327,8 @@ function S:Blizzard_HousingCreateNeighborhood()
 end
 
 local function SkinHouseSettingOptions(panel)
+	if not panel.accessOptions then return end
+
 	for _, option in next, panel.accessOptions do
 		if not option.Checkbox.IsSkinned then
 			S:HandleCheckBox(option.Checkbox)
@@ -345,6 +351,16 @@ function S:Blizzard_HousingHouseSettings()
 	S:HandleDropDownBox(plotAccess.AccessTypeDropdown)
 	S:HandleDropDownBox(houseAccess.AccessTypeDropdown)
 	S:HandleDropDownBox(blueprintExport.AccessTypeDropdown)
+
+	local guestbookAccess = settingsFrame.GuestbookAccess
+	if guestbookAccess then
+		S:HandleDropDownBox(guestbookAccess.AccessTypeDropdown)
+	end
+
+	local visitCodeButton = settingsFrame.VisitCodeButton
+	if visitCodeButton then
+		S:HandleButton(visitCodeButton)
+	end
 
 	hooksecurefunc(plotAccess, 'SetupOptions', SkinHouseSettingOptions)
 	hooksecurefunc(houseAccess, 'SetupOptions', SkinHouseSettingOptions)

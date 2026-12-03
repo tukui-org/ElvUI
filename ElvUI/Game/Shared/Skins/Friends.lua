@@ -649,11 +649,13 @@ local function HandleSocialUI()
 	notice:SetTemplate('Transparent')
 
 	local broadcast = socialFrame.BattleNetBroadcastFrame
-	broadcast:StripTextures()
-	broadcast:SetTemplate('Transparent')
-	HandleBroadcastEditBox(broadcast.EditBox)
-	S:HandleButton(broadcast.UpdateButton)
-	S:HandleButton(broadcast.CancelButton)
+	if broadcast then
+		broadcast:StripTextures()
+		broadcast:SetTemplate('Transparent')
+		HandleBroadcastEditBox(broadcast.EditBox)
+		S:HandleButton(broadcast.UpdateButton)
+		S:HandleButton(broadcast.CancelButton)
+	end
 
 	local ignoreList = socialFrame.IgnoreListFrame
 	S:HandleFrame(ignoreList)
@@ -736,23 +738,31 @@ function S:FriendsFrame()
 		BattlenetFrame.backdrop:SetBackdropColor(BNET_BACKGROUND_COLOR.r, BNET_BACKGROUND_COLOR.g, BNET_BACKGROUND_COLOR.b, BNET_BACKGROUND_COLOR.a)
 		BattlenetFrame.backdrop:SetBackdropBorderColor(unpack(E.media.bordercolor))
 
-		BattlenetFrame:SetScript('OnClick', BattleNetFrame_OnClick)
-		BattlenetFrame:SetScript('OnEnter', BattleNetFrame_OnEnter)
-		BattlenetFrame:SetScript('OnLeave', BattleNetFrame_OnLeave)
+		local BroadcastFrame = FriendsFrameBattlenetFrame.BroadcastFrame
+		if BroadcastFrame then
+			BattlenetFrame:SetScript('OnClick', BattleNetFrame_OnClick)
+			BattlenetFrame:SetScript('OnEnter', BattleNetFrame_OnEnter)
+			BattlenetFrame:SetScript('OnLeave', BattleNetFrame_OnLeave)
+		else
+			BattlenetFrame:EnableMouse(false)
+		end
 
 		FriendsFrameBattlenetFrame.UnavailableInfoFrame.Bg:SetTexture()
 		FriendsFrameBattlenetFrame.UnavailableInfoFrame:SetTemplate('Transparent')
 		FriendsFrameBattlenetFrame.UnavailableInfoFrame:ClearAllPoints()
 		FriendsFrameBattlenetFrame.UnavailableInfoFrame:Point('TOPLEFT', FriendsFrame, 'TOPRIGHT', 1, -18)
 
-		FriendsFrameBattlenetFrame.BroadcastFrame:StripTextures()
-		FriendsFrameBattlenetFrame.BroadcastFrame:SetTemplate('Transparent')
-		FriendsFrameBattlenetFrame.BroadcastFrame:ClearAllPoints()
-		FriendsFrameBattlenetFrame.BroadcastFrame:Point('TOPLEFT', FriendsFrame, 'TOPRIGHT', 3, -1)
-		S:HandleButton(FriendsFrameBattlenetFrame.BroadcastFrame.UpdateButton)
-		S:HandleButton(FriendsFrameBattlenetFrame.BroadcastFrame.CancelButton)
+		if BroadcastFrame then
+			BroadcastFrame:StripTextures()
+			BroadcastFrame:SetTemplate('Transparent')
+			BroadcastFrame:ClearAllPoints()
+			BroadcastFrame:Point('TOPLEFT', FriendsFrame, 'TOPRIGHT', 3, -1)
+			S:HandleButton(BroadcastFrame.UpdateButton)
+			S:HandleButton(BroadcastFrame.CancelButton)
 
-		HandleBroadcastEditBox(FriendsFrameBattlenetFrame.BroadcastFrame.EditBox)
+			HandleBroadcastEditBox(BroadcastFrame.EditBox)
+		end
+
 		S:HandleEditBox(_G.AddFriendNameEditBox)
 		_G.AddFriendFrame:StripTextures()
 		_G.AddFriendFrame:SetTemplate('Transparent')
