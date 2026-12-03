@@ -757,6 +757,7 @@ function S:FriendsFrame()
 			BroadcastFrame:SetTemplate('Transparent')
 			BroadcastFrame:ClearAllPoints()
 			BroadcastFrame:Point('TOPLEFT', FriendsFrame, 'TOPRIGHT', 3, -1)
+
 			S:HandleButton(BroadcastFrame.UpdateButton)
 			S:HandleButton(BroadcastFrame.CancelButton)
 
