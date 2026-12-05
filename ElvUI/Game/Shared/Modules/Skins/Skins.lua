@@ -2325,6 +2325,11 @@ function S:AddCallback(name, func, position, toggle)
 	end
 end
 
+-- grab the `data` object for a skin
+function S:GetSkin(key)
+	return S.addonStorage[key]
+end
+
 function S:LoadSkin(info)
 	local func = info.func or S[info.name] or S[info.addonName]
 	if not func then return end -- we need this
