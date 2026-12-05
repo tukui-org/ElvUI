@@ -411,7 +411,7 @@ function TT:PopulateInspectGUIDCache(unitGUID, itemLevel)
 end
 
 function TT:INSPECT_READY(event, unitGUID)
-	if E:UnitExists('mouseover') and UnitGUID('mouseover') == unitGUID then
+	if (unitGUID and E:NotSecretValue(unitGUID)) and (E:UnitExists('mouseover') and UnitGUID('mouseover') == unitGUID) then
 		local itemLevel, retryUnit, retryTable, iLevelDB = E:GetUnitItemLevel('mouseover')
 		if itemLevel == 'tooSoon' then
 			E:Delay(0.05, function()
@@ -445,9 +445,9 @@ function TT:AddInspectInfo(tt, unit, numTries, r, g, b)
 	if tt.ItemLevelShown or (not unit) or (numTries > 3) or not UnitIsPlayer(unit) or not CanInspect(unit) or ((E.Wrath or E.Mists) and not CheckInteractDistance(unit, 4)) then return end
 
 	local unitGUID = UnitGUID(unit)
-	if not unitGUID then return end
-	local cache = inspectGUIDCache[unitGUID]
+	if not unitGUID or E:IsSecretValue(unitGUID) then return end
 
+	local cache = inspectGUIDCache[unitGUID]
 	if unitGUID == E.myguid then
 		tt.ItemLevelShown = true
 		tt:AddDoubleLine(L["Item Level:"], E:GetUnitItemLevel(unit), nil, nil, nil, 1, 1, 1)
@@ -467,7 +467,9 @@ function TT:AddInspectInfo(tt, unit, numTries, r, g, b)
 
 		if lastGUID ~= unitGUID then
 			lastGUID = unitGUID
+
 			NotifyInspect(unit)
+
 			TT:RegisterEvent('INSPECT_READY')
 		else
 			TT:INSPECT_READY(nil, unitGUID)
