@@ -48,6 +48,7 @@ function TM:UpdateButton(button, totem)
 		end
 	else
 		button.cooldown:Clear()
+		shown = false
 	end
 
 	button:SetShown(shown)
