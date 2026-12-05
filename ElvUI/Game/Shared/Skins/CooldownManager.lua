@@ -163,7 +163,7 @@ function data:UpdateViewer(element)
 	end
 end
 
-function S:CooldownManager_UpdateViewers()
+function data:UpdateViewers()
 	data:UpdateViewer(_G.UtilityCooldownViewer)
 	data:UpdateViewer(_G.BuffBarCooldownViewer)
 	data:UpdateViewer(_G.BuffIconCooldownViewer)
