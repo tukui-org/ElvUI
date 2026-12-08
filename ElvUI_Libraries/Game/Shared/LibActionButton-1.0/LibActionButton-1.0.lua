@@ -1204,7 +1204,7 @@ if Feat_UseCustomFlyout then
 
 				for slotID, slotInfo in next, info.slots do
 					if slotInfo.isKnown then
-						data = data .. format("local info = newtable();LAB_FlyoutInfo[%d].slots[%d] = info;info.spellID = %d;info.overrideSpellID = %d;info.isKnown = %s;info.spellName = %q;\n", flyoutID, slotID, slotInfo.spellID, slotInfo.overrideSpellID, tostring(slotInfo.isKnown), slotInfo.spellName or "nil")
+						data = data .. format("local info = newtable();LAB_FlyoutInfo[%d].slots[%d] = info;info.spellID = %d;info.overrideSpellID = %d;info.isKnown = %s;info.spellName = %q;\n", flyoutID, slotID, slotInfo.spellID, slotInfo.overrideSpellID, not slotInfo.isLowerRank and tostring(slotInfo.isKnown), slotInfo.spellName or "nil")
 						numSlots = numSlots + 1
 					end
 				end
@@ -1255,6 +1255,36 @@ if Feat_UseCustomFlyout then
 		InSync = false
 	end
 
+	-- flag lower ranks of known spells, so that only the highest known rank is shown
+	-- based on SpellFlyoutMixin:Toggle in SpellFlyout.lua, which hides lower ranks on action bars
+	local function UpdateFlyoutSlotRanks(slots, numSlots)
+		if not WoWForever then return end
+
+		local prevSlot
+		for slotID = 1, numSlots do
+			local slot = slots[slotID]
+			if slot then
+				slot.isLowerRank = nil
+
+				if slot.isKnown then
+					slot.spellLevel = C_Spell.GetSpellLevelLearned(slot.spellID) or 0
+
+					if prevSlot and slot.spellName and prevSlot.spellName == slot.spellName then
+						-- ranks are sorted in ascending order, replace the previous slot with the higher rank
+						if prevSlot.spellLevel < slot.spellLevel then
+							prevSlot.isLowerRank = true
+							prevSlot = slot
+						else
+							slot.isLowerRank = true
+						end
+					else
+						prevSlot = slot
+					end
+				end
+			end
+		end
+	end
+
 	-- discover all possible flyouts
 	function DiscoverFlyoutSpells()
 		-- 300 is a safe upper limit in 10.0.2, the highest known spell is 229
@@ -1285,6 +1315,8 @@ if Feat_UseCustomFlyout then
 				end
 
 				lib.FlyoutInfo[flyoutID] = data
+
+				UpdateFlyoutSlotRanks(data.slots, numSlots)
 			end
 		end
 
@@ -1320,6 +1352,8 @@ if Feat_UseCustomFlyout then
 						slotInfo.overrideSpellID = overrideSpellID
 						slotInfo.isKnown = isKnownSlot
 					end
+
+					UpdateFlyoutSlotRanks(data.slots, numSlots)
 				end
 			end
 		end
