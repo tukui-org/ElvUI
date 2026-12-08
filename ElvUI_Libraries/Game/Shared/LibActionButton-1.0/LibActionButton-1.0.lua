@@ -1624,6 +1624,7 @@ function InitializeEventHandler()
 
 	lib.eventFrame:RegisterEvent("PLAYER_ENTER_COMBAT")
 	lib.eventFrame:RegisterEvent("PLAYER_LEAVE_COMBAT")
+	lib.eventFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
 	lib.eventFrame:RegisterEvent("START_AUTOREPEAT_SPELL")
 	lib.eventFrame:RegisterEvent("STOP_AUTOREPEAT_SPELL")
 	lib.eventFrame:RegisterEvent("PET_STABLE_UPDATE")
@@ -1843,10 +1844,11 @@ function OnEvent(_, event, arg1, arg2, arg3, arg4)
 				StopFlash(button)
 			end
 		end
-
+	elseif event == "PLAYER_REGEN_ENABLED" then
+		-- run flyout updates that were queued during combat lockdown
 		if Feat_UseCustomFlyout and FlyoutUpdateQueued then
-			UpdateFlyoutSpells()
 			FlyoutUpdateQueued = nil
+			UpdateFlyoutSpells()
 		end
 	elseif event == "START_AUTOREPEAT_SPELL" then
 		for button in next, ActiveButtons do
