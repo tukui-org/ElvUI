@@ -40,6 +40,7 @@ local LCG = LibStub("LibCustomGlow-1.0", true)
 local Masque = LibStub("Masque", true)
 
 local GetCVar = C_CVar.GetCVar
+local GetSpellLevelLearned = C_Spell.GetSpellLevelLearned
 local EnableActionRangeCheck = C_ActionBar.EnableActionRangeCheck
 local IsAssistedCombatAction = C_ActionBar.IsAssistedCombatAction
 local IsConsumableSpell = C_Spell.IsConsumableSpell or IsConsumableSpell
@@ -1296,7 +1297,7 @@ if Feat_UseCustomFlyout then
 				slot.isLowerRank = nil
 
 				if slot.isKnown then
-					slot.spellLevel = C_Spell.GetSpellLevelLearned(slot.spellID) or 0
+					slot.spellLevel = GetSpellLevelLearned(slot.spellID) or 0
 
 					if prevSlot and slot.spellName and prevSlot.spellName == slot.spellName then
 						-- ranks are sorted in ascending order, replace the previous slot with the higher rank
