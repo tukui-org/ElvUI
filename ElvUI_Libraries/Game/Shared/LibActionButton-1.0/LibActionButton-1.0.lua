@@ -1287,32 +1287,28 @@ if Feat_UseCustomFlyout then
 
 	-- flag lower ranks of known spells, so that only the highest known rank is shown
 	-- based on SpellFlyoutMixin:Toggle in SpellFlyout.lua, which hides lower ranks on action bars
-	local function UpdateFlyoutSlotRanks(slots, numSlots)
+	local function UpdateFlyoutSlotRanks(slot, prevSlot)
 		if not WoWForever then return end
 
-		local prevSlot
-		for slotID = 1, numSlots do
-			local slot = slots[slotID]
-			if slot then
-				slot.isLowerRank = nil
+		slot.isLowerRank = nil
 
-				if slot.isKnown then
-					slot.spellLevel = GetSpellLevelLearned(slot.spellID) or 0
+		if slot.isKnown then
+			slot.spellLevel = GetSpellLevelLearned(slot.spellID) or 0
 
-					if prevSlot and slot.spellName and prevSlot.spellName == slot.spellName then
-						-- ranks are sorted in ascending order, replace the previous slot with the higher rank
-						if prevSlot.spellLevel < slot.spellLevel then
-							prevSlot.isLowerRank = true
-							prevSlot = slot
-						else
-							slot.isLowerRank = true
-						end
-					else
-						prevSlot = slot
-					end
+			if prevSlot and slot.spellName and prevSlot.spellName == slot.spellName then
+				-- ranks are sorted in ascending order, replace the previous slot with the higher rank
+				if prevSlot.spellLevel < slot.spellLevel then
+					prevSlot.isLowerRank = true
+					prevSlot = slot
+				else
+					slot.isLowerRank = true
 				end
+			else
+				prevSlot = slot
 			end
 		end
+
+		return prevSlot
 	end
 
 	-- discover all possible flyouts
@@ -1327,6 +1323,7 @@ if Feat_UseCustomFlyout then
 					slots = {}
 				}
 
+				local prevSlot
 				for slotID = 1, numSlots do
 					local spellID, overrideSpellID, isKnownSlot, spellName = GetFlyoutSlotInfo(flyoutID, slotID)
 
@@ -1336,17 +1333,19 @@ if Feat_UseCustomFlyout then
 						isKnownSlot = false
 					end
 
-					data.slots[slotID] = {
+					local slot = {
 						spellID = spellID,
 						spellName = spellName,
 						overrideSpellID = overrideSpellID,
 						isKnown = isKnownSlot
 					}
+
+					data.slots[slotID] = slot
+
+					prevSlot = UpdateFlyoutSlotRanks(slot, prevSlot)
 				end
 
 				lib.FlyoutInfo[flyoutID] = data
-
-				UpdateFlyoutSlotRanks(data.slots, numSlots)
 			end
 		end
 
@@ -1367,6 +1366,7 @@ if Feat_UseCustomFlyout then
 				data.numSlots = numSlots or 0
 
 				if isKnown and numSlots then
+					local prevSlot
 					for slotID = 1, numSlots do
 						local spellID, overrideSpellID, isKnownSlot, spellName = GetFlyoutSlotInfo(flyoutID, slotID)
 
@@ -1376,14 +1376,14 @@ if Feat_UseCustomFlyout then
 							isKnownSlot = false
 						end
 
-						local slotInfo = data.slots[slotID]
-						slotInfo.spellID = spellID
-						slotInfo.spellName = spellName
-						slotInfo.overrideSpellID = overrideSpellID
-						slotInfo.isKnown = isKnownSlot
-					end
+						local slot = data.slots[slotID]
+						slot.spellID = spellID
+						slot.spellName = spellName
+						slot.overrideSpellID = overrideSpellID
+						slot.isKnown = isKnownSlot
 
-					UpdateFlyoutSlotRanks(data.slots, numSlots)
+						prevSlot = UpdateFlyoutSlotRanks(slot, prevSlot)
+					end
 				end
 			end
 		end
