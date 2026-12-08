@@ -14,12 +14,12 @@ L["LEFT"] = "왼쪽"
 L["RIGHT"] = "오른쪽"
 L["TOP"] = "위쪽"
 ------------  Strata  ------------
-L["BACKGROUND"] = true
-L["DIALOG"] = true
-L["HIGH"] = true
-L["LOW"] = true
-L["MEDIUM"] = true
-L["TOOLTIP"] = true
+L["BACKGROUND"] = true -- should not be translated
+L["DIALOG"] = true -- should not be translated
+L["HIGH"] = true -- should not be translated
+L["LOW"] = true -- should not be translated
+L["MEDIUM"] = true -- should not be translated
+L["TOOLTIP"] = true -- should not be translated
 ----------------------------------
 
 L["FIRE_BLAST"] = "Fire Blast"

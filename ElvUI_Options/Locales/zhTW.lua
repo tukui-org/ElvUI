@@ -14,12 +14,12 @@ L["LEFT"] = "左"
 L["RIGHT"] = "右"
 L["TOP"] = "上"
 ------------  Strata  ------------
-L["BACKGROUND"] = "背景"
-L["DIALOG"] = "對話方塊"
-L["HIGH"] = "高"
-L["LOW"] = "低"
-L["MEDIUM"] = "中"
-L["TOOLTIP"] = "提示"
+L["BACKGROUND"] = true -- should not be translated
+L["DIALOG"] = true -- should not be translated
+L["HIGH"] = true -- should not be translated
+L["LOW"] = true -- should not be translated
+L["MEDIUM"] = true -- should not be translated
+L["TOOLTIP"] = true -- should not be translated
 ----------------------------------
 
 L["FIRE_BLAST"] = "Fire Blast"
@@ -934,7 +934,7 @@ L["Map Opacity When Moving"] = "移動時地圖透明度"
 L["Maps"] = "地圖"
 L["Mark Quest Reward"] = "標註任務獎勵"
 L["Marks the most valuable quest reward with a gold coin."] = "使用金幣圖示標註任務獎勵中最有價值的物品."
-L["Masque"] = "Masque"
+L["Masque"] = true --No need to translate
 L["Masque Support"] = "Masque 支援"
 L["Max Allowed Groups"] = "最大允許隊伍數"
 L["Max Alpha"] = "最大透明度"
@@ -1674,7 +1674,7 @@ L["Whitelist"] = "白名單"
 L["Widget"] = "小工具"
 L["Width"] = "寬"
 L["Width Multiplier"] = "寬度倍數"
-L["Wiki"] = "Wiki"
+L["Wiki"] = true --No need to translate
 L["Will attempt to sell another item in set interval after the previous one was sold."] = "將會嘗試使用設定的時間間格後販賣下一個物品"
 L["Will display as additional power:"] = "將作為額外能量顯示:"
 L["Will display mana when the main power is:"] = "當主要能量是法力時顯示:"
@@ -1922,10 +1922,8 @@ L["FILTER_STRING_IMPORTANT_DESC"] = "僅限於被暴雪視為非常重要的減�
 L["FILTER_STRING_IMPORTANT_TEXT"] = "這些也是特殊的增益光環, 即使不可竊取也會顯示在敵方身上."
 L["FILTER_STRING_DISPELLABLE_DESC"] = ("僅限於任何職業都可以 *驅散|r、*淨化|r 或 *竊取|r 的增益/減益"):gsub('*', E.InfoColor)
 
-
 L["FILTER_TEST_COMMAND_DESC"] = ("*測試命令|r"):gsub('*', E.InfoColor)
 L["FILTER_TEST_COMMAND_TEXT"] = ("將 ID 替換為你要測試的光環的數字 ID. 這將輸出 *true|r 或 *false|r."):gsub('*', E.InfoColor)
-
 
 L["FILTER_CHECKBOXES"] = ([=[
 *過濾器核取方塊|r
@@ -2236,7 +2234,7 @@ L["Name text based on hex code, missing hp red"] = "名稱文字基於十六進�
 L["Only display the unit's level if it is not the same as yours"] = "僅當單位等級與您不同才顯示單位等級"
 L["Party and Raid"] = "隊伍與團隊"
 L["Power"] = "能量"
-L["PvP"] = "PvP"
+L["PvP"] = true -- No need to translate
 L["Quest"] = "任務"
 L["Quest full"] = "任務完成"
 L["Quest text"] = "任務文字"
