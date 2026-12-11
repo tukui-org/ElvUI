@@ -54,11 +54,11 @@ if E.Modern or E.Mists then
 	toggles.pvp = L["PvP Frames"]
 	toggles.guild = L["Guild"]
 	toggles.losscontrol = L["LOSS_OF_CONTROL"]
+	toggles.bmah = L["BLACK_MARKET_AUCTION_HOUSE"]
 end
 
 if E.Retail or E.Mists then
 	toggles.archaeology = L["Archaeology Frame"]
-	toggles.bmah = L["BLACK_MARKET_AUCTION_HOUSE"]
 	toggles.encounterjournal = L["ENCOUNTER_JOURNAL"]
 	toggles.itemUpgrade = L["Item Upgrade"]
 	toggles.petbattleui = L["Pet Battle"]
