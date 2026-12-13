@@ -633,6 +633,7 @@ do --this can save some main file locals
 			z['Player-6945-0024F7B0']	= ElvGreen -- [Horde] Druid
 			z['Player-6945-0553CAB4']	= ElvGreen -- [Horde] Warlock
 			z['Player-6945-0AAB035A']	= ElvGreen -- [Horde] Mage
+			z['Player-6945-0B426F59']	= ElvGreen -- [Horde] Rogue
 		end
 	end
 end
