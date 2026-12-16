@@ -12,6 +12,8 @@ local GetCVarBool = C_CVar.GetCVarBool
 local GetItemInfo = C_Item.GetItemInfo
 local SetInsertItemsLeftToRight = C_Container.SetInsertItemsLeftToRight
 
+local BagIndex = Enum.BagIndex
+
 local Bags = ACH:Group(L["Bags"], nil, 2, 'tab', function(info) return E.db.bags[info[#info]] end, function(info, value) E.db.bags[info[#info]] = value end)
 E.Options.args.bags = Bags
 
@@ -131,7 +133,8 @@ for i = 1, (E.Classic and 10 or 11) do
 end
 
 if E.allowKeyring then
-	Bags.args.general.args.playerGroup.args.split.args.splitbags.values['bag-1'] = L["Key Ring"]
+	local bag = format('bag%d', BagIndex.Keyring)
+	Bags.args.general.args.playerGroup.args.split.args.splitbags.values[bag] = L["Key Ring"]
 end
 
 for id, index in next, B.CharacterBanks do
