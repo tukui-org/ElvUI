@@ -125,17 +125,12 @@ function B:SkinBag(bag, clear)
 	end
 
 	if bag.FreeSlots then
-		bag.FreeSlots:Hide()
+		bag.FreeSlots:SetAlpha(0)
 	end
 
-	if E.Modern then
-		local mask = bag.CircleMask or bag.SquareMask -- Forever: SquareBagSlotButtonTemplate
+	local mask = bag.CircleMask or bag.SquareMask -- Forever: SquareBagSlotButtonTemplate
+	if mask then
 		mask:Hide()
-
-		if icon then -- needed for retail
-			icon.Show = nil
-			icon:Show()
-		end
 	end
 
 	if icon then
@@ -279,14 +274,18 @@ function B:BagButton_OnClick(key)
 end
 
 function B:BagButton_UpdateTextures()
-	local pushed = self:GetPushedTexture()
-	pushed:SetColorTexture(0.9, 0.8, 0.1, 0.3)
-	pushed:SetInside()
-
 	if E.Retail and self == _G.MainMenuBarBackpackButton then
 		local texture = B:BagButton_GetTexture(self)
-		self:GetNormalTexture():SetTexture(texture)
+		self:SetNormalTexture(texture)
+		self:SetPushedTexture(texture)
+	else
+		self:SetPushedTexture(E.media.blankTex)
 	end
+
+	local pushed = self:GetPushedTexture()
+	pushed:SetInside()
+	pushed:SetTexCoords()
+	pushed:SetVertexColor(0.9, 0.8, 0.1, 0.3)
 
 	if self.SlotHighlightTexture then
 		self.SlotHighlightTexture:SetColorTexture(1, 1, 1, 0.3) -- blizzard never re-anchors this one, SetInside is done once in SkinBag
@@ -305,9 +304,9 @@ do
 			hooksecurefunc(bag, 'UpdateTextures', B.BagButton_UpdateTextures)
 		end
 
-		local keybind = commandNames[i]
-		if keybind then
-			bag.commandName = keybind
+		local bindstring = commandNames[i]
+		if bindstring then
+			bag.commandName = bindstring
 		end
 	end
 end
