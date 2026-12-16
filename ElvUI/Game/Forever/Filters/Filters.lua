@@ -50,6 +50,7 @@ G.unitframe.aurawatch = {
 		[27683]	= Aura(27683, nil, true, 'BOTTOMLEFT', {0.7, 0.7, 0.7}, true), -- Prayer of Shadow Protection
 		[17]	= Aura(17, {592, 600, 3747, 6065, 6066, 10898, 10899, 10900, 10901}, true, 'BOTTOM', {0.00, 0.00, 1.00}), -- Power Word: Shield
 		[139]	= Aura(139, {6074, 6075, 6076, 6077, 6078, 10927, 10928, 10929, 25315}, true, 'BOTTOMRIGHT', {0.33, 0.73, 0.75}), -- Renew
+		[401877] = Aura(401877, {1240848, 1240849}, true, 'RIGHT', {0.00, 0.00, 0.90}), -- Prayer of Mending
 	},
 	DRUID = {
 		[1126]	= Aura(1126, {5232, 6756, 5234, 8907, 9884, 9885, 21849, 21850}, true, 'TOPLEFT', {0.2, 0.8, 0.8}, true), -- Mark of the Wild
