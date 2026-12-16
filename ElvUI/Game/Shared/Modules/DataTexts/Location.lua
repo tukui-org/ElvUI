@@ -1,9 +1,7 @@
 local E, L, V, P, G = unpack(ElvUI)
 local DT = E:GetModule('DataTexts')
 
-local _G = _G
 local IsInInstance = IsInInstance
-local ToggleFrame = ToggleFrame
 
 local GetZonePVPInfo = C_PvP.GetZonePVPInfo or GetZonePVPInfo
 local NOT_APPLICABLE = NOT_APPLICABLE
@@ -49,9 +47,7 @@ local function OnEvent(panel)
 end
 
 local function OnClick()
-	if not E:AlertCombat() then
-		ToggleFrame(_G.WorldMapFrame)
-	end
+	E:ToggleWorldMap()
 end
 
 DT:RegisterDatatext('Location', nil, { 'LOADING_SCREEN_DISABLED', 'ZONE_CHANGED_NEW_AREA', 'ZONE_CHANGED_INDOORS', 'ZONE_CHANGED' }, OnEvent, nil, OnClick, nil, nil, L["Location"])

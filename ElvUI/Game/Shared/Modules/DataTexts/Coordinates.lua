@@ -1,7 +1,6 @@
 local E, L, V, P, G = unpack(ElvUI)
 local DT = E:GetModule('DataTexts')
 
-local _G = _G
 local strjoin = strjoin
 
 local NOT_APPLICABLE = NOT_APPLICABLE
@@ -32,9 +31,7 @@ local function OnEvent(panel)
 end
 
 local function Click()
-	if not E:AlertCombat() then
-		_G.ToggleFrame(_G.WorldMapFrame)
-	end
+	E:ToggleWorldMap()
 end
 
 local function ApplySettings(_, hex)
