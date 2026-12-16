@@ -52,7 +52,6 @@ local FetchNumPurchasedBankTabs = C_Bank and C_Bank.FetchNumPurchasedBankTabs
 local FetchDepositedMoney = C_Bank and C_Bank.FetchDepositedMoney
 local CanPurchaseBankTab = C_Bank and C_Bank.CanPurchaseBankTab
 local CanViewBank = C_Bank and C_Bank.CanViewBank
-local ShouldShowKeyring = C_ActionBar.ShouldShowKeyring
 local FlagsUtil_IsSet = FlagsUtil and FlagsUtil.IsSet
 
 local EditBox_HighlightText = EditBox_HighlightText
@@ -300,7 +299,6 @@ end
 
 local bagIDs, bankIDs = {0, 1, 2, 3, 4}, {}
 local bankOffset, maxBankSlots = E.Modern and 5 or 4, E.Forever and 14 or E.Classic and 10 or 11
-local hasKeyring = E.Classic or E.TBC or E.Wrath or (ShouldShowKeyring and ShouldShowKeyring())
 local bankEvents = {'BAG_CONTAINER_UPDATE', 'BAG_UPDATE_DELAYED', 'BAG_UPDATE', 'BAG_CLOSED', 'BANK_BAG_SLOT_FLAGS_UPDATED'}
 local bagEvents = {'BAG_CONTAINER_UPDATE', 'BAG_UPDATE_DELAYED', 'BAG_UPDATE', 'BAG_CLOSED', 'ITEM_LOCK_CHANGED', 'BAG_SLOT_FLAGS_UPDATED', 'QUEST_ACCEPTED', 'QUEST_REMOVED'}
 local presistentEvents = {
@@ -322,7 +320,7 @@ else
 	presistentEvents.PLAYERBANKSLOTS_CHANGED = true
 end
 
-if hasKeyring then
+if E.allowKeyring then
 	tinsert(bagIDs, KEYRING_CONTAINER)
 end
 
@@ -2692,7 +2690,7 @@ function B:ConstructContainerFrame(name, isBank)
 		f.sortButton:SetScript('OnClick', B.Container_ClickSortBag)
 
 		--Keyring Button
-		if hasKeyring then
+		if E.allowKeyring then
 			f.keyButton = CreateFrame('Button', name..'KeyButton', f)
 			f.keyButton:Size(20)
 			f.keyButton:SetTemplate()

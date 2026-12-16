@@ -12,7 +12,6 @@ local hooksecurefunc = hooksecurefunc
 local CreateFrame = CreateFrame
 local GameTooltip = GameTooltip
 local GetKeyRingSize = GetKeyRingSize
-local IsKeyRingEnabled = C_ActionBar.ShouldShowKeyring or IsKeyRingEnabled
 local IsModifiedClick = IsModifiedClick
 local PutItemInBackpack = PutItemInBackpack
 local InCombatLockdown = InCombatLockdown
@@ -187,7 +186,7 @@ function B:SizeAndPositionBagBar()
 		button:ClearAllPoints()
 
 		if button.BagID == KEYRING_CONTAINER then
-			button:SetShown(not justBackpack and IsKeyRingEnabled() and GetKeyRingSize() > 0)
+			button:SetShown(not justBackpack and E.allowKeyring and GetKeyRingSize() > 0)
 		else
 			button:SetShown(not justBackpack or i == 1)
 		end

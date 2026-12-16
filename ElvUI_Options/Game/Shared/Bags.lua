@@ -130,7 +130,7 @@ for i = 1, (E.Classic and 10 or 11) do
 	end
 end
 
-if not (E.Retail or E.Mists) then
+if E.allowKeyring then
 	Bags.args.general.args.playerGroup.args.split.args.splitbags.values['bag-1'] = L["Key Ring"]
 end
 
@@ -223,7 +223,7 @@ Bags.args.colorGroup.args.profession.args.fishing = ACH:Color(L["PROFESSIONS_FIS
 Bags.args.colorGroup.args.profession.args.gems = ACH:Color(L["Gems"])
 Bags.args.colorGroup.args.profession.args.herbs = ACH:Color(L["Herbalism"])
 Bags.args.colorGroup.args.profession.args.inscription = ACH:Color(L["Inscription"])
-Bags.args.colorGroup.args.profession.args.keyring = ACH:Color(L["Key Ring"], nil, nil, nil, nil, nil, nil, nil, E.Retail or E.Mists)
+Bags.args.colorGroup.args.profession.args.keyring = ACH:Color(L["Key Ring"], nil, nil, nil, nil, nil, nil, nil, E.allowKeyring)
 Bags.args.colorGroup.args.profession.args.leatherworking = ACH:Color(L["Leatherworking"])
 Bags.args.colorGroup.args.profession.args.mining = ACH:Color(L["Mining"])
 Bags.args.colorGroup.args.profession.args.reagent = ACH:Color(L["Reagent"], nil, nil, nil, nil, nil, nil, nil, not E.Modern)
