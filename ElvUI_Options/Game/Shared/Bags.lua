@@ -130,6 +130,10 @@ for i = 1, (E.Classic and 10 or 11) do
 	end
 end
 
+if not (E.Retail or E.Mists) then
+	Bags.args.general.args.playerGroup.args.split.args.splitbags.values['bag-1'] = L["Key Ring"]
+end
+
 for id, index in next, B.CharacterBanks do
 	if index ~= 1 then -- Forever bank tabs are bag slots
 		Bags.args.general.args.bankGroup.args.split.args.splitbank.values['bank'..id] = E.Forever and format(L["Bank %d"], index - 1) or format(L["Tab %d"], index)
