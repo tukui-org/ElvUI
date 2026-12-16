@@ -103,7 +103,7 @@ function B:KeyRing_UpdateTextures()
 	self.icon = self:GetNormalTexture()
 end
 
-function B:SkinBag(bag, backpack)
+function B:SkinBag(bag, clear)
 	local icon = bag.icon or _G[bag:GetName()..'IconTexture']
 	bag.oldTex = icon and icon:GetTexture()
 
@@ -111,7 +111,7 @@ function B:SkinBag(bag, backpack)
 	bag:SetTemplate()
 	bag:StyleButton(true)
 
-	if not backpack then
+	if not clear then
 		bag:GetNormalTexture():SetAlpha(0)
 		bag:GetHighlightTexture():SetAlpha(0)
 	end
@@ -280,8 +280,8 @@ end
 
 function B:BagButton_UpdateTextures()
 	local pushed = self:GetPushedTexture()
-	pushed:SetInside()
 	pushed:SetColorTexture(0.9, 0.8, 0.1, 0.3)
+	pushed:SetInside()
 
 	if E.Retail and self == _G.MainMenuBarBackpackButton then
 		local texture = B:BagButton_GetTexture(self)
@@ -293,17 +293,22 @@ function B:BagButton_UpdateTextures()
 	end
 end
 
-function B:BagButton_HookTextures(bag, i)
-	B.BagButton_UpdateTextures(bag)
-	S:HandleItemButtonCrop(bag)
+do
+	local hooked = {}
+	function B:BagButton_HookTextures(bag, i)
+		B.BagButton_UpdateTextures(bag)
+		S:HandleItemButtonCrop(bag)
 
-	if E.Modern then
-		hooksecurefunc(bag, 'UpdateTextures', B.BagButton_UpdateTextures)
-	end
+		if E.Modern and not hooked[bag] then
+			hooked[bag] = true
 
-	local keybind = commandNames[i]
-	if keybind then
-		bag.commandName = keybind
+			hooksecurefunc(bag, 'UpdateTextures', B.BagButton_UpdateTextures)
+		end
+
+		local keybind = commandNames[i]
+		if keybind then
+			bag.commandName = keybind
+		end
 	end
 end
 
