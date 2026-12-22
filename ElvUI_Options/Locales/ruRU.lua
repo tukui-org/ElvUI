@@ -1923,7 +1923,7 @@ L["FILTER_STRING_BIG_DEFENSIVE_DESC"] = "Только баффы, считающ
 L["FILTER_STRING_BIG_DEFENSIVE_TEXT"] = "Примеры: Ледяная глыба, Божественный щит, Размытие, Дубовая кожа"
 L["FILTER_STRING_IMPORTANT_DESC"] = "Только ауры, помеченные Blizzard как очень важные"
 L["FILTER_STRING_IMPORTANT_TEXT"] = "Сюда входят и полезные ауры на враге, которые нельзя украсть"
-L["FILTER_STRING_DISPELLABLE_DESC"] = ("Только баффы/дебаффы, которые можно *рассеять|r, *снять|r или *украсть|r ЛЮБЫМ классом""):gsub('*', E.InfoColor)
+L["FILTER_STRING_DISPELLABLE_DESC"] = ("Только баффы/дебаффы, которые можно *рассеять|r, *снять|r или *украсть|r ЛЮБЫМ классом"):gsub('*', E.InfoColor)
 
 L["FILTER_TEST_COMMAND_DESC"] = ("Команда проверки|r"):gsub('*', E.InfoColor)
 L["FILTER_TEST_COMMAND_TEXT"] = ("Замените ID на числовой ID Вашей тестовой ауры. Это выведет *true|r или false|r."):gsub('*', E.InfoColor)
