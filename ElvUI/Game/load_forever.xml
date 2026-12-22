@@ -62,6 +62,7 @@
 	<Script file='Shared\Modules\DataTexts\EquipmentSets.lua'/>
 	<Script file='Shared\Modules\DataTexts\PrimaryStat.lua'/>
 	<Script file='Shared\Modules\DataTexts\Speed.lua'/>
+	<Script file='Shared\Modules\DataTexts\Spirit.lua'/>
 	<Script file='Shared\Modules\DataBars\PetExperience.lua'/>
 
 	<Script file='Shared\Skins\AddonManager.lua'/>
