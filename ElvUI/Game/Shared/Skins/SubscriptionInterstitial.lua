@@ -11,7 +11,10 @@ function S:Blizzard_SubscriptionInterstitialUI()
 
 	SubscriptionInterstitial:StripTextures()
 	SubscriptionInterstitial:SetTemplate('Transparent')
-	SubscriptionInterstitial.ShadowOverlay:Hide()
+
+	if SubscriptionInterstitial.ShadowOverlay then
+		SubscriptionInterstitial.ShadowOverlay:Hide()
+	end
 
 	S:HandleCloseButton(SubscriptionInterstitial.CloseButton)
 	S:HandleButton(SubscriptionInterstitial.ClosePanelButton)
