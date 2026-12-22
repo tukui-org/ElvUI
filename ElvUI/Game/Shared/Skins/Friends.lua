@@ -652,7 +652,9 @@ local function HandleSocialUI()
 	if broadcast then
 		broadcast:StripTextures()
 		broadcast:SetTemplate('Transparent')
+
 		HandleBroadcastEditBox(broadcast.EditBox)
+
 		S:HandleButton(broadcast.UpdateButton)
 		S:HandleButton(broadcast.CancelButton)
 	end
