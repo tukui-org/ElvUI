@@ -1155,7 +1155,7 @@ function CH:AddMessageEdits(_, msg, chatLineID, isHistory, historyTime)
 	end
 
 	if chatLineID and CH.db.copyChatLines then
-		msg = format('|Hcpl:%s|h%s|h %s', chatLineID, E:TextureString(E.Media.Textures.ArrowRight, ':14'), msg)
+		msg = format('|Hcpl:%s|h•|h %s', chatLineID, msg)
 	end
 
 	return msg
