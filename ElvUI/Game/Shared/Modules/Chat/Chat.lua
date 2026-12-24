@@ -635,6 +635,9 @@ do --this can save some main file locals
 			z['Player-6945-0AAB035A']	= ElvGreen -- [Horde] Mage
 			z['Player-6945-0B426F59']	= ElvGreen -- [Horde] Rogue
 			z['Player-6945-0B427069']	= ElvGreen -- [Horde] Priest
+			z['Player-6945-0B4270DB']	= ElvGreen -- [Horde] Paladin
+			z['Player-6945-0BC304A3']	= ElvGreen -- [Horde] Warrior
+			z['Player-6945-0BC304F1']	= ElvGreen -- [Horde] Shaman
 		end
 	end
 end
