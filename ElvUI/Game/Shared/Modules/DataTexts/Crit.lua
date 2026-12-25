@@ -33,7 +33,7 @@ local function OnEnter()
 		local bonus = GetCombatRatingBonus(ratingIndex)
 
 		DT.tooltip:AddLine(format('|cffFFFFFF%s:|r |cffFFFFFF%.2f%%|r', MELEE_CRIT_CHANCE, critMelee))
-		DT.tooltip:AddDoubleLine(format(CR_CRIT_TOOLTIP, critical, bonus))
+		DT.tooltip:AddLine(format(CR_CRIT_TOOLTIP, critical, bonus))
 	end
 
 	DT.tooltip:Show()
