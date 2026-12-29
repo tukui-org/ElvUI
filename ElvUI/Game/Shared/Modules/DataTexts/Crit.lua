@@ -5,7 +5,6 @@ local min = min
 local format = format
 local strjoin = strjoin
 
-local BreakUpLargeNumbers = BreakUpLargeNumbers
 local GetCombatRating = GetCombatRating
 local GetCombatRatingBonus = GetCombatRatingBonus
 local GetSpellCritChance = GetSpellCritChance
