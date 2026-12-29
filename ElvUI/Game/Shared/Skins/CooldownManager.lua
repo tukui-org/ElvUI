@@ -190,7 +190,7 @@ function data:UpdateViewer(element)
 	end
 end
 
-function S:CooldownManager_UpdateViewers()
+function data:UpdateViewers()
 	if ShouldCooldownsBeSecret() or ShouldAurasBeSecret() then
 		data.pending = true
 		return
