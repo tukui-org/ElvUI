@@ -33,6 +33,7 @@ local IsVeteranTrialAccount = IsVeteranTrialAccount
 local IsWargame = IsWargame
 local IsXPUserDisabled = IsXPUserDisabled
 local RequestBattlefieldScoreData = RequestBattlefieldScoreData
+local ToggleFrame = ToggleFrame
 local UIParent = UIParent
 local UnitHasPowerType = UnitHasPowerType
 local UnitClassification = UnitClassification
@@ -73,6 +74,7 @@ local GetSpecializationInfo = C_SpecializationInfo.GetSpecializationInfo
 
 local GetCVarBool = C_CVar.GetCVarBool
 local IsAddOnLoaded = C_AddOns.IsAddOnLoaded
+local OpenWorldMap = C_Map.OpenWorldMap
 local GetClassInfo = C_CreatureInfo.GetClassInfo
 local C_TooltipInfo_GetUnit = C_TooltipInfo and C_TooltipInfo.GetUnit
 local C_TooltipInfo_GetHyperlink = C_TooltipInfo and C_TooltipInfo.GetHyperlink
@@ -1121,6 +1123,17 @@ do
 		local combat = InCombatLockdown()
 		if combat then NoCombat() end
 		return combat
+	end
+end
+
+function E:ToggleWorldMap()
+	if E:AlertCombat() then return end
+
+	local WorldMapFrame = _G.WorldMapFrame
+	if OpenWorldMap and not WorldMapFrame:IsShown() then
+		OpenWorldMap()
+	else
+		ToggleFrame(WorldMapFrame)
 	end
 end
 

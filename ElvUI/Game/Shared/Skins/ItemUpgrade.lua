@@ -26,7 +26,13 @@ local function SkinMainline(frame)
 	button:GetNormalTexture():SetInside()
 
 	button.icon:SetInside(button)
+
 	S:HandleIcon(button.icon)
+	S:HandleItemButtonCrop(button)
+	S:HandleIconBorder(button.IconBorder)
+
+	S:HandleButton(frame.UpgradeButton, true)
+	S:HandleDropDownBox(frame.ItemInfo.Dropdown, 130)
 
 	if E.private.skins.parchmentRemoverEnable then
 		frame.BottomBGShadow:Hide()
@@ -40,10 +46,6 @@ local function SkinMainline(frame)
 	else
 		frame.TopBG:CreateBackdrop('Transparent')
 	end
-
-	S:HandleIconBorder(button.IconBorder)
-	S:HandleButton(frame.UpgradeButton, true)
-	S:HandleDropDownBox(frame.ItemInfo.Dropdown, 130)
 end
 
 local function SkinMists(frame)

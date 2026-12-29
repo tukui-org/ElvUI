@@ -1,7 +1,7 @@
 -- License: LICENSE.txt
 
 local MAJOR_VERSION = "LibActionButton-1.0-ElvUI"
-local MINOR_VERSION = 86 -- the real minor version is 166
+local MINOR_VERSION = 87 -- the real minor version is 171
 
 local LibStub = LibStub
 if not LibStub then error(MAJOR_VERSION .. " requires LibStub.") end
@@ -40,6 +40,7 @@ local LCG = LibStub("LibCustomGlow-1.0", true)
 local Masque = LibStub("Masque", true)
 
 local GetCVar = C_CVar.GetCVar
+local GetSpellLevelLearned = C_Spell.GetSpellLevelLearned
 local EnableActionRangeCheck = C_ActionBar.EnableActionRangeCheck
 local IsAssistedCombatAction = C_ActionBar.IsAssistedCombatAction
 local IsConsumableSpell = C_Spell.IsConsumableSpell or IsConsumableSpell
@@ -101,6 +102,8 @@ lib.NumChargeCooldowns = lib.NumChargeCooldowns or 0
 lib.FlyoutInfo = lib.FlyoutInfo or {}
 lib.FlyoutButtons = lib.FlyoutButtons or {}
 
+lib.customOverlayGlowSpells = lib.customOverlayGlowSpells or {}
+
 lib.ACTION_HIGHLIGHT_MARKS = lib.ACTION_HIGHLIGHT_MARKS or setmetatable({}, { __index = ACTION_HIGHLIGHT_MARKS })
 
 lib.callbacks = lib.callbacks or CBH:New(lib)
@@ -143,9 +146,10 @@ local type_meta_map = {
 local GetFlyoutHandler
 local InitializeEventHandler, OnEvent, ForAllButtonsWithSpell, ForAllButtons
 local ButtonRegistry, ActiveButtons, ActionButtons, NonActionButtons = lib.buttonRegistry, lib.activeButtons, lib.actionButtons, lib.nonActionButtons
+local CustomOverlayGlowSpells = lib.customOverlayGlowSpells
 
 local Update, UpdateButtonState, UpdateUsable, UpdateCount, UpdateCooldown, UpdateTooltip, UpdateNewAction, UpdateSpellHighlight, ClearNewActionHighlight
-local StartFlash, StopFlash, UpdateFlash, UpdateHotkeys, UpdateRangeTimer, UpdateOverlayGlow
+local StartFlash, StopFlash, UpdateFlash, UpdateHotkeys, UpdateRangeTimer, UpdateOverlayGlow, UpdateOverlayGlowForSpell
 local UpdateFlyout, ShowGrid, HideGrid, UpdateGrid, SetupSecureSnippets, WrapOnClick
 local ShowOverlayGlow, HideOverlayGlow
 local ClearChargeCooldown
@@ -765,6 +769,32 @@ function lib:GetAllButtons()
 	return buttons
 end
 
+--- Show the overlay glow on all buttons with the given spell, independent of the spell activation overlays of the game.
+-- The glow remains active until it is hidden again with :HideSpellOverlayGlow
+-- @param spellID The spell ID to show the glow for
+function lib:ShowSpellOverlayGlow(spellID)
+	if type(spellID) ~= "number" then
+		error("Usage: ShowSpellOverlayGlow(spellID): spellID must be a number", 2)
+	end
+	if CustomOverlayGlowSpells[spellID] then return end
+
+	CustomOverlayGlowSpells[spellID] = true
+	UpdateOverlayGlowForSpell(spellID)
+end
+
+--- Hide an overlay glow previously shown with :ShowSpellOverlayGlow
+-- If the spell has an active spell activation overlay from the game, the glow remains visible.
+-- @param spellID The spell ID to hide the glow for
+function lib:HideSpellOverlayGlow(spellID)
+	if type(spellID) ~= "number" then
+		error("Usage: HideSpellOverlayGlow(spellID): spellID must be a number", 2)
+	end
+	if not CustomOverlayGlowSpells[spellID] then return end
+
+	CustomOverlayGlowSpells[spellID] = nil
+	UpdateOverlayGlowForSpell(spellID)
+end
+
 function Generic:ClearSetPoint(...)
 	self:ClearAllPoints()
 	self:SetPoint(...)
@@ -1203,8 +1233,8 @@ if Feat_UseCustomFlyout then
 				data = data .. format("local info = newtable();LAB_FlyoutInfo[%d] = info;info.slots = newtable();\n", flyoutID)
 
 				for slotID, slotInfo in next, info.slots do
-					if slotInfo.isKnown then
-						data = data .. format("local info = newtable();LAB_FlyoutInfo[%d].slots[%d] = info;info.spellID = %d;info.overrideSpellID = %d;info.isKnown = %s;info.spellName = %q;\n", flyoutID, slotID, slotInfo.spellID, slotInfo.overrideSpellID, tostring(slotInfo.isKnown), slotInfo.spellName or "nil")
+					if slotInfo.isKnown and not slotInfo.isLowerRank then
+						data = data .. format("local info = newtable();LAB_FlyoutInfo[%d].slots[%d] = info;info.spellID = %d;info.overrideSpellID = %d;info.isKnown = %s;info.isLowerRank = %s;info.spellName = %q;\n", flyoutID, slotID, slotInfo.spellID, slotInfo.overrideSpellID, tostring(slotInfo.isKnown), tostring(slotInfo.isLowerRank), slotInfo.spellName or "nil")
 						numSlots = numSlots + 1
 					end
 				end
@@ -1255,6 +1285,32 @@ if Feat_UseCustomFlyout then
 		InSync = false
 	end
 
+	-- flag lower ranks of known spells, so that only the highest known rank is shown
+	-- based on SpellFlyoutMixin:Toggle in SpellFlyout.lua, which hides lower ranks on action bars
+	local function UpdateFlyoutSlotRanks(slot, prevSlot)
+		if not WoWForever then return end
+
+		slot.isLowerRank = nil
+
+		if slot.isKnown then
+			slot.spellLevel = GetSpellLevelLearned(slot.spellID) or 0
+
+			if prevSlot and slot.spellName and prevSlot.spellName == slot.spellName then
+				-- ranks are sorted in ascending order, replace the previous slot with the higher rank
+				if prevSlot.spellLevel < slot.spellLevel then
+					prevSlot.isLowerRank = true
+					prevSlot = slot
+				else
+					slot.isLowerRank = true
+				end
+			else
+				prevSlot = slot
+			end
+		end
+
+		return prevSlot
+	end
+
 	-- discover all possible flyouts
 	function DiscoverFlyoutSpells()
 		-- 300 is a safe upper limit in 10.0.2, the highest known spell is 229
@@ -1267,6 +1323,7 @@ if Feat_UseCustomFlyout then
 					slots = {}
 				}
 
+				local prevSlot
 				for slotID = 1, numSlots do
 					local spellID, overrideSpellID, isKnownSlot, spellName = GetFlyoutSlotInfo(flyoutID, slotID)
 
@@ -1276,12 +1333,16 @@ if Feat_UseCustomFlyout then
 						isKnownSlot = false
 					end
 
-					data.slots[slotID] = {
+					local slot = {
 						spellID = spellID,
 						spellName = spellName,
 						overrideSpellID = overrideSpellID,
 						isKnown = isKnownSlot
 					}
+
+					data.slots[slotID] = slot
+
+					prevSlot = UpdateFlyoutSlotRanks(slot, prevSlot)
 				end
 
 				lib.FlyoutInfo[flyoutID] = data
@@ -1305,6 +1366,7 @@ if Feat_UseCustomFlyout then
 				data.numSlots = numSlots or 0
 
 				if isKnown and numSlots then
+					local prevSlot
 					for slotID = 1, numSlots do
 						local spellID, overrideSpellID, isKnownSlot, spellName = GetFlyoutSlotInfo(flyoutID, slotID)
 
@@ -1314,11 +1376,13 @@ if Feat_UseCustomFlyout then
 							isKnownSlot = false
 						end
 
-						local slotInfo = data.slots[slotID]
-						slotInfo.spellID = spellID
-						slotInfo.spellName = spellName
-						slotInfo.overrideSpellID = overrideSpellID
-						slotInfo.isKnown = isKnownSlot
+						local slot = data.slots[slotID]
+						slot.spellID = spellID
+						slot.spellName = spellName
+						slot.overrideSpellID = overrideSpellID
+						slot.isKnown = isKnownSlot
+
+						prevSlot = UpdateFlyoutSlotRanks(slot, prevSlot)
 					end
 				end
 			end
@@ -1590,6 +1654,7 @@ function InitializeEventHandler()
 
 	lib.eventFrame:RegisterEvent("PLAYER_ENTER_COMBAT")
 	lib.eventFrame:RegisterEvent("PLAYER_LEAVE_COMBAT")
+	lib.eventFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
 	lib.eventFrame:RegisterEvent("START_AUTOREPEAT_SPELL")
 	lib.eventFrame:RegisterEvent("STOP_AUTOREPEAT_SPELL")
 	lib.eventFrame:RegisterEvent("PET_STABLE_UPDATE")
@@ -1809,10 +1874,11 @@ function OnEvent(_, event, arg1, arg2, arg3, arg4)
 				StopFlash(button)
 			end
 		end
-
+	elseif event == "PLAYER_REGEN_ENABLED" then
+		-- run flyout updates that were queued during combat lockdown
 		if Feat_UseCustomFlyout and FlyoutUpdateQueued then
-			UpdateFlyoutSpells()
 			FlyoutUpdateQueued = nil
+			UpdateFlyoutSpells()
 		end
 	elseif event == "START_AUTOREPEAT_SPELL" then
 		for button in next, ActiveButtons do
@@ -1835,35 +1901,11 @@ function OnEvent(_, event, arg1, arg2, arg3, arg4)
 	elseif event == "SPELL_ACTIVATION_OVERLAY_GLOW_SHOW" then
 		lib.activeAlerts[arg1] = true
 
-		for button in next, ActiveButtons do
-			local spellId = button:GetSpellId()
-			if not lib.activeAssist[spellId] then
-				if spellId and spellId == arg1 then
-					ShowOverlayGlow(button)
-				elseif button.isFlyoutButton then
-					local actionType, id = GetActionInfo(button._state_action)
-					if actionType == "flyout" and FlyoutHasSpell(id, arg1) then
-						ShowOverlayGlow(button)
-					end
-				end
-			end
-		end
+		UpdateOverlayGlowForSpell(arg1, true)
 	elseif event == "SPELL_ACTIVATION_OVERLAY_GLOW_HIDE" then
 		lib.activeAlerts[arg1] = nil
 
-		for button in next, ActiveButtons do
-			local spellId = button:GetSpellId()
-			if not lib.activeAssist[spellId] then
-				if spellId and spellId == arg1 then
-					HideOverlayGlow(button)
-				elseif button.isFlyoutButton then
-					local actionType, id = GetActionInfo(button._state_action)
-					if actionType == "flyout" and FlyoutHasSpell(id, arg1) then
-						HideOverlayGlow(button)
-					end
-				end
-			end
-		end
+		UpdateOverlayGlowForSpell(arg1, false)
 	elseif event == "PLAYER_EQUIPMENT_CHANGED" then
 		for button in next, ActiveButtons do
 			if button._state_type == "item" then
@@ -2685,16 +2727,50 @@ function HideOverlayGlow(self)
 	end
 end
 
+if Feat_DisableOverlayGlow or not IsSpellOverlayed then
+	-- no spell activation overlays from the game, only custom glows
+	IsSpellOverlayed = function() return false end
+end
+
 function UpdateOverlayGlow(self)
 	local spellId = self.config.handleOverlay and self:GetSpellId()
 	if lib.activeAssist[spellId] then
 		return
 	end
 
-	if spellId and IsSpellOverlayed(spellId) then
+	if spellId and (CustomOverlayGlowSpells[spellId] or IsSpellOverlayed(spellId)) then
 		ShowOverlayGlow(self)
 	else
 		HideOverlayGlow(self)
+	end
+end
+
+-- Update the glow on all buttons for a spell, including action flyouts containing the spell
+-- overlayed is the spell activation overlay state of the game, if already known by the caller
+function UpdateOverlayGlowForSpell(spellID, overlayed)
+	if not spellID then return end
+
+	if CustomOverlayGlowSpells[spellID] then
+		overlayed = true
+	elseif overlayed == nil then
+		overlayed = IsSpellOverlayed(spellID)
+	end
+
+	for button in next, ActiveButtons do
+		local buttonSpellId = button:GetSpellId()
+		local match = buttonSpellId and buttonSpellId == spellID
+		if not match and button._state_type == "action" then
+			local actionType, id = GetActionInfo(button._state_action)
+			match = actionType == "flyout" and FlyoutHasSpell(id, spellID)
+		end
+
+		if match then
+			if overlayed then
+				ShowOverlayGlow(button)
+			else
+				HideOverlayGlow(button)
+			end
+		end
 	end
 end
 
@@ -3362,11 +3438,6 @@ Custom.IsUnitInRange           = function(self, unit) return nil end
 Custom.SetTooltip              = function(self) return GameTooltip:SetText(self._state_action.tooltip) end
 Custom.GetSpellId              = function(self) return nil end
 Custom.RunCustom               = function(self, unit, button) return self._state_action.func(self, unit, button) end
-
---- WoW Classic overrides
-if Feat_DisableOverlayGlow then
-	UpdateOverlayGlow = function() end
-end
 
 -----------------------------------------------------------
 --- Update old Buttons

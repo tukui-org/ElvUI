@@ -50,12 +50,14 @@ G.unitframe.aurawatch = {
 		[27683]	= Aura(27683, nil, true, 'BOTTOMLEFT', {0.7, 0.7, 0.7}, true), -- Prayer of Shadow Protection
 		[17]	= Aura(17, {592, 600, 3747, 6065, 6066, 10898, 10899, 10900, 10901}, true, 'BOTTOM', {0.00, 0.00, 1.00}), -- Power Word: Shield
 		[139]	= Aura(139, {6074, 6075, 6076, 6077, 6078, 10927, 10928, 10929, 25315}, true, 'BOTTOMRIGHT', {0.33, 0.73, 0.75}), -- Renew
+		[401877] = Aura(401877, {1240848, 1240849}, true, 'RIGHT', {0.00, 0.00, 0.90}), -- Prayer of Mending
 	},
 	DRUID = {
 		[1126]	= Aura(1126, {5232, 6756, 5234, 8907, 9884, 9885, 21849, 21850}, true, 'TOPLEFT', {0.2, 0.8, 0.8}, true), -- Mark of the Wild
 		[467]	= Aura(467, {782, 1075, 8914, 9756, 9910}, true, 'TOPRIGHT', {0.4, 0.2, 0.8}, true), -- Thorns
 		[774]	= Aura(774, {1058, 1430, 2090, 2091, 3627, 8910, 9839, 9840, 9841, 25299}, true, 'BOTTOMLEFT', {0.83, 1.00, 0.25}), -- Rejuvenation
 		[8936]	= Aura(8936, {8938, 8939, 8940, 8941, 9750, 9856, 9857, 9858}, true, 'BOTTOMRIGHT', {0.33, 0.73, 0.75}), -- Regrowth
+		[408120] = Aura(408120, {1238214, 1238215}, true, 'RIGHT', {0.38, 0.19, 0.43}), -- Wild Growth
 		[29166]	= Aura(29166, nil, true, 'CENTER', {0.49, 0.60, 0.55}, true), -- Innervate
 	},
 	PALADIN = {
@@ -77,6 +79,7 @@ G.unitframe.aurawatch = {
 	SHAMAN = {
 		[29203]	= Aura(29203, nil, true, 'LEFT', {0.7, 0.3, 0.7}), -- Healing Way
 		[16237]	= Aura(16237, nil, true, 'RIGHT', {0.2, 0.2, 1}), -- Ancestral Fortitude
+		[408521] = Aura(408521, {1239242, 1239243}, true, 'TOP', {0.7, 0.3, 0.7}), -- Riptide
 
 		-- Fire
 		[8182]	= Aura(8182, {10476, 10477}, true, 'TOPLEFT', {0.58, 0.23, 0.10}), -- Frost Resistance
@@ -160,6 +163,7 @@ G.unitframe.ChannelTicks = {
 	[8417]	= 5, -- Arcane Missiles (Rank 5)
 	[10211]	= 5, -- Arcane Missiles (Rank 6)
 	[10212]	= 5, -- Arcane Missiles (Rank 7)
+	[25345]	= 5, -- Arcane Missiles (Rank 8)
 	[12051]	= 4, -- Evocation
 	-- Priest
 	[15407]	= 3, -- Mind Flay (Rank 1)
@@ -168,7 +172,23 @@ G.unitframe.ChannelTicks = {
 	[17313]	= 3, -- Mind Flay (Rank 4)
 	[17314]	= 3, -- Mind Flay (Rank 5)
 	[18807]	= 3, -- Mind Flay (Rank 6)
+	[402261] = 3, -- Penance (Rank 1) (DPS)
+	[402277] = 3, -- Penance (Rank 1) (Heal)
+	[1240734] = 3, -- Penance (Rank 2) (DPS)
+	[1240732] = 3, -- Penance (Rank 2) (Heal)
+	[1240736] = 3, -- Penance (Rank 3) (DPS)
+	[1240733] = 3, -- Penance (Rank 3) (Heal)
+	[1316994] = 3, -- Penance (Rank 4) (DPS)
+	[1316992] = 3, -- Penance (Rank 4) (Heal)
+	[10797]	= 6, -- Starshards (Rank 1)
+	[19296]	= 6, -- Starshards (Rank 2)
+	[19299]	= 6, -- Starshards (Rank 3)
+	[19302]	= 6, -- Starshards (Rank 4)
+	[19303]	= 6, -- Starshards (Rank 5)
+	[19304]	= 6, -- Starshards (Rank 6)
+	[19305]	= 6, -- Starshards (Rank 7)
 	-- Warlock
+	[1316697]	= 6, -- Wrack (Rank 1)
 	[1120]	= 5, -- Drain Soul (Rank 1)
 	[8288]	= 5, -- Drain Soul (Rank 2)
 	[8289]	= 5, -- Drain Soul (Rank 3)
@@ -197,10 +217,19 @@ G.unitframe.ChannelTicks = {
 	[6226]	= 5, -- Drain Mana (Rank 2)
 	[11703]	= 5, -- Drain Mana (Rank 3)
 	[11704]	= 5, -- Drain Mana (Rank 4)
+	-- Racial
+	[1260270] = 5, -- Rapid Regeneration (Troll)
 	-- First Aid
 	[23567]	= 8, -- Warsong Gulch Runecloth Bandage
+	[23568]	= 8, -- Warsong Gulch Mageweave Bandage
+	[23569]	= 8, -- Warsong Gulch Silk Bandage
 	[23696]	= 8, -- Alterac Heavy Runecloth Bandage
 	[24414]	= 8, -- Arathi Basin Runecloth Bandage
+	[24413]	= 8, -- Arathi Basin Mageweave Bandage
+	[24412]	= 8, -- Arathi Basin Silk Bandage
+	[1290865] = 8, -- Darkspear Islands Runecloth Bandage
+	[1290863] = 8, -- Darkspear Islands Mageweave Bandage
+	[1290867] = 8, -- Darkspear Islands Silk Bandage
 	[18610]	= 8, -- Heavy Runecloth Bandage
 	[18608]	= 8, -- Runecloth Bandage
 	[10839]	= 8, -- Heavy Mageweave Bandage

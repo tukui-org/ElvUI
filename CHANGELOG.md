@@ -1,3 +1,21 @@
+### Version 16.05 [ December 29th 2026 ]
+*   Actionbar desaturation updated (mainly for 12.2 changes).
+*   oUF events validated by Blizzards API instead.
+*   Tooltip inspect triggering a UnitGUID secret error.
+*   Item upgrade icon not showing in the skin.
+*   Totem Tracker secret error because of cooldown shown state restriction.
+*   Locale update for chinese. (Thanks zzcbun)
+*   Options failing to open with really old profiles (Datatext - key is not a string).
+*   LibActionButton updated so flyouts will only show the highest rank of a spell. (Thanks Nevcairiel)
+*   Blackmarket skinned on Forever.
+*   Reload indicator added onto the options window.
+*   Actionbar taint with RotationUpdate.
+*   Worldmap taint when opened.
+*   Bag bar backpack icon was missing after a while.
+*   Bags split option now includes key ring.
+*   Chat copy icon arrow texture causing string to break during secrets; replaced with • for now.
+*   Critical Datatext erroring sometimes when containing large values.
+
 ### Version 16.04 [ December 2nd 2026 ]
 *   Font scaling is now smoothed when slugged.
 *   Font Slug breaking quest text being displayed (on Retail).

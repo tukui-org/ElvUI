@@ -79,7 +79,11 @@ local function OnEnter()
 end
 
 local function OnClick()
-	_G.ToggleQuestLog()
+	if E.Modern then
+		E:ToggleWorldMap()
+	else
+		_G.ToggleQuestLog()
+	end
 end
 
 local function OnEvent(panel)

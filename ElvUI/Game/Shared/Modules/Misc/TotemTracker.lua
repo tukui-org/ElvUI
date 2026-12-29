@@ -16,7 +16,7 @@ local classic = { 2, 1, 3, 4 } -- we need to swap 1/2 on era
 function TM:UpdateButton(button, totem)
 	if not (button and totem) then return end
 
-	local slot = (E.Modern and totem.slot) or totem
+	local slot, shown = (E.Modern and totem.slot) or totem
 	local _, _, startTime, duration, icon = GetTotemInfo(slot)
 
 	if startTime then
@@ -26,13 +26,17 @@ function TM:UpdateButton(button, totem)
 			local totemDuration = GetTotemDuration(slot)
 			if totemDuration then
 				button.cooldown:SetCooldownFromDurationObject(totemDuration)
+				shown = true
 			else
 				button.cooldown:Clear()
+				shown = false
 			end
 		elseif duration and duration > 0 then
 			button.cooldown:SetCooldown(startTime, duration)
+			shown = true
 		else
 			button.cooldown:Clear()
+			shown = false
 		end
 
 		if E.Modern then
@@ -44,9 +48,10 @@ function TM:UpdateButton(button, totem)
 		end
 	else
 		button.cooldown:Clear()
+		shown = false
 	end
 
-	button:SetShown(button.cooldown:IsShown())
+	button:SetShown(shown)
 end
 
 function TM:Update()

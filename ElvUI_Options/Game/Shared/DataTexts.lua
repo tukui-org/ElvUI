@@ -343,5 +343,7 @@ for name, data in pairs(DT.RegisteredDataTexts) do
 end
 
 for name, data in pairs(DT.db.panels) do
-	DT:SetupPanelOptions(name, data)
+	if type(name) == 'string' then -- old profiles may contain the name as a number
+		DT:SetupPanelOptions(name, data)
+	end
 end

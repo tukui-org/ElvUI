@@ -12,7 +12,6 @@ local hooksecurefunc = hooksecurefunc
 local CreateFrame = CreateFrame
 local GameTooltip = GameTooltip
 local GetKeyRingSize = GetKeyRingSize
-local IsKeyRingEnabled = C_ActionBar.ShouldShowKeyring or IsKeyRingEnabled
 local IsModifiedClick = IsModifiedClick
 local PutItemInBackpack = PutItemInBackpack
 local InCombatLockdown = InCombatLockdown
@@ -103,13 +102,18 @@ function B:KeyRing_UpdateTextures()
 	self.icon = self:GetNormalTexture()
 end
 
-function B:SkinBag(bag)
+function B:SkinBag(bag, clear)
 	local icon = bag.icon or _G[bag:GetName()..'IconTexture']
 	bag.oldTex = icon and icon:GetTexture()
 
-	bag:StripTextures(E.Modern)
+	bag:StripTextures()
 	bag:SetTemplate()
 	bag:StyleButton(true)
+
+	if not clear then
+		bag:GetNormalTexture():SetAlpha(0)
+		bag:GetHighlightTexture():SetAlpha(0)
+	end
 
 	if bag.SlotHighlightTexture then
 		bag.SlotHighlightTexture:SetInside()
@@ -119,26 +123,25 @@ function B:SkinBag(bag)
 		bag.searchOverlay:SetColorTexture(0, 0, 0, 0.6)
 	end
 
-	if E.Modern then
-		bag:GetNormalTexture():SetAlpha(0)
-		bag:GetHighlightTexture():SetAlpha(0)
+	if bag.FreeSlots then
+		bag.FreeSlots:SetAlpha(0)
+	end
 
-		local mask = bag.CircleMask or bag.SquareMask -- Forever: SquareBagSlotButtonTemplate
+	local mask = bag.CircleMask or bag.SquareMask -- Forever: SquareBagSlotButtonTemplate
+	if mask then
 		mask:Hide()
-
-		if icon then -- needed for retail
-			icon.Show = nil
-			icon:Show()
-		end
 	end
 
 	if icon then
-		icon:SetInside()
-		icon:SetTexture((not bag.oldTex or bag.oldTex == 1721259) and E.Media.Textures.Backpack or bag.oldTex)
+		local texture = B:BagButton_GetTexture(bag)
+		icon:SetTexture(texture)
 		icon:SetTexCoords()
-
-		S:HandleItemButtonCrop(bag)
+		icon:SetInside()
 	end
+end
+
+function B:BagButton_GetTexture(bag)
+	return (not bag.oldTex or bag.oldTex == 1721259) and E.Media.Textures.Backpack or bag.oldTex
 end
 
 function B:BagBar_UpdateVisibility()
@@ -183,7 +186,7 @@ function B:SizeAndPositionBagBar()
 		button:ClearAllPoints()
 
 		if button.BagID == KEYRING_CONTAINER then
-			button:SetShown(not justBackpack and IsKeyRingEnabled() and GetKeyRingSize() > 0)
+			button:SetShown(not justBackpack and E.allowKeyring and GetKeyRingSize() > 0)
 		else
 			button:SetShown(not justBackpack or i == 1)
 		end
@@ -270,12 +273,40 @@ function B:BagButton_OnClick(key)
 end
 
 function B:BagButton_UpdateTextures()
+	if E.Retail and self == _G.MainMenuBarBackpackButton then
+		local texture = B:BagButton_GetTexture(self)
+		self:SetNormalTexture(texture)
+		self:SetPushedTexture(texture)
+	else
+		self:SetPushedTexture(E.media.blankTex)
+	end
+
 	local pushed = self:GetPushedTexture()
 	pushed:SetInside()
-	pushed:SetColorTexture(0.9, 0.8, 0.1, 0.3)
+	pushed:SetTexCoords()
+	pushed:SetVertexColor(0.9, 0.8, 0.1, 0.3)
 
 	if self.SlotHighlightTexture then
 		self.SlotHighlightTexture:SetColorTexture(1, 1, 1, 0.3) -- blizzard never re-anchors this one, SetInside is done once in SkinBag
+	end
+end
+
+do
+	local hooked = {}
+	function B:BagButton_HookTextures(bag, i)
+		B.BagButton_UpdateTextures(bag)
+		S:HandleItemButtonCrop(bag)
+
+		if E.Modern and not hooked[bag] then
+			hooked[bag] = true
+
+			hooksecurefunc(bag, 'UpdateTextures', B.BagButton_UpdateTextures)
+		end
+
+		local bindstring = commandNames[i]
+		if bindstring then
+			bag.commandName = bindstring
+		end
 	end
 end
 
@@ -344,8 +375,8 @@ function B:LoadBagBar()
 
 	tinsert(B.BagBar.buttons, blizzardBag)
 
-	B:SkinBag(blizzardBag)
-	B.BagButton_UpdateTextures(blizzardBag)
+	B:SkinBag(blizzardBag, E.Retail)
+	B:BagButton_HookTextures(blizzardBag)
 
 	for i = 0, NUM_BAG_FRAMES-1 do
 		local slot = _G['CharacterBag'..i..'Slot']
@@ -354,14 +385,7 @@ function B:LoadBagBar()
 		slot:SetParent(B.BagBar)
 
 		B:SkinBag(slot)
-
-		if E.Modern then
-			hooksecurefunc(slot, 'UpdateTextures', B.BagButton_UpdateTextures)
-		else
-			B.BagButton_UpdateTextures(slot)
-
-			slot.commandName = commandNames[i]
-		end
+		B:BagButton_HookTextures(slot, i)
 
 		tinsert(B.BagBar.buttons, slot)
 	end
@@ -373,10 +397,10 @@ function B:LoadBagBar()
 		ReagentSlot:HookScript('OnLeave', B.BagButton_OnLeave)
 
 		B:SkinBag(ReagentSlot)
+		B:BagButton_HookTextures(ReagentSlot)
 
 		tinsert(B.BagBar.buttons, ReagentSlot)
 
-		hooksecurefunc(ReagentSlot, 'UpdateTextures', B.BagButton_UpdateTextures)
 		hooksecurefunc(ReagentSlot, 'SetBarExpanded', B.SizeAndPositionBagBar)
 	end
 

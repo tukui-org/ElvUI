@@ -30,6 +30,7 @@ local C_Timer_NewTicker = C_Timer.NewTicker
 local GetSpecialization = C_SpecializationInfo.GetSpecialization
 local PlayerGetTimerunningSeasonID = PlayerGetTimerunningSeasonID
 
+local ShouldShowKeyring = C_ActionBar.ShouldShowKeyring
 local DisableAddOn = C_AddOns.DisableAddOn
 local GetCVarBool = C_CVar.GetCVarBool
 
@@ -81,6 +82,7 @@ E.resolution = format('%dx%d', E.physicalWidth, E.physicalHeight)
 E.perfect = 768 / E.physicalHeight
 E.allowRoles = E.Modern or E.TBC or E.Wrath or E.Mists or E.ClassicAnniv or E.ClassicAnnivHC or E.ClassicSOD
 E.allowTotemBar = (E.Wrath --[[or E.Forever]]) and (E.myclass == 'SHAMAN')
+E.allowKeyring = E.Classic or E.TBC or E.Wrath or (ShouldShowKeyring and ShouldShowKeyring())
 E.NewSign = [[|TInterface\OptionsFrame\UI-OptionsFrame-NewFeatureIcon:14:14|t]]
 E.NewSignNoWhatsNew = [[|TInterface\OptionsFrame\UI-OptionsFrame-NewFeatureIcon:14:14:0:0|t]]
 E.TexturePath = [[Interface\AddOns\ElvUI\Media\Textures\]] -- for plugins?

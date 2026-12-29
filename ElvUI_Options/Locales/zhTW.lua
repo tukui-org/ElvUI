@@ -28,15 +28,15 @@ L["SOUL_CLEAVE"] = "Soul Cleave"
 L["SOUL_FRAGMENTS"] = "靈魂碎片"
 L["SPEAR_TIP"] = "Tip of the Spear"
 
-L["Appends the SLUG rendering flag for sharper edges.\n\n|cffff3333Note:|r Slug will not work on Shadow, Mono, or Thick outline."] = true
-L["Font Slug"] = true
+L["Appends the SLUG rendering flag for sharper edges.\n\n|cffff3333Note:|r Slug will not work on Shadow, Mono, or Thick outline."] = "追加用於使邊緣更銳利的 “SLUG” 渲染標誌。\n\n|cffff3333注意：|r “SLUG” 在陰影、單色或粗輪廓模式下無效。"
+L["Font Slug"] = "字型 Slug"
 
 L["%s and then %s"] = "%s 與 %s"
 L["*%s|r|cFFffffff below.  Made with|r |cFFff75dd<3|r |cFFffffffby the Tukui Community.|r"] = "*%s|r |cFFffffff該插件由 Tukui 社區共建, 為|cFFff75dd愛|r|cFFffffff而生.|r"
 L["24-Hour Time"] = "24小時制"
 L["Abbreviate Enchants"] = "縮寫附魔"
 L["Abbreviate Name"] = "縮寫名字"
-L["Abbreviation threshold (in seconds)."] = true
+L["Abbreviation threshold (in seconds)."] = "縮寫閾值 (秒)."
 L["Above"] = "向上"
 L["Above Chat"] = "對話框上方"
 L["Above Chat (Inside)"] = "對話框上方 (內部)"
@@ -46,8 +46,8 @@ L["Accept Invites"] = "接受組隊邀請"
 L["Action Button Glow"] = "快捷列按鍵發光"
 L["Action Paging"] = "快捷列翻頁"
 L["ActionBars"] = "快捷列"
-L["Activate the allowlist filter."] = true
-L["Activate the blocklist filter."] = true
+L["Activate the allowlist filter."] = "啟用白名單過濾器."
+L["Activate the blocklist filter."] = "啟用黑名單過濾器."
 L["Add"] = "添加"
 L["Add an aura to the filter. Aura IDs can be acquired using the tooltip to find the correct ID."] = "將光環添加到過濾器中. 光環 ID 可以通過浮動提示獲取正確的 ID."
 L["Add an Item by dragging it, shift-clicking, or entering the Item ID onto this field."] = "通過拖動、按住 Shift 鍵點擊或在此字段中輸入物品 ID 來添加物品."
@@ -76,8 +76,8 @@ L["AFK Mode"] = "暫離模式"
 L["Alert Frames"] = "警報"
 L["Alerts"] = "警示"
 L["Allied Races"] = "同盟種族"
-L["Allow"] = true
-L["Allow List"] = true
+L["Allow"] = "允許"
+L["Allow List"] = "白名單"
 L["Allow Masque to handle the skinning of this element."] = "允許 Masque 來處理此元件的皮膚"
 L["Allow newly learned spells to be automatically placed on an empty actionbar slot."] = "允許自動將新習得的法術添加到空的快捷列格子."
 L["Allow Sharing"] = "允許分享"
@@ -88,7 +88,7 @@ L["Alpha channel is taken from the color option."] = "Alpha 通道值取自色�
 L["Alpha Key"] = "單位元 Alpha 通道混合"
 L["Alternative"] = "替代"
 L["Alternative Bling"] = "使用另一種閃光"
-L["Always"] = true
+L["Always"] = "總是"
 L["Always Display"] = "總是顯示"
 L["Always show Loot Specialization."] = "始終顯示專精拾取."
 L["Always Show Player"] = "總是顯示玩家"
@@ -143,24 +143,24 @@ L["Aura Indicator (Class)"] = "光環指示器 (職業)"
 L["Aura Indicator (Global)"] = "光環指示器 (全局)"
 L["Aura Indicator (Pet)"] = "光環指示器 (寵物)"
 L["Aura Indicator (Profile)"] = "光環指示器 (設定檔)"
-L["Aura is listed as Boss aura by Blizzard."] = true
-L["Aura is listed as Boss or Role aura by Blizzard."] = true
-L["Aura is listed as Tank, Healer or DPS aura by Blizzard."] = true
+L["Aura is listed as Boss aura by Blizzard."] = "該光環被暴雪列為首領光環."
+L["Aura is listed as Boss or Role aura by Blizzard."] = "該光環被暴雪列為首領或職責光環."
+L["Aura is listed as Tank, Healer or DPS aura by Blizzard."] = "該光環被暴雪列為坦克、治療或輸出光環."
 L["AuraBar Colors"] = "光環條顏色"
-L["Auras cast by a boss unit."] = true
-L["Auras cast by any NPC."] = true
-L["Auras cast by any player-controlled unit (so no NPCs)."] = true
-L["Auras cast by anyone other than the unit of the unitframe or nameplate."] = true
-L["Auras cast by anyone other than yourself."] = true
-L["Auras cast by the unit of the unitframe or nameplate (so on target frame it only shows auras cast by the target unit)."] = true
-L["Auras cast by yourself."] = true
-L["Auras that fall under the conditions to be a nameplate aura."] = true
-L["Auras which are classified as mounts."] = true
-L["Auras which were from another pet unit."] = true
-L["Auras which were from the pet unit."] = true
-L["Auras with no duration."] = true
-L["Auras you can either dispel or spellsteal."] = true
-L["Auras you cannot dispel or spellsteal."] = true
+L["Auras cast by a boss unit."] = "由首領單位施放的光環."
+L["Auras cast by any NPC."] = "由任意 NPC 施放的光環."
+L["Auras cast by any player-controlled unit (so no NPCs)."] = "由任意玩家控制單位施放的光環 (因此不包括 NPC)."
+L["Auras cast by anyone other than the unit of the unitframe or nameplate."] = "由單位框架或姓名板的單位以外的任何人施放的光環."
+L["Auras cast by anyone other than yourself."] = "由自己以外的任何人施放的光環."
+L["Auras cast by the unit of the unitframe or nameplate (so on target frame it only shows auras cast by the target unit)."] = "由單位框架或姓名板的單位自己施放的光環 (因此在目標框架上只顯示目標單位施放的光環)."
+L["Auras cast by yourself."] = "由你自己施放的光環."
+L["Auras that fall under the conditions to be a nameplate aura."] = "符合姓名板光環條件的光環."
+L["Auras which are classified as mounts."] = "被歸類為坐騎的光環."
+L["Auras which were from another pet unit."] = "來自其他寵物單位的光環."
+L["Auras which were from the pet unit."] = "來自寵物單位的光環."
+L["Auras with no duration."] = "沒有持續時間的光環."
+L["Auras you can either dispel or spellsteal."] = "可以驅散或法術竊取的光環."
+L["Auras you cannot dispel or spellsteal."] = "無法驅散或法術竊取的光環."
 L["Auto Add New Spells"] = "自動添加新法術"
 L["Auto Deposit Reagents"] = "自動存放材料"
 L["Auto Hide"] = "自動隱藏"
@@ -178,7 +178,7 @@ L["Automatically hide the objective frame during boss or arena fights."] = "在�
 L["Automatically repair using the following method when visiting a merchant."] = "與商人對話時, 透過下列方式自動修復裝備."
 L["Automatically vendor gray items when visiting a vendor."] = "當訪問商人時自動出售灰色物品."
 L["Automation"] = "自動化"
-L["Available Filters"] = true
+L["Available Filters"] = "可用過濾器"
 L["Available Tags"] = "可用標籤"
 L["Azerite"] = "艾澤萊晶岩"
 L["Azerite Essence"] = "艾澤萊精華"
@@ -221,7 +221,7 @@ L["BG Score"] = "戰場計分板"
 L["Big Defensive"] = "防御大决"
 L["Bind on Equip/Use Text"] = "裝備/使用時綁定的快捷鍵文字"
 L["Blacklist"] = "黑名單"
-L["Blacklist |cFF888888(Legacy)|r"] = true
+L["Blacklist |cFF888888(Legacy)|r"] = "黑名單 |cFF888888(舊版)|r"
 L["Blank Texture"] = "空白材質"
 L["Bleed"] = "流血"
 L["Bleed Effect"] = "流血效果"
@@ -234,11 +234,11 @@ L["Blizzard Font Size"] = "暴雪字體尺寸"
 L["Blizzard Improvements"] = "暴雪介面增強"
 L["Blizzard Nameplate"] = "暴雪姓名板"
 L["Blizzard Style"] = "暴雪風格"
-L["Block"] = true
+L["Block"] = "阻止"
 L["Block Combat Click"] = "戰鬥中屏蔽點擊"
 L["Block Combat Hover"] = "戰鬥中屏蔽提示"
 L["Block Focus Glow"] = "屏蔽焦點發光"
-L["Block List"] = true
+L["Block List"] = "黑名單"
 L["Block Mouseover Glow"] = "停用滑鼠指向發光"
 L["Block Target Glow"] = "停用目標發光"
 L["Blocks all click events while in combat."] = "在戰鬥中禁用全部的點擊事件."
@@ -249,7 +249,7 @@ L["Border Options"] = "邊框選項"
 L["Borders"] = "邊框"
 L["Borders By Dispel"] = "由驅散決定的邊框"
 L["Borders By Type"] = "由種類決定的邊框"
-L["Boss or Role"] = true
+L["Boss or Role"] = "首領或職責"
 L["Both users will need this option enabled."] = "兩個使用者都需要啟用這個選項."
 L["Bottom"] = "下"
 L["Bottom Left"] = "左下"
@@ -272,7 +272,7 @@ L["Camera"] = "鏡頭"
 L["Camera Distance Scale"] = "視角鏡頭的距離"
 L["Camera Spin"] = "鏡頭旋轉"
 L["Campsite"] = "戰隊營地"
-L["Can Apply"] = true
+L["Can Apply"] = "可施加"
 L["Cart / Flag / Orb / Assassin Bounty"] = "推車/旗/球/刺客賞金"
 L["Cast Bar"] = "施法條"
 L["Cast Time Format"] = "施法時間格式"
@@ -326,7 +326,7 @@ L["Class Resources"] = "職業能量"
 L["Classification Colors"] = "分類顏色"
 L["Clean Button"] = "移除多餘材質"
 L["Clear"] = "清除"
-L["Clear All"] = true
+L["Clear All"] = "全部清除"
 L["Clear Search On Close"] = "關閉時清空搜尋"
 L["Click Through"] = "點擊穿透"
 L["Clickable Height"] = "可點擊高度"
@@ -406,7 +406,7 @@ L["Controls the speed at which smoothed bars will be updated."] = "控制平滑�
 L["Controls the text displayed. Tags are available in the Available Tags section of the config."] = "控制顯示的文字. 可用的標籤在設置中的「可用標籤」一節中列出."
 L["Cooldown & Duration"] = "冷卻與持續時間"
 L["Cooldown Manager"] = "冷卻管理器"
-L["Cooldown Override"] = true
+L["Cooldown Override"] = "冷卻覆蓋"
 L["Cooldowns"] = "冷卻"
 L["Copy Chat Lines"] = "複製聊天記錄"
 L["Copy From"] = "複製自"
@@ -492,7 +492,7 @@ L["Desaturate Junk"] = "垃圾變灰"
 L["Desaturate Voice Icons"] = "語音圖示變灰"
 L["Desaturated Icon"] = "圖示變灰"
 L["Descending"] = "降序"
-L["Description"] = true
+L["Description"] = "描述"
 L["Detach From Frame"] = "從框架分離"
 L["Detached Width"] = "分離寬度"
 L["Development Version"] = "開發版"
@@ -574,7 +574,7 @@ L["Durability Scale"] = "耐久度大小"
 L["Duration"] = "持續時間"
 L["Duration Text"] = "持續時間文字"
 L["Dynamic Flight"] = "動態飛行"
-L["Eclipse Power"] = true
+L["Eclipse Power"] = "日月能量"
 L["Edge Color"] = "邊緣顏色"
 L["Edge: Charge"] = "邊緣: 充能"
 L["Edge: Loss of Control"] = "邊緣: 失去控制"
@@ -609,7 +609,7 @@ L["Enemy Enabled"] = "敵對已啟用"
 L["Enemy Spells"] = "敵對技能"
 L["Energy/Mana Regen Tick"] = "能量/法力回復時點"
 L["Engineering"] = "工程學"
-L["Engraving"] = true
+L["Engraving"] = "雕紋"
 L["Enhanced PVP Messages"] = "PvP 增強信息"
 L["Enrage"] = "激怒"
 L["Environment Conditions"] = "環境條件"
@@ -646,15 +646,15 @@ L["Filled"] = "全長"
 L["Filter Modifiers"] = "過濾器修飾键"
 L["Filter Priority"] = "過濾器優先順序"
 L["Filter Search"] = "過濾器搜尋"
-L["Filter String"] = true
+L["Filter String"] = "過濾字串"
 L["Filter Type"] = "過濾器類型"
-L["Filter checkboxes"] = true
-L["Filter examples"] = true
+L["Filter checkboxes"] = "過濾器核取方塊"
+L["Filter examples"] = "過濾器示例"
 L["Filters"] = "過濾設定"
-L["Filters Guide"] = true
+L["Filters Guide"] = "過濾器指南"
 L["Filters Page"] = "過濾器介面"
-L["Filters: Enemy"] = true
-L["Filters: Friendly"] = true
+L["Filters: Enemy"] = "過濾器: 敵方"
+L["Filters: Friendly"] = "過濾器: 友方"
 L["Flash Client Icon"] = "客戶端圖示閃光"
 L["Flash Invites"] = "邀請閃光"
 L["Flash Threshold"] = "閃光閾值"
@@ -662,11 +662,11 @@ L["Fluid Buffs on Debuffs"] = "增益流動定位在減益上"
 L["Fluid Debuffs on Buffs"] = "減益流動定位在增益上"
 L["Flyout Button Size"] = "飛出按鍵尺寸"
 L["Flyout Direction"] = "飛出方向"
-L["Flyout Height"] = true
-L["Flyout Options"] = true
-L["Flyout Size"] = true
-L["Flyout Spacing"] = true
-L["Flyout Width"] = true
+L["Flyout Height"] = "彈出高度"
+L["Flyout Options"] = "彈出選項"
+L["Flyout Size"] = "彈出大小"
+L["Flyout Spacing"] = "彈出間距"
+L["Flyout Width"] = "彈出寬度"
 L["Focus"] = "專注目標"
 L["Focus Cast Key"] = "專注施法鍵"
 L["Focused Glow"] = "專注發光"
@@ -698,7 +698,7 @@ L["Friendly Combat Toggle"] = "友方戰鬥開關"
 L["Friendly Enabled"] = "友方已啟用"
 L["Friendly Spells"] = "友方技能"
 L["Friends"] = "好友"
-L["From unit: player or pet"] = true
+L["From unit: player or pet"] = "來自單位: 玩家或寵物"
 L["Full"] = "滿"
 L["Full Bar"] = "滿條"
 L["Full Overlay"] = "完全覆蓋"
@@ -716,10 +716,10 @@ L["Glow"] = "閃爍"
 L["GM Chat"] = "GM 對話"
 L["Gold Format"] = "金幣格式"
 L["Good"] = "安全"
-L["Good Classification"] = true
+L["Good Classification"] = "良好分類"
 L["Good Color"] = "正常顏色"
 L["Good Scale"] = "正常縮放"
-L["Good Threat will prefer Classification colors."] = true
+L["Good Threat will prefer Classification colors."] = "良好仇恨將優先使用分類顏色."
 L["Good Transition Color"] = "正常過渡顏色"
 L["Gossip Frame"] = "對話"
 L["Group By"] = "隊伍排列方式"
@@ -785,7 +785,7 @@ L["Hide Time"] = "隱藏時間"
 L["Hide Voice Buttons"] = "隱藏語音按鍵"
 L["Hide When Empty"] = "空白時隱藏"
 L["Hide Zone Text"] = "隱藏區域文字"
-L["Hides Blizzard's price lines."] = true
+L["Hides Blizzard's price lines."] = "隱藏暴雪的價格行."
 L["Hides the yellow quest progress text and red error text at the top of the screen while in combat."] = "在戰鬥中隱藏螢幕頂部的黃色任務進度文字和紅色錯誤文字."
 L["High"] = "高"
 L["Highlight Color Style"] = "高亮顏色樣式"
@@ -807,7 +807,7 @@ L["How long the cutaway power will take to fade out."] = "能量值漸隱時間�
 L["How many seconds the castbar should stay visible after the cast failed or was interrupted."] = "在施法失敗或被打斷時施法條保持可見的秒數"
 L["How much time before the cutaway health starts to fade."] = "開始生命值漸隱前的時間長度"
 L["How much time before the cutaway power starts to fade."] = "開始能量值漸隱前的時間長度"
-L["How to filter"] = true
+L["How to filter"] = "如何過濾"
 L["Hyperlink Hover"] = "超連結提示資訊"
 L["Icon"] = "圖示"
 L["Icon Height"] = "圖示高度"
@@ -836,7 +836,7 @@ L["Ignore mouse events."] = "忽略滑鼠事件."
 L["Ignored Items (Global)"] = "已忽略物品 (全局)"
 L["Ignored Items (Profile)"] = "已忽略物品 (配置文件)"
 L["Import"] = "導入"
-L["Important"] = true
+L["Important"] = "重要"
 L["In Combat Label"] = "在戰鬥中標籤"
 L["In Instances"] = "在副本中"
 L["Inactivity Timer"] = "不活躍計時器"
@@ -895,7 +895,7 @@ L["Left Panel Height"] = "左面板高度"
 L["Left Panel Width"] = "左面板寬度"
 L["Left Position"] = "左邊位置"
 L["Left to Right"] = "左到右"
-L["Legacy System"] = true
+L["Legacy System"] = "舊版系統"
 L["Length"] = "長度"
 L["Library Dropdown"] = "下拉選單庫"
 L["Limit the maximum, zero will disable the limit"] = "限制最大值, 零將禁用限制"
@@ -934,7 +934,7 @@ L["Map Opacity When Moving"] = "移動時地圖透明度"
 L["Maps"] = "地圖"
 L["Mark Quest Reward"] = "標註任務獎勵"
 L["Marks the most valuable quest reward with a gold coin."] = "使用金幣圖示標註任務獎勵中最有價值的物品."
-L["Masque"] = true
+L["Masque"] = true --No need to translate
 L["Masque Support"] = "Masque 支援"
 L["Max Allowed Groups"] = "最大允許隊伍數"
 L["Max Alpha"] = "最大透明度"
@@ -959,7 +959,7 @@ L["Min Alpha"] = "最小透明度"
 L["Min Scale"] = "最小縮放"
 L["Minimap Mouseover"] = "小地圖滑鼠滑過"
 L["Minimap Panels"] = "小地圖欄"
-L["Minimum countdown duration (in seconds)."] = true
+L["Minimum countdown duration (in seconds)."] = "最小倒計時時長(秒)"
 L["Minimum Duration"] = "最低持續時間"
 L["Mining"] = "採礦"
 L["Minions"] = "雜兵"
@@ -967,15 +967,15 @@ L["Minus"] = "次要目標"
 L["Minutes"] = "分"
 L["Mirror Timers"] = "鏡像計時器"
 L["Misc Frames"] = "其他"
-L["Missing Enchants"] = true
+L["Missing Enchants"] = "缺失附魔"
 L["Model Rotation"] = "模型旋轉"
 L["Modifier"] = "修飾鍵"
 L["Modifier Count"] = "修飾鍵添加數量"
 L["Modifier for IDs"] = "修飾鍵添加 ID"
 L["Module Copy"] = "模組複製"
 L["Module Reset"] = "模組重置"
-L["Money Hide"] = true
-L["Money Lines"] = true
+L["Money Hide"] = "隱藏金錢"
+L["Money Lines"] = "金錢行"
 L["Monitor"] = "熒幕"
 L["Mouseover"] = "滑鼠滑過顯示"
 L["Mouseover Cast Key"] = "滑鼠指向施法鍵"
@@ -1003,8 +1003,8 @@ L["Name: Percent"] = "名稱: 百分比"
 L["Nameplate"] = "姓名板"
 L["Nameplate At Base"] = "底部顯示姓名版"
 L["Nameplate Thin Borders"] = "姓名版瘦邊框"
-L["Nameplate: Personal"] = true
-L["Nameplate: Show all"] = true
+L["Nameplate: Personal"] = "姓名板: 個人"
+L["Nameplate: Show all"] = "姓名板: 顯示全部"
 L["Nameplates"] = "姓名板(血條)"
 L["Names"] = "名稱"
 L["Neutral"] = "中立"
@@ -1025,8 +1025,8 @@ L["Normal Font"] = "一般字體"
 L["Normal Outline"] = "一般外框"
 L["Normal Size"] = "一般尺寸"
 L["Not Usable"] = "無法使用"
-L["NP: All"] = true
-L["NP: Personal"] = true
+L["NP: All"] = "NP: 全部"
+L["NP: Personal"] = "NP: 個人"
 L["Num Rows"] = "行數"
 L["Number Allowed"] = "允許數量"
 L["Number of DataTexts"] = "資訊文字數量"
@@ -1109,7 +1109,7 @@ L["Player Bars"] = "玩家快捷列"
 L["Player Choice Frame"] = "玩家選擇框架"
 L["Player Frame Aura Bars"] = "玩家框架光環條"
 L["Player Larger Scale"] = "玩家更大縮放"
-L["Player or Pet"] = true
+L["Player or Pet"] = "玩家或寵物"
 L["Player Target"] = "玩家目標"
 L["Player Titles"] = "玩家稱號"
 L["Plugin"] = "插件"
@@ -1130,7 +1130,7 @@ L["Prevent the same messages from displaying in chat more than once within this 
 L["Primary Texture"] = "主要材質"
 L["Primary Unit"] = "主要單位"
 L["Priority"] = "優先級"
-L["Priority aura"] = true
+L["Priority aura"] = "優先順序光環"
 L["Private"] = "角色專用"
 L["Private (Character Settings)"] = "角色專用 (角色配置)"
 L["Proc Glow"] = "觸發發光"
@@ -1164,7 +1164,7 @@ L["Quest Small"] = "任務文字 (小)"
 L["Quest Starter"] = "任務接取物品"
 L["Quest Starter Icon"] = "任務圖示"
 L["Quest Text"] = "任務文字"
-L["Quest Timers"] = true
+L["Quest Timers"] = "任務計時器"
 L["Quest Title"] = "任務標題"
 L["Quests"] = "任務"
 L["Quests in Current Zone Only"] = "僅包含目前區域任務"
@@ -1179,9 +1179,9 @@ L["Raid Frame"] = "團隊框架"
 L["Raid Only"] = "僅團隊"
 L["Raid Pet"] = "團隊寵物框架"
 L["Raid Role Indicator"] = "團隊角色標示"
-L["Raid Warning"] = true
+L["Raid Warning"] = "團隊警告"
 L["Raid-Wide Sorting"] = "全團隊排序"
-L["Raids"] = true
+L["Raids"] = "團隊副本"
 L["Rarity Color"] = "稀有度顏色"
 L["Reaction"] = "聲望"
 L["Reaction Castbars"] = "聲望施法條"
@@ -1194,7 +1194,7 @@ L["Recent Ally Icon"] = "最近玩友圖示"
 L["Reforge"] = "重鑄"
 L["Remaining"] = "剩餘數值"
 L["Remaining / Max"] = "剩餘時間 / 最大時間"
-L["Remix"] = true
+L["Remix"] = "重混"
 L["Remove Aura"] = "移除光環"
 L["Remove Backdrop"] = "移除背景"
 L["Remove Spell - %s"] = "移除技能 - %s"
@@ -1205,16 +1205,16 @@ L["Replace Blizzard's Alternative Power Bar"] = "替換暴雪的特殊能量條"
 L["Replace Blizzard's Voice Overlay."] = "替換暴雪語音介面"
 L["Replace Font"] = "替換字體"
 L["Replace Text on Me"] = "替換自己的文字"
-L["Replaces Blizzard's price lines with custom ones.\n\n|cffff3333Note:|r Required to prevent issues with MoneyFrame."] = true
+L["Replaces Blizzard's price lines with custom ones.\n\n|cffff3333Note:|r Required to prevent issues with MoneyFrame."] = "用自定義價格行替換暴雪的價格行.\n\n|cffff3333注意:|r 這是防止 MoneyFrame 出現問題所必需的."
 L["Replaces the default Blizzard fonts on various panels and frames with the fonts chosen in the Media section of the ElvUI Options. NOTE: Any font that inherits from the fonts ElvUI usually replaces will be affected as well if you disable this. Enabled by default."] = "用 ElvUI 字體設置代替暴雪原有字體設置, 如果禁用有可能導致你的 UI 出問題, 默認開啟開選項."
 L["Replaces the font on Blizzard Nameplates."] = "用 ElvUI 字體設置代替暴雪姓名板字體設置."
 L["Replaces the StatusBar texture setting on Unitframes and Nameplates with the primary texture."] = "使用主要材質來替換單位框架及血條的狀態條材質設定."
 L["Reposition Window"] = "重置窗口位置"
 L["Reputation"] = "聲望"
 L["Reputation Alpha"] = "聲望透明度"
-L["Requires the filter string to contain !PLAYER (requires a reload)."] = true
+L["Requires the filter string to contain !PLAYER (requires a reload)."] = "要求過濾字串包含 !PLAYER (需要重載介面)."
 L["Requires the unit to be the primary target to display."] = "要求該單位作為顯示的主要目標."
-L["Reset All"] = true
+L["Reset All"] = "全部重置"
 L["Reset Aura Filters"] = "重置光環過濾器"
 L["Reset Chat Position"] = "重置聊天窗口位置"
 L["Reset CVars"] = "重置 CVars"
@@ -1222,7 +1222,7 @@ L["Reset Editbox History"] = "重置聊天輸入框歷史記錄"
 L["Reset Filter"] = "重置過濾器"
 L["Reset Filter - %s"] = "重置過濾器 - %s"
 L["Reset filter priority to the default state."] = "重置過濾器優先順序到預設狀態"
-L["Reset Filters"] = true
+L["Reset Filters"] = "重置過濾器"
 L["Reset History"] = "重置歷史記錄"
 L["Reset Nameplate CVars to the ElvUI recommended defaults."] = "重置姓名板 CVars 到 ElvUI 預設的推薦值."
 L["Reset Priority"] = "重置優先順序"
@@ -1259,7 +1259,7 @@ L["Roar"] = "咆哮"
 L["Role Icon"] = "角色定位圖示"
 L["Role Order"] = "角色順序"
 L["Rotate"] = "旋轉"
-L["Rotation Assist"] = true
+L["Rotation Assist"] = "迴圈輔助"
 L["Round Timers"] = "圓形計時器"
 L["Run the installation process."] = "運行安裝過程."
 L["Runeforge"] = "符文熔爐"
@@ -1267,7 +1267,7 @@ L["Salute"] = "敬禮"
 L["Saved Instances"] = "已保存進度的副本"
 L["Say"] = "說"
 L["Scale"] = "縮放"
-L["Scenario"] = true
+L["Scenario"] = "場景戰役"
 L["School"] = "學校"
 L["Scrap Icon"] = "銷毀圖示"
 L["Scroll Interval"] = "滾動間隔"
@@ -1276,7 +1276,7 @@ L["Search"] = "搜尋"
 L["Search for a spell name inside of a filter."] = "在過濾器內搜尋一個法術名稱"
 L["Secondary Texture"] = "次要材質"
 L["Seconds"] = "秒"
-L["Seconds Threshold"] = true
+L["Seconds Threshold"] = "秒數閾值"
 L["Securely Tanking"] = "安全坦住"
 L["Select a profile to copy from/to."] = "選擇一個設定文件來當作複製的來源或目標"
 L["Select a unit to copy settings from."] = "選擇從哪單位複制."
@@ -1298,7 +1298,7 @@ L["Sell Interval"] = "販賣間格"
 L["Sends your current profile to your target."] = "發送你的配置文件到當前目標."
 L["Separate"] = "光環分離"
 L["Separate Panel Sizes"] = "分離框架大小"
-L["Separator"] = true
+L["Separator"] = "分隔符"
 L["Set auras that are not from you to desaturated."] = "將非您施放的光環變灰."
 L["Set Settings to Default"] = "恢復默認設置"
 L["Set the alpha level of portrait when frame is overlayed."] = "當框體被遮擋時頭像的不透明度."
@@ -1357,7 +1357,7 @@ L["Show Only Names"] = "只顯示名字"
 L["Show PvP Badge Indicator if available"] = "如果可用, 將會顯示 PvP 的陣營勛章"
 L["Show Quality Color"] = "顯示品質圖示"
 L["Show QuestXP"] = "顯示任務經驗"
-L["Show seconds on the time display."] = true
+L["Show seconds on the time display."] = "在時間顯示中顯示秒數."
 L["Show Special Bags Color"] = "顯示特殊種類背包的顏色"
 L["Show Subzone"] = "顯示子區域"
 L["Show Text"] = "顯示文字"
@@ -1414,7 +1414,7 @@ L["Stack Counter"] = "層數計數"
 L["Stack Threshold"] = "層數閾值"
 L["Stacking Enabled"] = "堆疊已啟用"
 L["Stacking Plates"] = "堆疊姓名板"
-L["Stagger"] = true
+L["Stagger"] = "醉拳"
 L["Start Animation"] = "開始動畫"
 L["Start Near Center"] = "由中心開始"
 L["Status Bar"] = "狀態條"
@@ -1427,16 +1427,16 @@ L["Stealable"] = "可偷取"
 L["Sticky Chat"] = "記憶對話頻道"
 L["Strata and Level"] = "框架層級和層次"
 L["Style"] = "風格"
-L["Subscription Interstitial"] = true
+L["Subscription Interstitial"] = "訂閱彈窗"
 L["Summon Icon"] = "召喚圖示"
 L["Swap Modifier"] = "交換修飾鍵"
 L["Swap to Alt Power"] = "切換至副能量"
 L["Swapped Alt Power"] = "切換至副能量"
-L["Swing Timer"] = true
+L["Swing Timer"] = "攻擊間隔計時"
 L["Swipe Color"] = "色刷顏色"
 L["Swipe: Charge"] = "色刷: 充能"
 L["Swipe: Loss of Control"] = "色刷: 失去控制"
-L["Tab %d"] = true
+L["Tab %d"] = "標籤 %d"
 L["Tab Font"] = "分頁字體"
 L["Tab Font Outline"] = "分頁字體描邊"
 L["Tab Font Size"] = "分頁字體尺寸"
@@ -1517,14 +1517,14 @@ L["The name you have selected is already in use by another element."] = "你所�
 L["The object you want to attach to."] = "你想依附的目標."
 L["The Portrait will overlay the Healthbar. This will be automatically happen if the Frame Orientation is set to Middle."] = "頭像將會覆蓋于生命條之上. 如果框架方向設為中的話, 這將會自動啟用."
 L["The size of the action buttons."] = "快捷列按鍵尺寸."
-L["The size of the Totem buttons."] = true
+L["The size of the Totem buttons."] = "圖騰按鈕的大小."
 L["The spacing between buttons."] = "兩個按鍵間的距離."
 L["The spacing between the backdrop and the buttons."] = "背景與按鍵之間的間隙."
 L["The texture that will be used mainly for statusbars."] = "此材質主用於狀態列上."
 L["The Thin Border Theme option will change the overall apperance of your UI. Using Thin Border Theme is a slight performance increase over the traditional layout."] = "細邊框主題會改變所有的外觀,使用細邊框主題會略微提升性能"
 L["The unit prefixes you want to use when values are shortened in ElvUI. This is mostly used on UnitFrames."] = "在ElvUI中數值單位的縮寫. 該選項主要應用在單位框架."
 L["The width of the action buttons."] = "快捷列按鍵寬度."
-L["The width of the totem buttons."] = true
+L["The width of the totem buttons."] = "圖騰按鈕的寬度."
 L["These filters don't use a list of spells like the regular filters. Instead, they use the WoW API and some code logic to determine if an aura should be allowed or blocked."] = "這些過濾器不像常規過濾器那樣使用一個法術列表, 而是使用魔獸API和部分代碼邏輯來決定光環顯示與否."
 L["These filters use a list of spells to determine if an aura should be allowed or blocked. The content of these filters can be modified in the Filters section of the config."] = "這些過濾器使用一個法術清單來決定光環顯示與否. 這些過濾器的內容可以在設置中的過濾器選項中更改."
 L["Thin Borders"] = "細邊框"
@@ -1540,7 +1540,7 @@ L["This option controls the Blizzard setting for whether or not the Nameplates s
 L["This option controls whether nameplates will follow the settings below.\n\n|cffff3333Note:|r This is an override to the Motion Type setting."] = "該選項控制姓名板是否遵循以下設置.\n\n|cffff3333注意:|r 這會覆蓋「排列方式」的設置."
 L["This option controls whether nameplates will follow the visibility settings below.\n\n|cffff3333Note:|r This will be overridden by the Enemy Combat Toggle."] = "該選項控制姓名板是否遵循以下可見性設置.\n\n|cffff3333注意:|r 這將被「敵對戰鬥開關」覆蓋."
 L["This option controls whether nameplates will follow the visibility settings below.\n\n|cffff3333Note:|r This will be overridden by the Friendly Combat Toggle."] = "該選項控制姓名板是否遵循以下可見性設置.\n\n|cffff3333注意:|r 這將被「友方戰鬥開關」覆蓋."
-L["This reset excludes AuraBar Colors, Aura Highlight, and Aura Indicators."] = true
+L["This reset excludes AuraBar Colors, Aura Highlight, and Aura Indicators."] = "此重置不包括光環條顏色、光環高亮和光環指示器."
 L["This section will allow you to copy settings to a select module from or to a different profile."] = "這個部分允許你複製到或是匯入其他的設定文件所選擇的部分的模組設定"
 L["This section will help reset specific settings back to default."] = "這個部分會幫助你重置指定的模組設定回預設值"
 L["This selects the Chat Frame to use as the output of ElvUI messages."] = "選擇 ElvUI 訊息輸出的聊天視窗"
@@ -1554,13 +1554,13 @@ L["This will reset the contents of this filter back to default. Any spell you ha
 L["This works like a macro, you can run different situations to get the actionbar to page differently.\n Example: '[combat] 2;'"] = "這就像巨集一樣運作, 你可以設定不同情況來切換不同的快捷列頁面.\n範例：'[combat] 2;'"
 L["This works like a macro, you can run different situations to get the actionbar to show/hide differently.\n Example: '[combat] show;hide'"] = "此功能與巨集概念類似, 可根據不同情境, 切換顯示/隱藏快捷列.\n例如：'[combat] show;hide'"
 L["Threat similar to Blizzard, which displays your threat from the unit."] = "類似於暴雪框體的仇恨顯示, 顯示來自該單位的仇恨."
-L["Threshold"] = true
+L["Threshold"] = "閾值"
 L["Threshold before text turns red and is in decimal form. Set to -1 for it to never turn red"] = "冷卻時間低於此秒數後將變為紅色數字, 並以小數顯示, 設為 -1 時冷卻時間將不會變為紅色."
 L["Threshold before the icon will fade out and back in. Set to -1 to disable."] = "圖示會漸隱再出現的閾值. 設成 -1 來停用"
-L["Threshold: Charge"] = true
-L["Threshold: Loss of Control"] = true
-L["Threshold: Text"] = true
-L["Thresholds"] = true
+L["Threshold: Charge"] = "閾值: 充能"
+L["Threshold: Loss of Control"] = "閾值: 失去控制"
+L["Threshold: Text"] = "閾值: 文字"
+L["Thresholds"] = "閾值"
 L["Ticket Tracker"] = "工單追蹤"
 L["Ticks"] = "週期傷害"
 L["Time Options"] = "時間選項"
@@ -1619,7 +1619,7 @@ L["Use Blizzard Cleanup"] = "使用暴雪整理"
 L["Use Blizzard Sell Junk"] = "使用暴雪出售垃圾"
 L["Use Class Color"] = "使用職業顏色"
 L["Use class color for the names of players when they are mentioned."] = "當玩家名字被提及時使用職業顏色"
-L["Classification Color"] = true
+L["Classification Color"] = "分類顏色"
 L["Use classification color only in instances."] = "僅在副本中使用分類顏色."
 L["Use coin icons instead of colored text."] = "使用硬幣圖示取代上色文字"
 L["Use Custom Level"] = "使用自訂層次"
@@ -1641,8 +1641,8 @@ L["Use thin borders on certain unitframe elements."] = "使用細邊框在特定
 L["Use this backdrop color for units that are dead or ghosts."] = "在死亡或靈魂狀態下使用該背景顏色."
 L["Use Threat Color"] = "使用仇恨顏色"
 L["Use Value Color"] = "使用數值顏色"
-L["Use: Allow"] = true
-L["Use: Block"] = true
+L["Use: Allow"] = "使用: 允許"
+L["Use: Block"] = "使用: 阻止"
 L["Used as Raid Debuff Indicator"] = "作為團隊減益指示器"
 L["Used/Total"] = "已用/總共"
 L["Value"] = "數值"
@@ -1674,13 +1674,13 @@ L["Whitelist"] = "白名單"
 L["Widget"] = "小工具"
 L["Width"] = "寬"
 L["Width Multiplier"] = "寬度倍數"
-L["Wiki"] = true
+L["Wiki"] = true --No need to translate
 L["Will attempt to sell another item in set interval after the previous one was sold."] = "將會嘗試使用設定的時間間格後販賣下一個物品"
-L["Will display as additional power:"] = true
+L["Will display as additional power:"] = "將作為額外能量顯示:"
 L["Will display mana when the main power is:"] = "當主要能量是法力時顯示:"
 L["Will show Buffs in the Debuff position when there are no Debuffs active, or vice versa."] = "如果沒有debuff則把buff顯示在debuff位置"
 L["Word Wrap"] = "自動換行"
-L["World"] = true
+L["World"] = "世界"
 L["World Latency"] = "世界延遲"
 L["World Map Coordinates"] = "世界地圖坐標"
 L["World Sub Zone"] = "世界子區域"
@@ -1696,7 +1696,7 @@ L["You are about to reset paging. Are you sure?"] = "你確定要重置分頁嗎
 L["You are going to copy settings for |cffD3CF00\"%s\"|r from your current |cff4beb2c\"%s\"|r profile to |cff4beb2c\"%s\"|r profile. Are you sure?"] = "你將進行 |cffD3CF00\"%s\"|r 的設定拷貝, 從當前配置文件 |cff4beb2c\"%s\"|r 到配置文件 |cff4beb2c\"%s\"|r. 你確定麼?"
 L["You are going to copy settings for |cffD3CF00\"%s\"|r from |cff4beb2c\"%s\"|r profile to your current |cff4beb2c\"%s\"|r profile. Are you sure?"] = "你將進行 |cffD3CF00\"%s\"|r 的設定拷貝, 從配置文件 |cff4beb2c\"%s\"|r 到你當前配置文件 |cff4beb2c\"%s\"|r. 你確定麼?"
 L["You are using Overflow with Max Overflow at zero."] = "你正在使用溢出風格, 但最大溢出設為零."
-L["You can apply the same aura."] = true
+L["You can apply the same aura."] = "你可以施加相同的光環."
 L["You cannot copy settings from the same unit."] = "你不能從相同的單位複制設定"
 L["You must be targeting a player."] = "你必須以一名玩家為目標."
 L["Your Auras First"] = "自身光環優先"
@@ -1858,46 +1858,108 @@ Ctrl + 左鍵: 在允許、阻擋或一般狀態之間切換.
 - 阻擋狀態將被視為優先阻擋清單, 允許狀態則為允許清單.
 ]]
 
-L["HOW_TO_FILTER"] = true
+L["HOW_TO_FILTER"] = ([=[
+*ElvUI (Midnight 版本) 過濾工作原理|r
 
-L["FILTER_EXAMPLES"] = true
-L["FILTER_EXAMPLE_1_DESC"] = true
-L["FILTER_EXAMPLE_1_TEXT"] = true
-L["FILTER_EXAMPLE_2_DESC"] = true
-L["FILTER_EXAMPLE_2_TEXT"] = true
-L["FILTER_EXAMPLE_3_DESC"] = true
-L["FILTER_EXAMPLE_3_TEXT"] = true
-L["FILTER_EXAMPLE_4_DESC"] = true
-L["FILTER_EXAMPLE_4_TEXT"] = true
-L["FILTER_EXAMPLE_5_DESC"] = true
-L["FILTER_EXAMPLE_5_TEXT"] = true
-L["FILTER_EXAMPLE_6_DESC"] = true
-L["FILTER_EXAMPLE_6_TEXT"] = true
+過濾字串用於限制要顯示的增益/減益
+每個過濾字串必須以 *HARMFUL|r (用於減益) 或 *HELPFUL|r (用於增益) 開頭
+每個過濾器會進一步限制選中的增益/減益, 之間用分隔符 *|||r 分隔
+例如 *HARMFUL|r||*CROWD_CONTROL|r||*PLAYER|r 用於選中由當前玩家施加的控制效果(CC)
 
-L["AVAILABLE_FILTERS"] = true
-L["FILTER_STRING_HELPFUL_DESC"] = true
-L["FILTER_STRING_HARMFUL_DESC"] = true
-L["FILTER_STRING_PLAYER_DESC"] = true
-L["FILTER_STRING_RAID_DESC"] = true
-L["FILTER_STRING_RAID_PLAYER_DISPELLABLE_DESC"] = true
-L["FILTER_STRING_RAID_IN_COMBAT_DESC"] = true
-L["FILTER_STRING_CANCELABLE_DESC"] = true
-L["FILTER_STRING_INCLUDE_NAME_PLATE_ONLY_DESC"] = true
-L["FILTER_STRING_EXTERNAL_DEFENSIVE_DESC"] = true
-L["FILTER_STRING_EXTERNAL_DEFENSIVE_TEXT"] = true
-L["FILTER_STRING_CROWD_CONTROL_DESC"] = true
-L["FILTER_STRING_CROWD_CONTROL_TEXT"] = true
-L["FILTER_STRING_BIG_DEFENSIVE_DESC"] = true
-L["FILTER_STRING_BIG_DEFENSIVE_TEXT"] = true
-L["FILTER_STRING_IMPORTANT_DESC"] = true
-L["FILTER_STRING_IMPORTANT_TEXT"] = true
-L["FILTER_STRING_DISPELLABLE_DESC"] = true
+如果未使用正確的邏輯將字串拼接在一起, 你可能根本看不到任何光環
+錯誤字串示例: *HELPFUL|r||*IMPORTANT|r||*CROWD_CONTROL|r||*BIG_DEFENSIVE|r
+這會被同時解釋為"該光環是一個重要的增益, 同時是控制效果且是大型防禦" ^不可能|r
 
-L["FILTER_TEST_COMMAND_DESC"] = true
-L["FILTER_TEST_COMMAND_TEXT"] = true
+可以使用 *!|r 在過濾字串中加入 *NOT|r 語句, 例如 *!CROWD_CONTROL|r
 
-L["FILTER_CHECKBOXES"] = true
-----------------------------------
+ElvUI 提供最多 8 個標籤頁的過濾組 (以羅馬數字命名: *I|r 到 *VIII|r)
+所有處於活動狀態 (*綠色|r) 的標籤頁共同決定顯示哪些光環
+這是因為僅用單個過濾字串無法顯示所有想要的光環
+這也意味著, 如果沒有完全理解這套新的暴雪系統, 當某個法術在多個過濾組標籤頁中都返回 true 時, 你可能會看到重複的圖示.
+在 99% 的情況下, 我們建議使用我們最佳化過的預設設定 (也可透過 *重置過濾器|r 按鈕獲得).
+
+啟用一個或多個核取方塊 (例如 *玩家或寵物|r 或 *可偷取|r) 會將該語句作為 *AND|r 條件新增
+例如 *HELPFUL|r + 啟用 *使用: 允許|r 核取方塊將顯示透過 ID 新增到 *白名單|r 中的所有增益 (預設: *白名單|r)
+而 *HARMFUL|r + 啟用 *使用: 阻止|r 核取方塊將顯示除 *黑名單|r 中的 ID 以外的所有減益 (預設: *黑名單|r)
+
+以下 *暴雪限制|r 始終生效:
+1. *白名單限制|r 為"只能透過 ID 允許友方單位上的增益"
+2. *黑名單限制|r 為"只能透過 ID 阻止敵方單位上的減益"
+3. 不能允許友方單位上的減益
+4. 不能阻止敵方單位上的增益
+]=]):gsub('*', E.InfoColor):gsub('%^', E.InfoColor2)
+
+L["FILTER_EXAMPLES"] = ("*過濾器設定示例|r"):gsub('*', E.InfoColor)
+L["FILTER_EXAMPLE_1_DESC"] = "顯示所有你可施加的增益, 持續時間超過 5 分鐘的除外:"
+L["FILTER_EXAMPLE_1_TEXT"] = "最大持續時間 300 + 啟用 玩家或寵物 (彩色核取方塊)"
+L["FILTER_EXAMPLE_2_DESC"] = "僅顯示在白名單過濾器中追蹤的增益:"
+L["FILTER_EXAMPLE_2_TEXT"] = "白名單 + 啟用 使用: 允許 (彩色核取方塊)"
+L["FILTER_EXAMPLE_3_DESC"] = "僅顯示由你自己施加的減益, 控制效果(CC)除外:"
+L["FILTER_EXAMPLE_3_TEXT"] = "最大持續時間 0 + 啟用 玩家或寵物 (彩色核取方塊)"
+L["FILTER_EXAMPLE_4_DESC"] = "顯示你所有重要的持續治療(HoT)和護盾:"
+L["FILTER_EXAMPLE_4_TEXT"] = "最大持續時間 300"
+L["FILTER_EXAMPLE_5_DESC"] = "僅顯示你當前天賦配置可以驅散的減益:"
+L["FILTER_EXAMPLE_5_TEXT"] = "最大持續時間 0"
+L["FILTER_EXAMPLE_6_DESC"] = "顯示你的隊伍或團隊中任何人都可以驅散的減益:"
+L["FILTER_EXAMPLE_6_TEXT"] = "最大持續時間 0"
+
+L["AVAILABLE_FILTERS"] = ("*有效的過濾字串|r"):gsub('*', E.InfoColor)
+L["FILTER_STRING_HELPFUL_DESC"] = "僅限於增益"
+L["FILTER_STRING_HARMFUL_DESC"] = "僅限於減益"
+L["FILTER_STRING_PLAYER_DESC"] = ("僅限於來自當前 *玩家|r、其 *寵物|r 或 *載具|r 的光環"):gsub('*', E.InfoColor)
+L["FILTER_STRING_RAID_DESC"] = ("僅限於你可以施加 ^(僅限增益)|r 或你可以驅散 ^(僅限減益)|r 的光環"):gsub('%^', E.InfoColor2)
+L["FILTER_STRING_RAID_PLAYER_DISPELLABLE_DESC"] = "僅限於你、你的隊伍或團隊可以驅散/淨化/竊取的光環"
+L["FILTER_STRING_RAID_IN_COMBAT_DESC"] = "僅限於持續治療(HoT)和護盾"
+L["FILTER_STRING_CANCELABLE_DESC"] = "僅限於當前玩家可以右鍵取消的增益"
+L["FILTER_STRING_INCLUDE_NAME_PLATE_ONLY_DESC"] = "擴展限制以強制包含必須顯示在姓名板上的增益/減益"
+L["FILTER_STRING_EXTERNAL_DEFENSIVE_DESC"] = "僅限於外部防禦增益"
+L["FILTER_STRING_EXTERNAL_DEFENSIVE_TEXT"] = "一些示例: 痛苦壓抑、鐵鬃樹皮、生命之繭"
+L["FILTER_STRING_CROWD_CONTROL_DESC"] = "僅限於控制效果(CC)減益."
+L["FILTER_STRING_CROWD_CONTROL_TEXT"] = "一些示例: 恐懼、變形術、糾纏根鬚"
+L["FILTER_STRING_BIG_DEFENSIVE_DESC"] = "僅限於被視為重要個人防禦的增益"
+L["FILTER_STRING_BIG_DEFENSIVE_TEXT"] = "一些示例: 寒冰屏障、聖盾術、模糊、樹皮術"
+L["FILTER_STRING_IMPORTANT_DESC"] = "僅限於被暴雪視為非常重要的減益/增益"
+L["FILTER_STRING_IMPORTANT_TEXT"] = "這些也是特殊的增益光環, 即使不可竊取也會顯示在敵方身上."
+L["FILTER_STRING_DISPELLABLE_DESC"] = ("僅限於任何職業都可以 *驅散|r、*淨化|r 或 *竊取|r 的增益/減益"):gsub('*', E.InfoColor)
+
+L["FILTER_TEST_COMMAND_DESC"] = ("*測試命令|r"):gsub('*', E.InfoColor)
+L["FILTER_TEST_COMMAND_TEXT"] = ("將 ID 替換為你要測試的光環的數字 ID. 這將輸出 *true|r 或 *false|r."):gsub('*', E.InfoColor)
+
+L["FILTER_CHECKBOXES"] = ([=[
+*過濾器核取方塊|r
+
+*這些候選核取方塊有多種狀態:|r
+1. *包含|r - *彩色核取方塊|r
+2. ^排除|r - ^灰色核取方塊|r
+3. 不使用 - 空核取方塊
+
+*玩家或寵物|r - 光環來自任何玩家或任何寵物.
+新增 ^isFromPlayerOrPlayerPet|r
+
+*職責|r - 坦克、治療、輸出
+新增 ^isRoleAura|r
+
+*優先順序|r - 該光環被暴雪列為優先順序.
+新增 ^isPriorityAura|r
+
+*可偷取|r - 該光環被暴雪列為可偷取.
+新增 ^isStealable|r
+
+*NP: 全部|r - 姓名板: 顯示全部
+新增 ^nameplateShowAll|r
+
+*NP: 個人|r - 姓名板: 顯示個人
+新增 ^nameplateShowPersonal|r
+
+*可施加|r - 你可以施加相同的光環.
+新增 ^canApplyAura|r
+
+*首領|r - 重要內容, 例如: 曾用於 Alleria P1 小怪的傷害增加
+新增 ^isBossAura|r
+
+*首領或職責|r - *職責|r 與 *首領|r 之間的"二選一"
+新增 ^isBossOrRoleAura|r
+]=]):gsub('*', E.InfoColor):gsub('%^', E.InfoColor2)
 
 L["ACTIONBARS_DESC"] = "修改動作條設定."
 L["AURAS_DESC"] = "小地圖旁的光環圖示設定."

@@ -12,6 +12,8 @@ local GetCVarBool = C_CVar.GetCVarBool
 local GetItemInfo = C_Item.GetItemInfo
 local SetInsertItemsLeftToRight = C_Container.SetInsertItemsLeftToRight
 
+local BagIndex = Enum.BagIndex
+
 local Bags = ACH:Group(L["Bags"], nil, 2, 'tab', function(info) return E.db.bags[info[#info]] end, function(info, value) E.db.bags[info[#info]] = value end)
 E.Options.args.bags = Bags
 
@@ -130,6 +132,11 @@ for i = 1, (E.Classic and 10 or 11) do
 	end
 end
 
+if E.allowKeyring then
+	local bag = format('bag%d', BagIndex.Keyring)
+	Bags.args.general.args.playerGroup.args.split.args.splitbags.values[bag] = L["Key Ring"]
+end
+
 for id, index in next, B.CharacterBanks do
 	if index ~= 1 then -- Forever bank tabs are bag slots
 		Bags.args.general.args.bankGroup.args.split.args.splitbank.values['bank'..id] = E.Forever and format(L["Bank %d"], index - 1) or format(L["Tab %d"], index)
@@ -219,7 +226,7 @@ Bags.args.colorGroup.args.profession.args.fishing = ACH:Color(L["PROFESSIONS_FIS
 Bags.args.colorGroup.args.profession.args.gems = ACH:Color(L["Gems"])
 Bags.args.colorGroup.args.profession.args.herbs = ACH:Color(L["Herbalism"])
 Bags.args.colorGroup.args.profession.args.inscription = ACH:Color(L["Inscription"])
-Bags.args.colorGroup.args.profession.args.keyring = ACH:Color(L["Key Ring"], nil, nil, nil, nil, nil, nil, nil, E.Retail or E.Mists)
+Bags.args.colorGroup.args.profession.args.keyring = ACH:Color(L["Key Ring"], nil, nil, nil, nil, nil, nil, nil, E.allowKeyring)
 Bags.args.colorGroup.args.profession.args.leatherworking = ACH:Color(L["Leatherworking"])
 Bags.args.colorGroup.args.profession.args.mining = ACH:Color(L["Mining"])
 Bags.args.colorGroup.args.profession.args.reagent = ACH:Color(L["Reagent"], nil, nil, nil, nil, nil, nil, nil, not E.Modern)

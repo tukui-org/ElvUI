@@ -632,6 +632,12 @@ do --this can save some main file locals
 			z['Player-6945-0024F82A']	= ElvGreen -- [Horde] Hunter
 			z['Player-6945-0024F7B0']	= ElvGreen -- [Horde] Druid
 			z['Player-6945-0553CAB4']	= ElvGreen -- [Horde] Warlock
+			z['Player-6945-0AAB035A']	= ElvGreen -- [Horde] Mage
+			z['Player-6945-0B426F59']	= ElvGreen -- [Horde] Rogue
+			z['Player-6945-0B427069']	= ElvGreen -- [Horde] Priest
+			z['Player-6945-0B4270DB']	= ElvGreen -- [Horde] Paladin
+			z['Player-6945-0BC304A3']	= ElvGreen -- [Horde] Warrior
+			z['Player-6945-0BC304F1']	= ElvGreen -- [Horde] Shaman
 		end
 	end
 end
@@ -1152,7 +1158,7 @@ function CH:AddMessageEdits(_, msg, chatLineID, isHistory, historyTime)
 	end
 
 	if chatLineID and CH.db.copyChatLines then
-		msg = format('|Hcpl:%s|h%s|h %s', chatLineID, E:TextureString(E.Media.Textures.ArrowRight, ':14'), msg)
+		msg = format('|Hcpl:%s|h•|h %s', chatLineID, msg)
 	end
 
 	return msg
