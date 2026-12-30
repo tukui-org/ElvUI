@@ -22,6 +22,7 @@ local data = {
 }
 
 local breakpoint = { breakpointData = { data } }
+local curve = E:CurveMultiplier(100 / BASE_MOVEMENT_SPEED, 1000)
 local beforeFalling, wasFlying
 local displayString, db = ''
 
@@ -54,7 +55,15 @@ local function DelayUpdate(panel)
 		beforeFalling = speed
 	end
 
-	local percent = E.Modern and AbbreviateNumbers(speed, breakpoint) or (speed / BASE_MOVEMENT_SPEED * 100)
+	local percent
+	if curve then
+		percent = curve:Evaluate(speed)
+	elseif E.Modern then
+		percent = AbbreviateNumbers(speed, breakpoint)
+	else
+		percent = speed / BASE_MOVEMENT_SPEED * 100
+	end
+
 	if db.NoLabel then
 		panel.text:SetFormattedText(displayString, percent)
 	else
@@ -75,7 +84,7 @@ local function ApplySettings(panel, hex)
 		db = E.global.datatexts.settings[panel.name]
 	end
 
-	if E.Modern then
+	if E.Modern and not curve then
 		data.fractionDivisor = 10 ^ (db.decimalLength or 0)
 		data.significandDivisor = (BASE_MOVEMENT_SPEED * 0.01) / data.fractionDivisor
 

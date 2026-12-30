@@ -26,6 +26,7 @@ local data = {
 }
 
 local breakpoint = { breakpointData = { data } }
+local curve = E:CurveMultiplier(1, 1000)
 local displayString, db = ''
 
 local function OnEnter()
@@ -35,7 +36,13 @@ local function OnEnter()
 	local bonus = GetCombatRatingBonus(CR_MASTERY)
 	local text
 
-	if E.Modern then
+	if curve then
+		if E:NotSecretValue(coeffect) then
+			E:CurveMultiplier(coeffect, 1000, curve)
+		end
+
+		text = format('%.'..db.decimalLength..'f', curve:Evaluate(bonus or 0))
+	elseif E.Modern then
 		if E:NotSecretValue(coeffect) then
 			data.significandDivisor = (coeffect == 0 and 1) or ((1 / coeffect) / data.fractionDivisor)
 		end
@@ -92,7 +99,7 @@ local function ApplySettings(panel, hex)
 		db = E.global.datatexts.settings[panel.name]
 	end
 
-	if E.Modern then
+	if E.Modern and not curve then
 		data.fractionDivisor = 10 ^ (db.decimalLength or 0)
 	end
 

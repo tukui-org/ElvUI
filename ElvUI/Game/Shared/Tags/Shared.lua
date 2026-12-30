@@ -1130,17 +1130,30 @@ do
 	end)
 
 	if E.Modern then
-		E:AddTag('speed:percent', 0.1, function(unit)
-			local speed = GetUnitSpeed(unit)
-			local perc = AbbreviateNumbers(speed, breakpoint)
-			return format('%s: %s%%', speedText, perc)
-		end)
+		local curve = E:CurveMultiplier(100 / baseSpeed, 1000)
+		if curve then
+			E:AddTag('speed:percent', 0.1, function(unit)
+				local speed = GetUnitSpeed(unit)
+				return format('%s: %.0f%%', speedText, curve:Evaluate(speed))
+			end)
 
-		E:AddTag('speed:percent-raw', 0.1, function(unit)
-			local speed = GetUnitSpeed(unit)
-			local perc = AbbreviateNumbers(speed, breakpoint)
-			return format('%s%%', perc)
-		end)
+			E:AddTag('speed:percent-raw', 0.1, function(unit)
+				local speed = GetUnitSpeed(unit)
+				return format('%.0f%%', curve:Evaluate(speed))
+			end)
+		else
+			E:AddTag('speed:percent', 0.1, function(unit)
+				local speed = GetUnitSpeed(unit)
+				local perc = AbbreviateNumbers(speed, breakpoint)
+				return format('%s: %s%%', speedText, perc)
+			end)
+
+			E:AddTag('speed:percent-raw', 0.1, function(unit)
+				local speed = GetUnitSpeed(unit)
+				local perc = AbbreviateNumbers(speed, breakpoint)
+				return format('%s%%', perc)
+			end)
+		end
 
 		E:AddTag('speed:yardspersec-moving-raw', 0.1, function(unit)
 			local speed = TruncateWhenZero(GetUnitSpeed(unit))

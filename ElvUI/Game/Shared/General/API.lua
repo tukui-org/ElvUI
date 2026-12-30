@@ -92,6 +92,7 @@ local POWERTYPE_MANA = Enum.PowerType.Mana or 0
 local AddOnRestrictionType = Enum.AddOnRestrictionType or {}
 local LuaCurveTypeLinear = Enum.LuaCurveType and Enum.LuaCurveType.Linear
 local LuaCurveTypeStep = Enum.LuaCurveType and Enum.LuaCurveType.Step
+local SecretCapability = Enum.SecretCapability
 local ERR_NOT_IN_COMBAT = ERR_NOT_IN_COMBAT
 local FACTION_ALLIANCE = FACTION_ALLIANCE
 local FACTION_HORDE = FACTION_HORDE
@@ -621,6 +622,22 @@ end
 function E:CreateColorCurve(which)
 	local curve = CreateColorCurve()
 	curve:SetType(which)
+
+	return curve
+end
+
+-- The curve clamps above limit - set a limit which cannot be reached
+function E:CurveMultiplier(mult, limit, curve)
+	if not SecretCapability then return end -- Nil before 12.2
+
+	if curve then
+		curve:ClearPoints()
+	else
+		curve = E:CreateCurve(LuaCurveTypeLinear)
+	end
+
+	curve:AddPoint(0, 0)
+	curve:AddPoint(limit, limit * mult)
 
 	return curve
 end

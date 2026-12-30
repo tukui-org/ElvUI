@@ -3,7 +3,6 @@ local DT = E:GetModule('DataTexts')
 
 local format, strjoin = format, strjoin
 
-local AbbreviateNumbers = AbbreviateNumbers
 local UnitRangedAttackPower = UnitRangedAttackPower
 local UnitAttackPower = UnitAttackPower
 local ComputePetBonus = ComputePetBonus
@@ -18,15 +17,6 @@ local PET_BONUS_TOOLTIP_SPELLDAMAGE = PET_BONUS_TOOLTIP_SPELLDAMAGE
 local PET_BONUS_TOOLTIP_RANGED_ATTACK_POWER = PET_BONUS_TOOLTIP_RANGED_ATTACK_POWER
 local ATTACK_POWER_MAGIC_NUMBER = ATTACK_POWER_MAGIC_NUMBER
 
-local data = {
-	breakpoint = 0,
-	abbreviation = '',
-	fractionDivisor = 1,
-	significandDivisor = ATTACK_POWER_MAGIC_NUMBER,
-	abbreviationIsGlobal = false,
-}
-
-local breakpoint = { breakpointData = { data } }
 local displayString, totalAP, baseAP, posAP, negAP, db = ''
 local isHunter = E.myclass == 'HUNTER'
 
@@ -51,9 +41,11 @@ local function OnEnter()
 	DT.tooltip:ClearLines()
 
 	local power = totalAP or baseAP -- total is secret half the time
-	local bonus = E.Modern and AbbreviateNumbers(power, breakpoint) or (power / ATTACK_POWER_MAGIC_NUMBER)
 	DT.tooltip:AddDoubleLine(isHunter and RANGED_ATTACK_POWER or MELEE_ATTACK_POWER , power, 1, 1, 1)
-	DT.tooltip:AddLine(format(isHunter and RANGED_ATTACK_POWER_TOOLTIP or MELEE_ATTACK_POWER_TOOLTIP, bonus), nil, nil, nil, true)
+
+	if E:NotSecretValue(power) then
+		DT.tooltip:AddLine(format(isHunter and RANGED_ATTACK_POWER_TOOLTIP or MELEE_ATTACK_POWER_TOOLTIP, E:Round(power / ATTACK_POWER_MAGIC_NUMBER, 1)), nil, nil, nil, true)
+	end
 
 	if isHunter and ComputePetBonus and E:NotSecretValue(power) then
 		local petAP = ComputePetBonus('PET_BONUS_RAP_TO_AP', power)

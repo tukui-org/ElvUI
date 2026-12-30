@@ -19,13 +19,22 @@ local data = {
 }
 
 local breakpoint = { breakpointData = { data } }
+local curve = E:CurveMultiplier(5, 1e7) -- 10M
 local displayString, db = ''
 
 local function OnEvent(panel)
 	local baseMR, castingMR = GetManaRegen()
 	local regen = InCombatLockdown() and castingMR or baseMR
 
-	local manaRegen = E.Modern and AbbreviateNumbers(regen, breakpoint) or (regen * 5) -- forever shows mp5
+	local manaRegen
+	if curve then
+		manaRegen = curve:Evaluate(regen)
+	elseif E.Modern then
+		manaRegen = AbbreviateNumbers(regen, breakpoint) -- forever shows mp5
+	else
+		manaRegen = regen * 5
+	end
+
 	if db.NoLabel then
 		panel.text:SetFormattedText(displayString, manaRegen)
 	else
@@ -38,7 +47,7 @@ local function ApplySettings(panel, hex)
 		db = E.global.datatexts.settings[panel.name]
 	end
 
-	if E.Modern then
+	if E.Modern and not curve then
 		data.fractionDivisor = 10 ^ (db.decimalLength or 0)
 		data.significandDivisor = 0.2 / data.fractionDivisor
 
