@@ -25,11 +25,8 @@ A default texture will be applied if the widget is a Texture and doesn't have a 
 local _, ns = ...
 local oUF = ns.oUF
 
-local format = format
-
 local GetRaidTargetIndex = GetRaidTargetIndex
-
-local RAIDTARGET_ICON = [[Interface\TargetingFrame\UI-RaidTargetingIcon_%d]]
+local SetRaidTargetIconTexture = SetRaidTargetIconTexture
 
 local function Update(self, event)
 	local element = self.RaidTargetIndicator
@@ -45,7 +42,7 @@ local function Update(self, event)
 
 	local index = GetRaidTargetIndex(self.__unit)
 	if(index) then
-		element:SetTexture(format(RAIDTARGET_ICON, index))
+		SetRaidTargetIconTexture(element, index)
 		element:Show()
 	else
 		element:Hide()

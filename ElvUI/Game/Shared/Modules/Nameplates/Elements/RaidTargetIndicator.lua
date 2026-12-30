@@ -1,19 +1,16 @@
 local E, L, V, P, G = unpack(ElvUI)
 local NP = E:GetModule('NamePlates')
 
-local format = format
-
 local CreateFrame = CreateFrame
 local GetRaidTargetIndex = GetRaidTargetIndex
-
-local RAIDTARGET_ICON = [[Interface\TargetingFrame\UI-RaidTargetingIcon_%d]]
+local SetRaidTargetIconTexture = SetRaidTargetIconTexture
 
 function NP:RaidTargetIndicator_Override()
 	local element = self.RaidTargetIndicator
 	local index = self.__unit and GetRaidTargetIndex(self.__unit)
 
 	if index then
-		element:SetTexture(format(RAIDTARGET_ICON, index))
+		SetRaidTargetIconTexture(element, index)
 
 		element:Show()
 	else
