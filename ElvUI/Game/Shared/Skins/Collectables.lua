@@ -694,6 +694,11 @@ local function SkinCollectionsFrames()
 
 	if E.Modern then
 		hooksecurefunc('CollectionsJournal_CheckAndDisplayTabs', CheckAndDisplayTabs)
+
+		if _G.CollectionsJournal_UpdateTabPosition then
+			hooksecurefunc('CollectionsJournal_UpdateSelectedTab', CheckAndDisplayTabs)
+		end
+
 		CheckAndDisplayTabs()
 	end
 

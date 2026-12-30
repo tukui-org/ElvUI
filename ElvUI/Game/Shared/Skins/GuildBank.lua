@@ -145,22 +145,27 @@ function S:Blizzard_GuildBankUI()
 		end
 	end
 
-	local lastTab
-	for i = 1, 4 do
-		local tab = _G['GuildBankFrameTab'..i]
-		S:HandleTab(tab)
+	local tabDropdown = frame.tabDropdown
+	if tabDropdown then
+		S:HandleDropDownBox(tabDropdown)
+	else
+		local lastTab
+		for i = 1, 4 do
+			local tab = _G['GuildBankFrameTab'..i]
+			S:HandleTab(tab)
 
-		tab:ClearAllPoints()
+			tab:ClearAllPoints()
 
-		if lastTab then
-			tab:Point('TOPLEFT', lastTab, 'TOPRIGHT', E.Modern and -5 or -19, 0)
-		elseif E.Modern then
-			tab:Point('TOPLEFT', frame, 'BOTTOMLEFT', -3, 0)
-		else
-			tab:Point('BOTTOMLEFT', frame, 'BOTTOMLEFT', -6, -32)
+			if lastTab then
+				tab:Point('TOPLEFT', lastTab, 'TOPRIGHT', E.Modern and -5 or -19, 0)
+			elseif E.Modern then
+				tab:Point('TOPLEFT', frame, 'BOTTOMLEFT', -3, 0)
+			else
+				tab:Point('BOTTOMLEFT', frame, 'BOTTOMLEFT', -6, -32)
+			end
+
+			lastTab = tab
 		end
-
-		lastTab = tab
 	end
 
 	local GuildItemSearchBox = _G.GuildItemSearchBox

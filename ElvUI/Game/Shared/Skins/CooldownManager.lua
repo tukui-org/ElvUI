@@ -5,11 +5,7 @@ local _G = _G
 local next = next
 local hooksecurefunc = hooksecurefunc
 
-local ShouldAurasBeSecret = C_Secrets.ShouldAurasBeSecret
-local ShouldCooldownsBeSecret = C_Secrets.ShouldCooldownsBeSecret
-
 local data = S:AddCallbackForAddon('Blizzard_CooldownViewer', nil, nil, nil, nil, nil, 'cooldownManager')
-data.eventFrame = CreateFrame('Frame')
 
 function data:HandleHeaders(header)
 	header.HighlightMiddle:SetAlpha(0)
@@ -145,38 +141,15 @@ function data:HandleItemFrame(frame)
 end
 
 function data:AcquireItemFrame(frame)
-	if ShouldCooldownsBeSecret() or ShouldAurasBeSecret() then
-		data.pending = true
-	else
-		data:HandleItemFrame(frame)
-	end
-end
-
-function data:HandleViewer(element)
-	for frame in element.itemFramePool:EnumerateActive() do
-		data:HandleItemFrame(frame)
-	end
+	data:HandleItemFrame(frame)
 end
 
 function data:HookViewer(element)
 	hooksecurefunc(element, 'OnAcquireItemFrame', data.AcquireItemFrame)
 
-	if ShouldCooldownsBeSecret() or ShouldAurasBeSecret() then
-		data.pending = true
-	else
-		data:HandleViewer(element)
+	for frame in element.itemFramePool:EnumerateActive() do
+		data:HandleItemFrame(frame)
 	end
-end
-
-function data:RestrictionChanged()
-	if not data.pending or ShouldCooldownsBeSecret() or ShouldAurasBeSecret() then return end
-
-	data.pending = nil
-
-	data:HandleViewer(_G.UtilityCooldownViewer)
-	data:HandleViewer(_G.BuffBarCooldownViewer)
-	data:HandleViewer(_G.BuffIconCooldownViewer)
-	data:HandleViewer(_G.EssentialCooldownViewer)
 end
 
 function data:UpdateViewer(element)
@@ -191,11 +164,6 @@ function data:UpdateViewer(element)
 end
 
 function data:UpdateViewers()
-	if ShouldCooldownsBeSecret() or ShouldAurasBeSecret() then
-		data.pending = true
-		return
-	end
-
 	data:UpdateViewer(_G.UtilityCooldownViewer)
 	data:UpdateViewer(_G.BuffBarCooldownViewer)
 	data:UpdateViewer(_G.BuffIconCooldownViewer)
@@ -263,9 +231,6 @@ function S:Blizzard_CooldownViewer()
 	data:HookViewer(_G.BuffIconCooldownViewer)
 	data:HookViewer(_G.EssentialCooldownViewer)
 	data:HookSettings(_G.CooldownViewerSettings)
-
-	data.eventFrame:RegisterEvent('ADDON_RESTRICTION_STATE_CHANGED')
-	data.eventFrame:SetScript('OnEvent', data.RestrictionChanged)
 
 	local ImportLayoutDialog = _G.CooldownViewerImportLayoutDialog
 	ImportLayoutDialog.Border:Hide()
