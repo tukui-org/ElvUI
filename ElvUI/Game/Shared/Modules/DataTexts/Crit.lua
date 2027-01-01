@@ -5,7 +5,6 @@ local min = min
 local format = format
 local strjoin = strjoin
 
-local BreakUpLargeNumbers = BreakUpLargeNumbers
 local GetCombatRating = GetCombatRating
 local GetCombatRatingBonus = GetCombatRatingBonus
 local GetSpellCritChance = GetSpellCritChance
@@ -30,9 +29,10 @@ local function OnEnter()
 		DT.tooltip:AddLine(format('|cffFFFFFF%s:|r %.2f%%', MELEE_CRIT_CHANCE, critMelee))
 	else
 		local critical = GetCombatRating(ratingIndex)
+		local bonus = GetCombatRatingBonus(ratingIndex)
 
 		DT.tooltip:AddLine(format('|cffFFFFFF%s:|r |cffFFFFFF%.2f%%|r', MELEE_CRIT_CHANCE, critMelee))
-		DT.tooltip:AddDoubleLine(format(CR_CRIT_TOOLTIP, BreakUpLargeNumbers(critical) , GetCombatRatingBonus(ratingIndex)))
+		DT.tooltip:AddLine(format(CR_CRIT_TOOLTIP, critical, bonus))
 	end
 
 	DT.tooltip:Show()

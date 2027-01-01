@@ -1642,7 +1642,6 @@ function E:ExecuteOptions(msg)
 		top.reloadIndicator = reload
 
 		E:Config_UpdateReloadIndicator(frame)
-
 		E:Config_UpdateLeftScroller(frame)
 		E:Config_WindowOpened(frame)
 	end

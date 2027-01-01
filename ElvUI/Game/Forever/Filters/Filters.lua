@@ -57,6 +57,7 @@ G.unitframe.aurawatch = {
 		[467]	= Aura(467, {782, 1075, 8914, 9756, 9910}, true, 'TOPRIGHT', {0.4, 0.2, 0.8}, true), -- Thorns
 		[774]	= Aura(774, {1058, 1430, 2090, 2091, 3627, 8910, 9839, 9840, 9841, 25299}, true, 'BOTTOMLEFT', {0.83, 1.00, 0.25}), -- Rejuvenation
 		[8936]	= Aura(8936, {8938, 8939, 8940, 8941, 9750, 9856, 9857, 9858}, true, 'BOTTOMRIGHT', {0.33, 0.73, 0.75}), -- Regrowth
+		[408120] = Aura(408120, {1238214, 1238215}, true, 'RIGHT', {0.38, 0.19, 0.43}), -- Wild Growth
 		[29166]	= Aura(29166, nil, true, 'CENTER', {0.49, 0.60, 0.55}, true), -- Innervate
 	},
 	PALADIN = {
@@ -78,6 +79,7 @@ G.unitframe.aurawatch = {
 	SHAMAN = {
 		[29203]	= Aura(29203, nil, true, 'LEFT', {0.7, 0.3, 0.7}), -- Healing Way
 		[16237]	= Aura(16237, nil, true, 'RIGHT', {0.2, 0.2, 1}), -- Ancestral Fortitude
+		[408521] = Aura(408521, {1239242, 1239243}, true, 'TOP', {0.7, 0.3, 0.7}), -- Riptide
 
 		-- Fire
 		[8182]	= Aura(8182, {10476, 10477}, true, 'TOPLEFT', {0.58, 0.23, 0.10}), -- Frost Resistance

@@ -1,7 +1,7 @@
 -- License: LICENSE.txt
 
 local MAJOR_VERSION = "LibActionButton-1.0-ElvUI"
-local MINOR_VERSION = 86 -- the real minor version is 171
+local MINOR_VERSION = 87 -- the real minor version is 171
 
 local LibStub = LibStub
 if not LibStub then error(MAJOR_VERSION .. " requires LibStub.") end
@@ -1233,8 +1233,8 @@ if Feat_UseCustomFlyout then
 				data = data .. format("local info = newtable();LAB_FlyoutInfo[%d] = info;info.slots = newtable();\n", flyoutID)
 
 				for slotID, slotInfo in next, info.slots do
-					if slotInfo.isKnown then
-						data = data .. format("local info = newtable();LAB_FlyoutInfo[%d].slots[%d] = info;info.spellID = %d;info.overrideSpellID = %d;info.isKnown = %s;info.spellName = %q;\n", flyoutID, slotID, slotInfo.spellID, slotInfo.overrideSpellID, tostring(slotInfo.isKnown and not slotInfo.isLowerRank), slotInfo.spellName or "nil")
+					if slotInfo.isKnown and not slotInfo.isLowerRank then
+						data = data .. format("local info = newtable();LAB_FlyoutInfo[%d].slots[%d] = info;info.spellID = %d;info.overrideSpellID = %d;info.isKnown = %s;info.isLowerRank = %s;info.spellName = %q;\n", flyoutID, slotID, slotInfo.spellID, slotInfo.overrideSpellID, tostring(slotInfo.isKnown), tostring(slotInfo.isLowerRank), slotInfo.spellName or "nil")
 						numSlots = numSlots + 1
 					end
 				end

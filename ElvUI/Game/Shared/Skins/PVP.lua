@@ -262,9 +262,11 @@ function S:Blizzard_PVPUI()
 		-- New Season Frame
 		local NewSeasonPopup = _G.PVPQueueFrame.NewSeasonPopup
 		S:HandleButton(NewSeasonPopup.Leave)
+
 		NewSeasonPopup:StripTextures()
 		NewSeasonPopup:SetTemplate()
 		NewSeasonPopup:SetFrameLevel(5)
+		NewSeasonPopup:HookScript('OnShow', NewSeasonOnShow)
 
 		local RewardFrame = NewSeasonPopup.SeasonRewardFrame
 		if RewardFrame then
@@ -275,28 +277,28 @@ function S:Blizzard_PVPUI()
 			RewardFrame.backdrop:SetOutside(RewardFrame.Icon)
 		end
 
+		NewSeasonPopup.NewSeason:SetTextColor(1, .8, 0)
+		NewSeasonPopup.NewSeason:SetShadowOffset(1, -1)
+		NewSeasonPopup.SeasonDescriptionHeader:SetTextColor(1, 1, 1)
+		NewSeasonPopup.SeasonDescriptionHeader:SetShadowOffset(1, -1)
+
 		local FirstReward = NewSeasonPopup.SeasonJourneyFirstReward
 		if FirstReward then
 			FirstReward.IconBorder:SetAlpha(0)
 			S:HandleIcon(FirstReward.Icon, true)
 		end
 
-		NewSeasonPopup.NewSeason:SetTextColor(1, .8, 0)
-		NewSeasonPopup.NewSeason:SetShadowOffset(1, -1)
-		NewSeasonPopup.SeasonDescriptionHeader:SetTextColor(1, 1, 1)
-		NewSeasonPopup.SeasonDescriptionHeader:SetShadowOffset(1, -1)
-
 		local RewardText = NewSeasonPopup.SeasonRewardText or NewSeasonPopup.SeasonJourneyRewardLabel
-		RewardText:SetTextColor(1, 0.8, 0)
-		RewardText:SetShadowOffset(1, -1)
+		if RewardText then
+			RewardText:SetTextColor(1, 0.8, 0)
+			RewardText:SetShadowOffset(1, -1)
+		end
 
 		local JourneyText = NewSeasonPopup.SeasonJourneyDescription
 		if JourneyText then
 			JourneyText:SetTextColor(1, 1, 1)
 			JourneyText:SetShadowOffset(1, -1)
 		end
-
-		NewSeasonPopup:HookScript('OnShow', NewSeasonOnShow)
 
 		-- Training Grounds Frame
 		local TrainingGroundsFrame = _G.TrainingGroundsFrame
