@@ -7,15 +7,31 @@ local UnitDefense = UnitDefense or UnitDefenseSkill
 local DEFENSE = DEFENSE
 local STAT_CATEGORY_DEFENSE = STAT_CATEGORY_DEFENSE
 
-local displayString = ''
+local displayString, db = ''
 
 local function OnEvent(panel)
 	local baseDefense, armorDefense = UnitDefense('player')
-	panel.text:SetFormattedText(displayString, DEFENSE, (baseDefense or 0) + (armorDefense or 0))
+	local defense
+
+	if E:IsSecretValue(baseDefense) or E:IsSecretValue(armorDefense) then
+		defense = '|cFF888888'..baseDefense..'|r'
+	else
+		defense = (baseDefense or 0) + (armorDefense or 0)
+	end
+
+	if db.NoLabel then
+		panel.text:SetFormattedText(displayString, defense)
+	else
+		panel.text:SetFormattedText(displayString, db.Label ~= '' and db.Label or DEFENSE..': ', defense)
+	end
 end
 
-local function ApplySettings(_, hex)
-	displayString = strjoin('', '%s: ', hex, '%.f|r')
+local function ApplySettings(panel, hex)
+	if not db then
+		db = E.global.datatexts.settings[panel.name]
+	end
+
+	displayString = strjoin('', db.NoLabel and '' or '%s', hex, '%s|r')
 end
 
 DT:RegisterDatatext('Defense', STAT_CATEGORY_DEFENSE, { 'UNIT_STATS', 'UNIT_AURA', 'SKILL_LINES_CHANGED' }, OnEvent, nil, nil, nil, nil, DEFENSE, nil, ApplySettings)
